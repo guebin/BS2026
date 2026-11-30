@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="최규빈">
+<meta name="dcterms.date" content="2026-11-30">
+
+<title>13wk-2: 베이지안의 역사 (2) – BS2026</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-3e8e79f88d1bde9ba70f99b7ac2b4743.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>
+table { width: auto !important; margin-left: auto !important; margin-right: auto !important; }
+/* 좁은 화면(휴대폰)에서는 표만 옆으로 밀리게 — 쪽 전체가 넘치지 않게 */
+@media (max-width: 600px) { main table { display: block; overflow-x: auto; } }
+</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">BS2026</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/guebin/BS2026"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.youtube.com/channel/UCQk9RyBNgXc7ORIsYlOfQrg/playlists?view=50&amp;sort=dd&amp;shelf_id=2"> <i class="bi bi-youtube" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#강의영상" id="toc-강의영상" class="nav-link active" data-scroll-target="#강의영상">1. 강의영상</a></li>
+  <li><a href="#확률을-해석하는-다양한-관점" id="toc-확률을-해석하는-다양한-관점" class="nav-link" data-scroll-target="#확률을-해석하는-다양한-관점">2. 확률을 해석하는 다양한 관점</a>
+  <ul class="collapse">
+  <li><a href="#a.-제-생각-정의와-해석" id="toc-a.-제-생각-정의와-해석" class="nav-link" data-scroll-target="#a.-제-생각-정의와-해석">A. 제 생각: 정의와 해석</a></li>
+  <li><a href="#b.-해석1-고전적-해석" id="toc-b.-해석1-고전적-해석" class="nav-link" data-scroll-target="#b.-해석1-고전적-해석">B. 해석1: 고전적 해석</a></li>
+  <li><a href="#c.-해석2-빈도적-확률" id="toc-c.-해석2-빈도적-확률" class="nav-link" data-scroll-target="#c.-해석2-빈도적-확률">C. 해석2: 빈도적 확률</a></li>
+  <li><a href="#d.-해석3-주관적-확률" id="toc-d.-해석3-주관적-확률" class="nav-link" data-scroll-target="#d.-해석3-주관적-확률">D. 해석3: 주관적 확률</a></li>
+  <li><a href="#e.-연도" id="toc-e.-연도" class="nav-link" data-scroll-target="#e.-연도">E. 연도</a></li>
+  <li><a href="#f.-정리" id="toc-f.-정리" class="nav-link" data-scroll-target="#f.-정리">F. 정리</a></li>
+  </ul></li>
+  <li><a href="#드-피네티의-교환가능성" id="toc-드-피네티의-교환가능성" class="nav-link" data-scroll-target="#드-피네티의-교환가능성">3. 드 피네티의 교환가능성</a>
+  <ul class="collapse">
+  <li><a href="#a.-교환가능성" id="toc-a.-교환가능성" class="nav-link" data-scroll-target="#a.-교환가능성">A. 교환가능성</a></li>
+  <li><a href="#b.-정의-정리-증명" id="toc-b.-정의-정리-증명" class="nav-link" data-scroll-target="#b.-정의-정리-증명">B. 정의, 정리, 증명</a></li>
+  </ul></li>
+  <li><a href="#참고문헌" id="toc-참고문헌" class="nav-link" data-scroll-target="#참고문헌">참고문헌</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><strong>13wk-2</strong>: 베이지안의 역사 (2)</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>최규빈 </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 30, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="강의영상" class="level1">
+<h1>1. 강의영상</h1>
+</section>
+<section id="확률을-해석하는-다양한-관점" class="level1">
+<h1>2. 확률을 해석하는 다양한 관점</h1>
+<section id="a.-제-생각-정의와-해석" class="level2">
+<h2 class="anchored" data-anchor-id="a.-제-생각-정의와-해석">A. 제 생각: 정의와 해석</h2>
+<p><code>-</code> “애플펜슬”을 설명하기 위해서 연필의 정의를 확대하자. (흑연을 나무로 둘러싼 물체라는 건 이제 사용하기 어렵다)</p>
+<blockquote class="blockquote">
+<p>새로운 정의: 글씨를 쓰거나 그림을 그리는 등의 자취를 남길 수 있는 도구 (썩 만족스러운 건 아니지만 이 정도로 정의하자)</p>
+</blockquote>
+<p><code>-</code> 그러면</p>
+<ul>
+<li>나뭇가지로 모래밭에 그림을 그린다면? 나뭇가지도 연필인가?</li>
+<li>손가락도 연필인가? 그렇다면 발가락은?</li>
+<li>엉덩이로 이름을 쓴다면?</li>
+</ul>
+<p><code>-</code> 다른 건 몰라도 엉덩이를 넣는 건 참을 수 없겠다. 그런데 어쩌지?</p>
+<ul>
+<li>정의를 포기해야 하나?</li>
+<li>아니면 저 정의를 유지하고 엉덩이는 제외하자고 단서를 달아야 하나?</li>
+</ul>
+<p><code>-</code> 사실 뾰족한 방법이 없음. <span class="math inline">\(\Rightarrow\)</span> 그냥 쿨하게 인정하자. 엉덩이도 저 정의로만 따지면 연필이 맞다고. 다만 엉덩이가 적절한 연필의 한 종류라고 “해석”하기는 어렵다고 하자.</p>
+<ul>
+<li>예를들어 신체의 일부는 연필로 해석하지 말아야 한다는 합의를 만들어 같은 생각을 공유하는 사람끼리 학파를 만든다면, 이 학파에서는 엉덩이를 연필로 해석하진 않겠죠.</li>
+</ul>
+<p><code>-</code> 하고 싶은 말: 정의와 해석은 다른 영역이다.</p>
+<ul>
+<li>어떤 사람이 법망을 교묘히 피해가면서 나쁜 짓을 했다고 가정합시다. 법을 어기지 않았으니 정의상 무죄죠. 그런데 이 사람을 죄가 없는 사람이라 해석하면 안 되지 않을까요? (정의와 해석의 충돌)</li>
+</ul>
+<p><code>-</code> 확률의 정의는 콜모고로프가 종결했으나, 확률에 대한 해석은 좀 더 의논할 만하다.</p>
+<ul>
+<li>해석을 왜 굳이 의논해야하는가? 공리적확률은 어떠한 함수가 확률이 되는지만 정하고 확률의 개념을 제시하진 않음.</li>
+<li>즉 구체적인 숫자를 정하지 않는다.</li>
+</ul>
+</section>
+<section id="b.-해석1-고전적-해석" class="level2">
+<h2 class="anchored" data-anchor-id="b.-해석1-고전적-해석">B. 해석1: 고전적 해석</h2>
+<p><code>-</code> 근원사건 (elementary events): 표본공간의 원소 하나로 된 사건.</p>
+<p><code>-</code> 확률이란 이런거 아닐까?</p>
+<p><span class="math display">\[P(A)=\frac{n(A)}{n(S)}\]</span></p>
+<p>단 표본공간 <span class="math inline">\(S\)</span> 는 유한 개의 근원사건으로 이루어져 있고 각 근원사건은 equally likely. (<span class="math inline">\(n(A)\)</span>: <span class="math inline">\(A\)</span> 에 속하는 근원사건의 수, <span class="math inline">\(n(S)\)</span>: 전체 근원사건의 수)</p>
+<p><code>-</code> 예시: 동전을 던질 때 근원사건은 <span class="math inline">\(\{\text{앞면}\}\)</span>, <span class="math inline">\(\{\text{뒷면}\}\)</span> 둘 <span class="math inline">\(\Rightarrow\)</span> 둘은 equally likely <span class="math inline">\(\Rightarrow\)</span> 따라서 각각의 확률은 1/2 임.</p>
+<p><code>-</code> 이 정의에서 가장 핵심적인 역할은 “equally likely” 가 담당함. 여기에서 “equally likely”의 의미를 잘 생각하면 재미있는 몇가지 특징이 있음.</p>
+<ol type="1">
+<li>equally likely는 선험적 지식이다. 동전 던지기 예제에서는 보통 “equally likely는 던지기 전에 알고 있다” 라는 표현을 쓴다.</li>
+<li>equally likely는 실험 및 귀납으로 얻어낸 지식이 아니다. 왜냐하면 equally likely는 선험적 지식이니까. (사실 2는 1과 같은 내용이죠)</li>
+<li>equally likely는 결국 쉽게 말하면 같은 확률을 가진다는 의미다. 확률이 뭔지 설명하는데 확률을 쓴 셈. 결국 <span class="math inline">\(P(A)=\frac{n(A)}{n(S)}\)</span> 이 만족스러운 정의가 될수 없는 이유 중 하나.</li>
+</ol>
+<p><code>-</code> 문제점</p>
+<ul>
+<li>만약에 sample space가 무한이면 어쩔래?</li>
+<li>만약에 근원사건들이 equally likely를 가정할 수 없다면 어쩔래?</li>
+<li>순환오류: 확률을 설명하는데 확률의 개념을 가져오면 어쩌자는 거지?</li>
+</ul>
+<p><code>-</code> 이 해석은 확률의 공리로 정의되는 <span class="math inline">\((\Omega, {\cal F}, P)\)</span>를 반도 적절히 해석하지 못한다.</p>
+<p><code># 예제1</code> – 동전던지기</p>
+<p>공평한 동전을 던지는 시행을 상상하자.</p>
+<ul>
+<li><span class="math inline">\(\Omega=\{\text{앞면},\text{뒷면}\}\)</span></li>
+<li><span class="math inline">\({\cal F}=\big\{\emptyset,\{\text{앞면}\},\{\text{뒷면}\},\{\text{앞면},\text{뒷면}\}\big\}\)</span></li>
+<li><span class="math inline">\(P\)</span>: <span class="math inline">\(P(\emptyset)=0\)</span>, <span class="math inline">\(P(\{\text{앞면}\})=\frac{1}{2}\)</span>, <span class="math inline">\(P(\{\text{뒷면}\})=\frac{1}{2}\)</span>, <span class="math inline">\(P(\{\text{앞면},\text{뒷면}\})=1\)</span></li>
+</ul>
+<p>분명히 <span class="math inline">\((\Omega,{\cal F})\)</span>는 가측공간이고 <span class="math inline">\(P\)</span>는 <span class="math inline">\((\Omega, {\cal F})\)</span> 위에서의 확률임. 그리고 이 예제는 고전적 해석이 잘 동작함. (근원사건 <span class="math inline">\(\{\text{앞면}\}\)</span>, <span class="math inline">\(\{\text{뒷면}\}\)</span>이 equally likely 하므로 확률이 각각 1/2)</p>
+<p><code># 예제2</code> – 동전던지기</p>
+<p>공평하지 않은 동전을 던지는 시행을 상상하자.</p>
+<ul>
+<li><span class="math inline">\(\Omega=\{\text{앞면},\text{뒷면}\}\)</span></li>
+<li><span class="math inline">\({\cal F}=\big\{\emptyset,\{\text{앞면}\},\{\text{뒷면}\},\{\text{앞면},\text{뒷면}\}\big\}\)</span></li>
+<li><span class="math inline">\(P\)</span>: <span class="math inline">\(P(\emptyset)=0\)</span>, <span class="math inline">\(P(\{\text{앞면}\})=0.6\)</span>, <span class="math inline">\(P(\{\text{뒷면}\})=0.4\)</span>, <span class="math inline">\(P(\{\text{앞면},\text{뒷면}\})=1\)</span></li>
+</ul>
+<p>분명히 <span class="math inline">\((\Omega,{\cal F})\)</span>는 가측공간이고 <span class="math inline">\(P\)</span>는 <span class="math inline">\((\Omega, {\cal F})\)</span> 위에서의 확률임. 그런데 이 예제는 고전적 해석이 잘 동작하지 않음. (근원사건이 equally likely 하지 않아서) 그렇지만 이건 해석 도구를 개선해야할 문제라고 생각하지 확률의 정의가 아쉬운건 아님.</p>
+<p><code># 예제3</code> – 로또 당첨</p>
+<ul>
+<li><span class="math inline">\(\Omega=\{\text{당첨},\text{당첨되지 않음}\}\)</span></li>
+<li><span class="math inline">\({\cal F}=\big\{\emptyset,\{\text{당첨}\},\{\text{당첨되지 않음}\},\{\text{당첨},\text{당첨되지 않음}\}\big\}\)</span></li>
+<li><span class="math inline">\(P\)</span>: <span class="math inline">\(P(\emptyset)=0\)</span>, <span class="math inline">\(P(\{\text{당첨}\})=p\)</span>, <span class="math inline">\(P(\{\text{당첨되지 않음}\})=1-p\)</span>, <span class="math inline">\(P(\{\text{당첨},\text{당첨되지 않음}\})=1\)</span> (<span class="math inline">\(0\leq p\leq 1\)</span>).</li>
+</ul>
+<p>분명히 <span class="math inline">\((\Omega,{\cal F})\)</span>는 가측공간이고 <span class="math inline">\(P\)</span>는 <span class="math inline">\((\Omega, {\cal F})\)</span> 위에서의 확률임. 그러나 이 예제는 고전적 해석이 잘 동작하지 않음. (근원사건이 equally likely 하지 않아서) 고전적 해석으로 동작하면 로또 당첨될 확률이 50%이어야함. (당첨되거나 안되거나 이니까)</p>
+<p><code># 예제4</code> – 바늘이 하나있는 시계 (10wk-1 예제4)</p>
+<ul>
+<li><span class="math inline">\(\Omega=[0,1]\)</span></li>
+<li><span class="math inline">\({\cal F}\)</span>: 구간 <span class="math inline">\([a,b], [a,b), (a,b], (a,b)\)</span> (<span class="math inline">\(0\leq a&lt;b\leq 1\)</span>)를 모두 원소로 가지는 가장 작은 시그마필드</li>
+<li><span class="math inline">\(P\)</span>: <span class="math inline">\(\forall A \in {\cal F}: P(A)=m(A)\)</span></li>
+</ul>
+<p>분명히 <span class="math inline">\((\Omega,{\cal F})\)</span>는 가측공간이고 <span class="math inline">\(P\)</span>는 <span class="math inline">\((\Omega, {\cal F})\)</span> 위에서의 확률임. 그러나 이 예제는 고전적 해석이 잘 동작하지 않음. 왜냐하면 근원사건이 무수히 많아서.</p>
+</section>
+<section id="c.-해석2-빈도적-확률" class="level2">
+<h2 class="anchored" data-anchor-id="c.-해석2-빈도적-확률">C. 해석2: 빈도적 확률</h2>
+<p><code>-</code> 확률을 어떤 사건을 반복하였을때 일어나는 상대빈도수로 봐야한다. 같은 시행을 <span class="math inline">\(n\)</span>번 반복했을 때 사건 <span class="math inline">\(A\)</span>가 일어난 횟수를 <span class="math inline">\(n_A\)</span>라고 하면</p>
+<p><span class="math display">\[P(A)=\lim_{n\to\infty}\frac{n_A}{n}\]</span></p>
+<p><code>-</code> 고전적확률과 달리 빈도적확률은 선험적지식이 아니라 귀납적으로 도출된 지식으로 본다.</p>
+<p><code>-</code> 이 해석은 대부분 유용하지만</p>
+<p><code># 예제5</code> – 두 사람의 동전 내기</p>
+<p>공평한 동전을 끝없이 던진다고 하자. 두 사람, 베이와 지안이 매번 내기를 건다.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<ol type="1">
+<li>베이는 늘 앞면에 건다.</li>
+<li>지안은 처음 <span class="math inline">\(1\)</span>번은 앞면, 다음 <span class="math inline">\(2\)</span>번은 뒷면, 다음 <span class="math inline">\(2^2\)</span>번은 앞면, 다음 <span class="math inline">\(2^3\)</span>번은 뒷면, … 처럼 거는 면을 바꾸되 구간의 길이를 2배씩 늘린다.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="attachments/261130-몽상가-빈도-두사람동전내기-매트릭스-베이지안-대문자2.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>그림1: 예제5. 처음 64번의 동전 결과와 두 사람이 건 면(H = 앞면, T = 뒷면), 그리고 <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, <span class="math inline">\(A\cap B\)</span>, <span class="math inline">\(A\cup B\)</span> 가 일어났는지(파랑 <span class="math inline">\(1\)</span> = 일어남, 빨강 <span class="math inline">\(0\)</span> = 안 일어남).</figcaption>
+</figure>
+</div>
+<p><span class="math inline">\(A\)</span> = “베이가 맞힌다”, <span class="math inline">\(B\)</span> = “지안이 맞힌다” 라고 하자. 빈도적 해석대로 <span class="math inline">\(P(A)=\lim_{n\to\infty}\frac{n_A}{n}\)</span> 으로 정할때 아래를 각각 구해보자.</p>
+<p><code>(1)</code> <span class="math inline">\(P(A)=\)</span> ?</p>
+<p><code>(2)</code> <span class="math inline">\(P(B)=\)</span> ?</p>
+<p><code>(3)</code> <span class="math inline">\(P(A\cap B)=\)</span> ?</p>
+<p><code>(4)</code> <span class="math inline">\(P(A\cup B)=\)</span> ?</p>
+<p>(해설)</p>
+<p><code>(1)</code> <span class="math inline">\(P(A)=\frac{1}{2}\)</span> 이다. 공평한 동전이므로 앞면의 비율이 <span class="math inline">\(\frac{1}{2}\)</span> 로 간다.</p>
+<p><code>(2)</code> <span class="math inline">\(P(B)=\frac{1}{2}\)</span> 이다. 어느 구간에서든 지안은 절반쯤 맞힌다.</p>
+<p><code>(3)</code> <span class="math inline">\(P(A\cap B)\)</span> 는 정의되지 않는다.</p>
+<p>그림1의 아래 칸을 지안의 구간별로 다시 보자.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="attachments/261130-몽상가-빈도-두사람동전내기-매트릭스-아래칸-세줄.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+<p>지안이 H 에 거는 구간에서는 두 사람이 같은 면에 걸었으므로 둘 다 맞히는 일이 절반쯤 일어나고, T 에 거는 구간에서는 한 번도 일어나지 않는다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>끝난 구간의 길이</th>
+<th>지안이 건 면</th>
+<th>그 구간의 <span class="math inline">\(n_{A\cap B}\)</span></th>
+<th>그때까지 <span class="math inline">\(n\)</span></th>
+<th>그때까지 <span class="math inline">\(n_{A\cap B}\)</span></th>
+<th><span class="math inline">\(\frac{n_{A\cap B}}{n}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(2^0\)</span></td>
+<td>H</td>
+<td>0.5</td>
+<td>1</td>
+<td>0.5</td>
+<td>0.5000</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(2^1\)</span></td>
+<td>T</td>
+<td>0</td>
+<td>3</td>
+<td>0.5</td>
+<td>0.1667</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(2^2\)</span></td>
+<td>H</td>
+<td>2</td>
+<td>7</td>
+<td>2.5</td>
+<td>0.3571</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(2^3\)</span></td>
+<td>T</td>
+<td>0</td>
+<td>15</td>
+<td>2.5</td>
+<td>0.1667</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(2^4\)</span></td>
+<td>H</td>
+<td>8</td>
+<td>31</td>
+<td>10.5</td>
+<td>0.3387</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(2^5\)</span></td>
+<td>T</td>
+<td>0</td>
+<td>63</td>
+<td>10.5</td>
+<td>0.1667</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(2^6\)</span></td>
+<td>H</td>
+<td>32</td>
+<td>127</td>
+<td>42.5</td>
+<td>0.3346</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(2^7\)</span></td>
+<td>T</td>
+<td>0</td>
+<td>255</td>
+<td>42.5</td>
+<td>0.1667</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(2^8\)</span></td>
+<td>H</td>
+<td>128</td>
+<td>511</td>
+<td>170.5</td>
+<td>0.3337</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(2^9\)</span></td>
+<td>T</td>
+<td>0</td>
+<td>1023</td>
+<td>170.5</td>
+<td>0.1667</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(2^{10}\)</span></td>
+<td>H</td>
+<td>512</td>
+<td>2047</td>
+<td>682.5</td>
+<td>0.3334</td>
+</tr>
+</tbody>
+</table>
+<p>H 구간이 끝날 때마다 <span class="math inline">\(0.5000, 0.3571, 0.3387, 0.3346, \dots\)</span> 로 <span class="math inline">\(\frac13\)</span> 에 다가가고, T 구간이 끝날 때마다 <span class="math inline">\(\frac16\)</span> 이 된다. 구간은 끝없이 이어지므로 <span class="math inline">\(\frac{n_{A\cap B}}{n}\)</span> 은 <span class="math inline">\(\frac13\)</span> 근처와 <span class="math inline">\(\frac16\)</span> 근처를 끝없이 오가고, 극한이 없다.</p>
+<p><code>(4)</code> <span class="math inline">\(P(A\cup B)\)</span> 도 정의되지 않는다.</p>
+<p>그림1의 아래 칸을 지안의 구간별로 다시 보자.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="attachments/261130-몽상가-빈도-두사람동전내기-매트릭스-아래칸-합집합.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+<p>지안이 H 에 거는 구간에서는 두 사람이 같은 면에 걸었으므로 둘 중 한 사람이라도 맞히는 일이 절반쯤 일어나고, T 에 거는 구간에서는 두 사람이 서로 다른 면에 걸었으므로 늘 한 사람은 맞혀 매번 일어난다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>끝난 구간의 길이</th>
+<th>지안이 건 면</th>
+<th>그 구간의 <span class="math inline">\(n_{A\cup B}\)</span></th>
+<th>그때까지 <span class="math inline">\(n\)</span></th>
+<th>그때까지 <span class="math inline">\(n_{A\cup B}\)</span></th>
+<th><span class="math inline">\(\frac{n_{A\cup B}}{n}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(2^0\)</span></td>
+<td>H</td>
+<td>0.5</td>
+<td>1</td>
+<td>0.5</td>
+<td>0.5000</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(2^1\)</span></td>
+<td>T</td>
+<td>2</td>
+<td>3</td>
+<td>2.5</td>
+<td>0.8333</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(2^2\)</span></td>
+<td>H</td>
+<td>2</td>
+<td>7</td>
+<td>4.5</td>
+<td>0.6429</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(2^3\)</span></td>
+<td>T</td>
+<td>8</td>
+<td>15</td>
+<td>12.5</td>
+<td>0.8333</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(2^4\)</span></td>
+<td>H</td>
+<td>8</td>
+<td>31</td>
+<td>20.5</td>
+<td>0.6613</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(2^5\)</span></td>
+<td>T</td>
+<td>32</td>
+<td>63</td>
+<td>52.5</td>
+<td>0.8333</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(2^6\)</span></td>
+<td>H</td>
+<td>32</td>
+<td>127</td>
+<td>84.5</td>
+<td>0.6654</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(2^7\)</span></td>
+<td>T</td>
+<td>128</td>
+<td>255</td>
+<td>212.5</td>
+<td>0.8333</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(2^8\)</span></td>
+<td>H</td>
+<td>128</td>
+<td>511</td>
+<td>340.5</td>
+<td>0.6663</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(2^9\)</span></td>
+<td>T</td>
+<td>512</td>
+<td>1023</td>
+<td>852.5</td>
+<td>0.8333</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(2^{10}\)</span></td>
+<td>H</td>
+<td>512</td>
+<td>2047</td>
+<td>1364.5</td>
+<td>0.6666</td>
+</tr>
+</tbody>
+</table>
+<p>H 구간이 끝날 때마다 <span class="math inline">\(0.5000, 0.6429, 0.6613, 0.6654, \dots\)</span> 로 <span class="math inline">\(\frac23\)</span> 에 다가가고, T 구간이 끝날 때마다 <span class="math inline">\(\frac56\)</span> 이 된다. 구간은 끝없이 이어지므로 <span class="math inline">\(\frac{n_{A\cup B}}{n}\)</span> 은 <span class="math inline">\(\frac23\)</span> 근처와 <span class="math inline">\(\frac56\)</span> 근처를 끝없이 오가고, 극한이 없다.</p>
+<p>(충돌에 대한 해설)</p>
+<p><code>-</code> 정리하면:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="attachments/261130-몽상가-빈도-두사람동전내기-상대빈도-색점선.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>그림2: 예제5. <span class="math inline">\(n\)</span> 에 따른 상대빈도 <span class="math inline">\(\frac{n_A}{n}\)</span>, <span class="math inline">\(\frac{n_B}{n}\)</span>, <span class="math inline">\(\frac{n_{A\cap B}}{n}\)</span>, <span class="math inline">\(\frac{n_{A\cup B}}{n}\)</span> (그림1과 같은 수열, 가로축은 로그 눈금).</figcaption>
+</figure>
+</div>
+<p><code>-</code> 공리적확률과 충돌</p>
+<p>예제5에서 <span class="math inline">\(P(A)\)</span> 와 <span class="math inline">\(P(B)\)</span> 는 <span class="math inline">\(\frac12\)</span> 로 잘 정의되는데, <span class="math inline">\(P(A\cup B)\)</span> 는 극한이 없어 정의되지 않음. 시그마필드라면 <span class="math inline">\(A\)</span> 와 <span class="math inline">\(B\)</span> 를 원소로 가질 때 <span class="math inline">\(A\cup B\)</span> 도 원소로 가져야 하는데, 극한 비율이 정의되는 사건들의 모임은 그렇지 않으므로 시그마필드가 아님. 즉 극한 비율로 정한 <span class="math inline">\(P\)</span> 는 시그마필드 위의 확률이 될 수 없음.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p><code># 예제6</code> – 우주의 운명</p>
+<p>우리 우주가 닫혀 있을지(언젠가 다시 수축할지), 열려 있을지(끝없이 팽창할지)를 생각하자.</p>
+<ul>
+<li><span class="math inline">\(\Omega=\{\text{닫힘},\text{열림}\}\)</span></li>
+<li><span class="math inline">\({\cal F}=\big\{\emptyset,\{\text{닫힘}\},\{\text{열림}\},\{\text{닫힘},\text{열림}\}\big\}\)</span></li>
+<li><span class="math inline">\(P\)</span>: <span class="math inline">\(P(\emptyset)=0\)</span>, <span class="math inline">\(P(\{\text{닫힘}\})=0.3\)</span>, <span class="math inline">\(P(\{\text{열림}\})=0.7\)</span>, <span class="math inline">\(P(\{\text{닫힘},\text{열림}\})=1\)</span></li>
+</ul>
+<p>분명히 <span class="math inline">\((\Omega,{\cal F})\)</span>는 가측공간이고 <span class="math inline">\(P\)</span>는 <span class="math inline">\((\Omega, {\cal F})\)</span> 위에서의 확률임. 그러나 이 예제는 빈도적 해석이 불가능함. 우주는 하나뿐이라 되풀이할 수도 없고, 비슷한 경우를 모아 셀 수도 없음. 그러니 <span class="math inline">\(\lim_{n\to\infty}\frac{n_A}{n}\)</span> 을 생각할 수 없음. 여기서 <span class="math inline">\(0.3\)</span> 은 되풀이해서 얻은 비율이 아니라 “우주가 닫혀 있으리라고 믿는 정도”로 읽을 수 있음(주관적 확률).<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<blockquote class="blockquote">
+<p>애초에 빈도적확률은 귀납의 원리로 의미가 생기는 방식인데 귀납을 할 수 없는 구조라면 당연히 의미도 얻을 수 없다.</p>
+</blockquote>
+</section>
+<section id="d.-해석3-주관적-확률" class="level2">
+<h2 class="anchored" data-anchor-id="d.-해석3-주관적-확률">D. 해석3: 주관적 확률</h2>
+<p><code>-</code> 주관적 확률은 어떠한 사건이 일어날 믿음의 정도를 확률로 해석한 것이라 볼 수 있다. 구체적으로는 확률을 “맞으면 1 을 주는 표의 값”으로 정하는 방식이다. (주관적 확률은 오래전부터 내기로 분석되어 왔다, xkcd에서 베이지안들은 태양이 터지지 않았다에 돈을 걸었는데, 이것이 바로 주관적확률을 꼬집은 것)</p>
+<p><code>-</code> 고전적확률에서 숫자를 결정하는 핵심원리는 equally likely 이며, 빈도적확률에서 숫자를 결정하는 핵심원리는 귀납적인 지식으로 얻은 (혹은 얻으리라 상상할 수 있는) 상대빈도이다. 주관적확률은 이러한 기준 없이 개인적인 믿음만으로 숫자를 줄 수 있어 매우 편리해보인다.</p>
+<p><code>-</code> 그러면 정말 아무 숫자나 제시하면 되는 것인가?</p>
+<p><code># 예제7</code> – 앞면 0.8, 뒷면 2.0</p>
+<p>장하니는 동전을 던질 때 앞면이 나오리라는 믿음의 정도를 0.8, 뒷면이 나오리라는 믿음의 정도를 2.0 으로 가지고 있다고 하자. 위의 정의대로라면 장하니는 “동전을 던져서 앞면이면 1 을 주겠음”이라는 표(=계약증명서)를 0.8 에, “동전을 던져서 뒷면이면 1 을 주겠음”이라는 표(=계약증명서)를 2.0 에 매긴 것이다. (이 값에 사고팔 수 있음)</p>
+<p>최규빈은 장하니에게</p>
+<blockquote class="blockquote">
+<p>최규빈: 앞면이면 1을 주는 표는 관심 없고요, 뒷면이면 1을 주는 표를 제가 2.0에 팔게요.</p>
+</blockquote>
+<p>라고 말하자. 그렇다면 이러한 상황이 된다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>최규빈</th>
+<th>장하니</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>동전을 던지기 전 (표를 사고팖)</td>
+<td><span class="math inline">\(+2.0\)</span></td>
+<td><span class="math inline">\(-2.0\)</span></td>
+</tr>
+<tr class="even">
+<td>던진 뒤, 뒷면이 나오면 (최규빈이 1 을 줌)</td>
+<td><span class="math inline">\(+2.0-1=+1.0\)</span></td>
+<td><span class="math inline">\(-2.0+1=-1.0\)</span></td>
+</tr>
+<tr class="odd">
+<td>던진 뒤, 앞면이 나오면 (주는 것 없음)</td>
+<td><span class="math inline">\(+2.0\)</span></td>
+<td><span class="math inline">\(-2.0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>동전이 어떻게 나오든 장하니는 잃는다. 뒷면이 나와도 1.0, 앞면이 나오면 2.0 을 잃는다.</p>
+<p><code>#</code></p>
+<p><code>-</code> 더치북: 상대가 내가 매긴 표 값에 맞춰 표를 사고팔기만 해서, 세상이 어떻게 되든 나를 확실히 잃게 만드는 내기, 또는 그런 내기들의 묶음을 더치북이라 한다. 예제7 에서 최규빈이 뒷면 표를 2.0 에 판 것이 더치북이다. 장하니는 뒷면이 나와도 앞면이 나와도 잃는다. 장하니가 더치북을 당한 까닭은 맞아도 1 밖에 주지 않는 표에 1 보다 큰 값을 매겼기 때문이다. 이처럼 어떤 사람이 매긴 표 값들로 더치북을 짤 수 있으면 그 사람의 믿음의 정도는 합리적이지 않다(정합적이지 않다)고 하고, 더치북을 짤 수 없으면 합리적이다(정합적이다)고 한다.</p>
+<p><code>-</code> 주관적 확률의 인정조건 = 더치북을 만들 수 없다.</p>
+<p><code># 예제8</code> – 앞면 0.8</p>
+<p>장하니는 동전을 던질 때 앞면이 나오리라는 믿음의 정도를 0.8 로 가지고 있다고 하자. 곧 장하니는 “동전을 던져서 앞면이면 1 을 주겠음”이라는 표를 0.8 에 매긴 것이다. (이 값에 사고팔 수 있음)</p>
+<p>최규빈이 이 표를 장하니에게 0.8 에 팔면 이렇게 된다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>최규빈</th>
+<th>장하니</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>동전을 던지기 전 (표를 사고팖)</td>
+<td><span class="math inline">\(+0.8\)</span></td>
+<td><span class="math inline">\(-0.8\)</span></td>
+</tr>
+<tr class="even">
+<td>던진 뒤, 앞면이 나오면 (최규빈이 1 을 줌)</td>
+<td><span class="math inline">\(+0.8-1=-0.2\)</span></td>
+<td><span class="math inline">\(-0.8+1=+0.2\)</span></td>
+</tr>
+<tr class="odd">
+<td>던진 뒤, 뒷면이 나오면 (주는 것 없음)</td>
+<td><span class="math inline">\(+0.8\)</span></td>
+<td><span class="math inline">\(-0.8\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>최규빈이 이 표를 장하니에게서 0.8 에 사면 이렇게 된다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>최규빈</th>
+<th>장하니</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>동전을 던지기 전 (표를 사고팖)</td>
+<td><span class="math inline">\(-0.8\)</span></td>
+<td><span class="math inline">\(+0.8\)</span></td>
+</tr>
+<tr class="even">
+<td>던진 뒤, 앞면이 나오면 (장하니가 1 을 줌)</td>
+<td><span class="math inline">\(-0.8+1=+0.2\)</span></td>
+<td><span class="math inline">\(+0.8-1=-0.2\)</span></td>
+</tr>
+<tr class="odd">
+<td>던진 뒤, 뒷면이 나오면 (주는 것 없음)</td>
+<td><span class="math inline">\(-0.8\)</span></td>
+<td><span class="math inline">\(+0.8\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>어느 쪽으로 거래해도 장하니는 동전에 따라 따기도 하고 잃기도 한다. 표를 여러 장 사고팔아도 금액만 그만큼 커질 뿐 마찬가지다. 그러니 장하니를 확실히 잃게 만드는 거래, 곧 더치북을 만들 수 없다. 따라서 이때 장하니의 믿음은 주관적확률로 인정받을 수 있다.</p>
+<p><code>#</code></p>
+<p><code># 예제9</code> – 앞면 −0.5</p>
+<p>장하니는 동전을 던질 때 앞면이 나오리라는 믿음의 정도를 −0.5 로 가지고 있다고 하자. 곧 장하니는 “동전을 던져서 앞면이면 1 을 주겠음”이라는 표를 −0.5 에 매긴 것이다. (이 값에 사고팔 수 있음)</p>
+<p>최규빈은 장하니에게</p>
+<blockquote class="blockquote">
+<p>최규빈: 그 표를 제가 −0.5 에 살게요.</p>
+</blockquote>
+<p>라고 말하자. 값이 음수이므로 표를 사는 최규빈이 오히려 0.5 를 받으면서 표를 가져간다. 그렇다면 이러한 상황이 된다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>최규빈</th>
+<th>장하니</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>동전을 던지기 전 (표를 사고팖)</td>
+<td><span class="math inline">\(+0.5\)</span></td>
+<td><span class="math inline">\(-0.5\)</span></td>
+</tr>
+<tr class="even">
+<td>던진 뒤, 앞면이 나오면 (장하니가 1 을 줌)</td>
+<td><span class="math inline">\(+0.5+1=+1.5\)</span></td>
+<td><span class="math inline">\(-0.5-1=-1.5\)</span></td>
+</tr>
+<tr class="odd">
+<td>던진 뒤, 뒷면이 나오면 (주는 것 없음)</td>
+<td><span class="math inline">\(+0.5\)</span></td>
+<td><span class="math inline">\(-0.5\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>동전이 어떻게 나오든 장하니는 잃는다. 앞면이 나오면 1.5, 뒷면이 나오면 0.5 를 잃는다. 곧 더치북이다. 따라서 음의 믿음은 주관적확률로 인정받을 수 없다.</p>
+<p><code>#</code></p>
+<p><code>-</code> 더치북을 당하지 않으려면 일단 “표의 값은 하나하나 0 과 1 사이”여야 한다. (!!! 확률의 공리잖아?)</p>
+<p><code># 예제10</code> – 앞면 0.8, 뒷면 0.5</p>
+<p>장하니는 동전을 던질 때 앞면이 나오리라는 믿음의 정도를 0.8, 뒷면이 나오리라는 믿음의 정도를 0.5 로 가지고 있다고 하자. 곧 장하니는 “동전을 던져서 앞면이면 1 을 주겠음”이라는 표를 0.8 에, “동전을 던져서 뒷면이면 1 을 주겠음”이라는 표를 0.5 에 매긴 것이다. (이 값에 사고팔 수 있음) 표의 값은 하나하나 0 과 1 사이에 있다.</p>
+<p>최규빈은 장하니에게</p>
+<blockquote class="blockquote">
+<p>최규빈: 앞면이면 1 을 주는 표는 0.8 에, 뒷면이면 1 을 주는 표는 0.5 에, 둘 다 제가 팔게요.</p>
+</blockquote>
+<p>라고 말하자. 그렇다면 이러한 상황이 된다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>최규빈</th>
+<th>장하니</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>동전을 던지기 전 (표 두 장을 사고팖)</td>
+<td><span class="math inline">\(+0.8+0.5=+1.3\)</span></td>
+<td><span class="math inline">\(-1.3\)</span></td>
+</tr>
+<tr class="even">
+<td>던진 뒤, 앞면이 나오면 (최규빈이 앞면 표에 1 을 줌)</td>
+<td><span class="math inline">\(+1.3-1=+0.3\)</span></td>
+<td><span class="math inline">\(-1.3+1=-0.3\)</span></td>
+</tr>
+<tr class="odd">
+<td>던진 뒤, 뒷면이 나오면 (최규빈이 뒷면 표에 1 을 줌)</td>
+<td><span class="math inline">\(+1.3-1=+0.3\)</span></td>
+<td><span class="math inline">\(-1.3+1=-0.3\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>동전이 어떻게 나오든 장하니는 0.3 을 잃는다. 곧 더치북이다.</p>
+<p><code>#</code></p>
+<p><code>-</code> 더치북을 당하지 않으려면 일단 “전체확률은 1”이어야 한다. 곧 일어날 수 있는 경우 전체(앞면, 뒷면)의 표 값을 더하면 1 이어야 한다. (이것도 확률의 공리잖아?!!)</p>
+<p><code># 예제11</code> – 비 0.3, 눈 0.3, 비나 눈 0.5</p>
+<p>내일 날씨는 비, 눈, 맑음 가운데 하나다. 장하니는 내일 비가 오리라는 믿음의 정도를 0.3, 눈이 오리라는 믿음의 정도를 0.3, 비나 눈이 오리라는 믿음의 정도를 0.5 로 가지고 있다고 하자. 곧 장하니는 “내일 비가 오면 1 을 주겠음”이라는 표를 0.3 에, “내일 눈이 오면 1 을 주겠음”이라는 표를 0.3 에, “내일 비나 눈이 오면 1 을 주겠음”이라는 표를 0.5 에 매긴 것이다. (이 값에 사고팔 수 있음)</p>
+<p>장하니가 매긴 표의 값과, 내일 날씨에 따라 각 표가 주는 돈을 정리하면 이렇다.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>표</th>
+<th>장하니가 매긴 값</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“내일 비가 오면 1 을 주겠음”</td>
+<td>0.3</td>
+</tr>
+<tr class="even">
+<td>“내일 눈이 오면 1 을 주겠음”</td>
+<td>0.3</td>
+</tr>
+<tr class="odd">
+<td>“내일 비나 눈이 오면 1 을 주겠음”</td>
+<td>0.5</td>
+</tr>
+</tbody>
+</table>
+<p>최규빈은 장하니에게</p>
+<blockquote class="blockquote">
+<p>최규빈: 비가 오면 1 을 주는 표와 눈이 오면 1 을 주는 표는 0.3 에 하나씩 제가 팔고요, 비나 눈이 오면 1 을 주는 표는 0.5 에 제가 살게요.</p>
+</blockquote>
+<p>라고 말하자. 그렇다면 이러한 상황이 된다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>최규빈</th>
+<th>장하니</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>내일이 되기 전 (표 세 장을 사고팖)</td>
+<td><span class="math inline">\(+0.3+0.3-0.5=+0.1\)</span></td>
+<td><span class="math inline">\(-0.1\)</span></td>
+</tr>
+<tr class="even">
+<td>내일 비가 오면 (최규빈이 비 표에 1 을 주고, 장하니가 비나 눈 표에 1 을 줌)</td>
+<td><span class="math inline">\(+0.1-1+1=+0.1\)</span></td>
+<td><span class="math inline">\(-0.1+1-1=-0.1\)</span></td>
+</tr>
+<tr class="odd">
+<td>내일 눈이 오면 (최규빈이 눈 표에 1 을 주고, 장하니가 비나 눈 표에 1 을 줌)</td>
+<td><span class="math inline">\(+0.1-1+1=+0.1\)</span></td>
+<td><span class="math inline">\(-0.1+1-1=-0.1\)</span></td>
+</tr>
+<tr class="even">
+<td>내일 맑으면 (주는 것 없음)</td>
+<td><span class="math inline">\(+0.1\)</span></td>
+<td><span class="math inline">\(-0.1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>날씨가 어떻게 되든 장하니는 0.1 을 잃는다. 곧 더치북이다.</p>
+<p><code>#</code></p>
+<p><code>-</code> 더치북을 당하지 않으려면 일단 “유한가법성을 만족”해야 한다. 곧 함께 일어나지 않는 두 사건(비, 눈)의 표 값을 더하면, 둘 가운데 하나가 일어나는 사건(비나 눈)의 표 값과 같아야 한다. (이것도 확률의 공리….는 아니구나, 가산가법성이 아니네???)</p>
+<p><code>-</code> 참고: 유한개의 더치북으로는 가산가법성을 이끌어낼 수 없다. 드 피네티가 가산가법성을 거부한 이유임. 참고로 무한개의 내기로 짠 더치북으로는 가산가법성을 이끌어낼 수 있다.</p>
+<blockquote class="blockquote">
+<p>제 생각: 드 피네티가 콜모고로프식 확률의 공리라는 틀에 주관적확률을 끼워맞추는걸 끝까지 거부했다고 보는게 타당할 것 같음.</p>
+</blockquote>
+<p><code>-</code> 더치북 논증의 결론: 더치북을 만들 수 없다는 것과, 가산가법성을 유한가법성으로 바꾼 확률의 공리 1–3 을 만족한다는 것은 동치이다.</p>
+<p><code>-</code> 예제5 와 예제6 도 주관적 확률로 보면 문제가 없다.</p>
+<p><code># 예제12</code> – 두 사람의 동전 내기를 주관적 확률로</p>
+<p>예제5 의 동전 던지기를 다시 보자. 주관적 확률은 상대빈도의 극한을 묻지 않고, 던지기 한 번 한 번에 표 값을 매긴다. 장하니는 동전이 공평하다고 믿는다고 하자. <span class="math inline">\(n\)</span> 번째 던지기에서 <span class="math inline">\(A\)</span> = “베이가 맞힌다”, <span class="math inline">\(B\)</span> = “지안이 맞힌다” 라고 하면, 베이와 지안이 어느 면에 걸든 동전이 공평하므로 장하니는 두 표에 모두 <span class="math inline">\(\frac12\)</span> 를 매긴다. (이 값에 사고팔 수 있음)</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>표</th>
+<th>장하니가 매긴 값</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“<span class="math inline">\(A\)</span> 이면 1 을 주겠음”</td>
+<td><span class="math inline">\(\frac12\)</span></td>
+</tr>
+<tr class="even">
+<td>“<span class="math inline">\(B\)</span> 이면 1 을 주겠음”</td>
+<td><span class="math inline">\(\frac12\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>이러한 매김에는 더치북을 만들 수 없다. 따라서 이것은 주관적 확률로 인정받는다. 빈도적 해석에서는 <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> 에만 값이 있고 <span class="math inline">\(A\cup B\)</span> 에는 값이 없어서 시그마필드가 되지 못하는 것이 문제였다. 주관적 확률은 사고파는 표에만 값을 매기면 되므로, 표가 두 개뿐이어도 더치북만 만들 수 없으면 된다.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<p><code>-</code> 예제12 에서 <span class="math inline">\(A\cap B\)</span>, <span class="math inline">\(A\cup B\)</span> 의 표 값은 하나로 정해지지 않는다. <span class="math inline">\(P(A)=P(B)=\frac12\)</span> 와 맞으려면 <span class="math inline">\(P(A\cap B)\)</span> 는 <span class="math inline">\(0\)</span> 과 <span class="math inline">\(\frac12\)</span> 사이, <span class="math inline">\(P(A\cup B)\)</span> 는 <span class="math inline">\(\frac12\)</span> 와 <span class="math inline">\(1\)</span> 사이에 있어야 하고, 그 범위 안이면 어느 값이든 정합적이다. 그러니 <span class="math inline">\(A\cap B\)</span>, <span class="math inline">\(A\cup B\)</span> 는 그냥 확률이 어떤 범위 안에 있는 사건이라고 해석하면 그만이다.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<p><code># 예제13</code> – 우주의 운명을 주관적 확률로</p>
+<p>예제6 의 우주를 다시 보자. 장하니는 우주가 닫혀 있으리라는 믿음의 정도를 0.3, 열려 있으리라는 믿음의 정도를 0.7 로 가지고 있다고 하자. 곧 장하니는 “우주가 닫혀 있으면 1 을 주겠음”이라는 표를 0.3 에, “우주가 열려 있으면 1 을 주겠음”이라는 표를 0.7 에 매긴 것이다. (이 값에 사고팔 수 있음) 우주는 하나뿐이라 되풀이할 수 없지만, 표의 값은 이렇게 매길 수 있다. 이러한 매김에 더치북을 만들 수 없고, 장하니의 믿음은 주관적 확률로 인정받는다. 빈도적 해석과 달리 주관적 확률은 한 번뿐인 사건에도 값을 줄 수 있다.</p>
+<p><code># 예제14</code> – 자연수 하나에 0.01</p>
+<p>자연수 <span class="math inline">\(1,2,3,\dots\)</span> 가운데 하나를 뽑는다. 장하니는 어느 수가 뽑히리라는 믿음도 다른 수와 같다고 보고, 수 하나하나에 믿음의 정도 0.01 을 준다고 하자. 곧 장하니는 “1 이 뽑히면 1 을 주겠음”, “2 가 뽑히면 1 을 주겠음”, … 이라는 표를 모두 0.01 에 매긴 것이다. (이 값에 사고팔 수 있음)</p>
+<p>최규빈은 장하니에게</p>
+<blockquote class="blockquote">
+<p>최규빈: 1 부터 101 까지, 수 하나에 한 장씩 표 101 장을 0.01 에 팔게요.</p>
+</blockquote>
+<p>라고 말하자. 그렇다면 이러한 상황이 된다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>최규빈</th>
+<th>장하니</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>뽑기 전 (표 101 장을 사고팖)</td>
+<td><span class="math inline">\(+101\times0.01=+1.01\)</span></td>
+<td><span class="math inline">\(-1.01\)</span></td>
+</tr>
+<tr class="even">
+<td>뽑은 수가 1~101 이면 (최규빈이 그 수의 표에 1 을 줌)</td>
+<td><span class="math inline">\(+1.01-1=+0.01\)</span></td>
+<td><span class="math inline">\(-1.01+1=-0.01\)</span></td>
+</tr>
+<tr class="odd">
+<td>뽑은 수가 102 이상이면 (주는 것 없음)</td>
+<td><span class="math inline">\(+1.01\)</span></td>
+<td><span class="math inline">\(-1.01\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>어떤 수가 뽑히든 장하니는 잃는다. 곧 더치북이다. 0.01 대신 아무리 작은 양수를 매겨도, 값을 더해 1 을 넘을 만큼 표를 많이 팔면 마찬가지다. 그러니 모든 수를 똑같이 믿는다면 수 하나의 표 값은 0 이어야 한다.</p>
+<p><code># 예제15</code> – 수 하나는 0, 짝수는 1/2</p>
+<p>장하니는 수 하나하나에는 0, 짝수에는 <span class="math inline">\(\frac12\)</span>, 홀수에는 <span class="math inline">\(\frac12\)</span>, 자연수 전체에는 1 을 믿음의 정도로 준다고 하자. 곧 장하니는 표에 다음과 같이 값을 매긴 것이다. (이 값에 사고팔 수 있음) 다만 한 번에 사고팔 수 있는 표는 유한 개라고 하자. 무한히 많은 표는 실제로 다 사고팔고 정산할 수 없기 때문이다.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>표</th>
+<th>장하니가 매긴 값</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“<span class="math inline">\(n\)</span> 이 뽑히면 1 을 주겠음” (<span class="math inline">\(n=1,2,3,\dots\)</span> 마다 한 장)</td>
+<td><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="even">
+<td>“짝수가 뽑히면 1 을 주겠음”</td>
+<td><span class="math inline">\(\frac12\)</span></td>
+</tr>
+<tr class="odd">
+<td>“홀수가 뽑히면 1 을 주겠음”</td>
+<td><span class="math inline">\(\frac12\)</span></td>
+</tr>
+<tr class="even">
+<td>“자연수가 뽑히면 1 을 주겠음”</td>
+<td><span class="math inline">\(1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>이를테면 최규빈이 짝수 표와 홀수 표를 <span class="math inline">\(\frac12\)</span> 에 하나씩 팔면 장하니는 1 을 내고 무엇이 뽑히든 1 을 받아 손익이 0 이다. 최규빈이 1 부터 100 까지 표 100 장을 0 에 사 가면 장하니는 뽑은 수가 100 이하일 때만 1 을 내주고, 101 이상이면 아무것도 내주지 않는다. 이 값들은 유한가법성을 만족하므로, 표를 유한 개만 사고팔아서는 어떻게 짜도 장하니를 확실히 잃게 만들 수 없다. 곧 유한 개의 내기로는 더치북을 만들 수 없고, 드 피네티의 기준으로 장하니의 믿음은 주관적 확률로 인정받는다.</p>
+<p><code># 예제16</code> – 표를 무한히 많이 사고팔면</p>
+<p>이번에는 표를 무한히 많이 사고팔 수 있다고 하자. 예제15 의 장하니에게 최규빈이</p>
+<blockquote class="blockquote">
+<p>최규빈: 1 이 뽑히면 1 을 주는 표, 2 가 뽑히면 1 을 주는 표, 3 이 뽑히면 1 을 주는 표, … 를 모두 0 에 살게요.</p>
+</blockquote>
+<p>라고 말하자. 그렇다면 이러한 상황이 된다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>최규빈</th>
+<th>장하니</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>뽑기 전 (표를 무한히 많이 사고팖, 한 장에 0)</td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="even">
+<td>뽑은 뒤, 어떤 수 <span class="math inline">\(n\)</span> 이 뽑히든 (장하니가 <span class="math inline">\(n\)</span> 의 표에 1 을 줌)</td>
+<td><span class="math inline">\(+1\)</span></td>
+<td><span class="math inline">\(-1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>어떤 수가 뽑히든 장하니는 1 을 잃는다. 표를 무한히 많이 사고팔면 더치북이 된다. 수 하나하나의 값을 다 더하면 <span class="math inline">\(0+0+\cdots=0\)</span> 인데 자연수 전체의 값은 1 이라, 장하니의 믿음이 가산가법성을 어기기 때문이다. 드 피네티는 정합성을 유한 개의 내기로만 따졌으므로 예제15 의 믿음을 주관적 확률로 인정한다.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<p><code>-</code> 참고: 더치북을 당하지 않는 내기는 공평한 내기라는 뜻이 아니다.</p>
+</section>
+<section id="e.-연도" class="level2">
+<h2 class="anchored" data-anchor-id="e.-연도">E. 연도</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 24%">
+<col style="width: 65%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>해</th>
+<th>누가</th>
+<th>한 일</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1814</td>
+<td>라플라스</td>
+<td>고전적 확률</td>
+</tr>
+<tr class="even">
+<td>1866</td>
+<td>벤</td>
+<td>빈도 해석</td>
+</tr>
+<tr class="odd">
+<td>1919</td>
+<td>폰 미제스</td>
+<td>극한 빈도 해석</td>
+</tr>
+<tr class="even">
+<td>1926</td>
+<td>램지</td>
+<td>주관적 확률 · 더치북</td>
+</tr>
+<tr class="odd">
+<td>1928</td>
+<td>드 피네티</td>
+<td>주관적 확률 · 더치북 · 교환가능성</td>
+</tr>
+<tr class="even">
+<td>1933</td>
+<td>콜모고로프</td>
+<td>확률의 공리화</td>
+</tr>
+<tr class="odd">
+<td>1937</td>
+<td>드 피네티</td>
+<td>「예견: 그 논리 법칙, 그 주관적 원천」(La prévision : ses lois logiques, ses sources subjectives): 앞의 결과를 한데 모아 소개(1935년 5월 앙리 푸앵카레 연구소 강연)</td>
+</tr>
+</tbody>
+</table>
+<!-- colwidths: 5 12 32 -->
+</section>
+<section id="f.-정리" class="level2">
+<h2 class="anchored" data-anchor-id="f.-정리">F. 정리</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 60%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>해석</th>
+<th>확률이란</th>
+<th>대표 인물</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>고전적</td>
+<td>같은 정도로 가능한 경우들 가운데 그 사건이 일어나는 비율</td>
+<td>드무아브르, 라플라스</td>
+</tr>
+<tr class="even">
+<td>주관적</td>
+<td>합리적 행위자의 신념도(공정한 내기 값)</td>
+<td>램지, 드 피네티</td>
+</tr>
+<tr class="odd">
+<td>빈도</td>
+<td>상대빈도, 또는 그 극한</td>
+<td>벤, 라이헨바흐, 폰 미제스</td>
+</tr>
+<tr class="even">
+<td>공리</td>
+<td>공리를 만족하는 함수 <span class="math inline">\(P\)</span> (무엇인지는 정하지 않는다)</td>
+<td>콜모고로프</td>
+</tr>
+</tbody>
+</table>
+<!-- colwidths: 2 12 6 -->
+</section>
+</section>
+<section id="드-피네티의-교환가능성" class="level1">
+<h1>3. 드 피네티의 교환가능성</h1>
+<section id="a.-교환가능성" class="level2">
+<h2 class="anchored" data-anchor-id="a.-교환가능성">A. 교환가능성</h2>
+<p><code>-</code> 교환가능성: 동전을 던져서 나온 결과가</p>
+<ul>
+<li>0, 0, 1, 1</li>
+</ul>
+<p>이라고 하자. 이러한 결과가 나올 확률과 아래의 결과들이 나올 확률이 같다고 볼 수 있을까?</p>
+<ul>
+<li>0, 1, 0, 1</li>
+<li>1, 0, 0, 1</li>
+<li>0, 1, 1, 0</li>
+<li>1, 0, 1, 0</li>
+<li>1, 1, 0, 0</li>
+</ul>
+<p>만약에 그렇다면 우리는 이것을 “교환가능하다” 라고 표현한다. (정확한 정의는 추후 다시 논의)</p>
+<p><code># 예제17</code></p>
+<p><span class="math inline">\(X_1,X_2,X_3\overset{i.i.d.}{\sim}Ber(0.6)\)</span> 라고 하자.</p>
+<p>여덟 배열을 모두 적으면</p>
+<p><span class="math display">\[
+\begin{aligned}
+P(X_1=0,X_2=0,X_3=0)&amp;=0.4\times0.4\times0.4=0.064\\[6pt]
+P(X_1=1,X_2=0,X_3=0)&amp;=0.6\times0.4\times0.4=0.096\\
+P(X_1=0,X_2=1,X_3=0)&amp;=0.4\times0.6\times0.4=0.096\\
+P(X_1=0,X_2=0,X_3=1)&amp;=0.4\times0.4\times0.6=0.096\\[6pt]
+P(X_1=1,X_2=1,X_3=0)&amp;=0.6\times0.6\times0.4=0.144\\
+P(X_1=1,X_2=0,X_3=1)&amp;=0.6\times0.4\times0.6=0.144\\
+P(X_1=0,X_2=1,X_3=1)&amp;=0.4\times0.6\times0.6=0.144\\[6pt]
+P(X_1=1,X_2=1,X_3=1)&amp;=0.6\times0.6\times0.6=0.216
+\end{aligned}
+\]</span></p>
+<p>이다. 1 의 개수가 같은 배열끼리 확률이 같다. 곧 교환가능하다. 따라서 이 예제는 독립이고 교환가능한 예제이다.</p>
+<p><code># 예제18</code></p>
+<p>주머니에 앞면이 나올 확률이 0.2 인 동전과 0.8 인 동전이 하나씩 있다.</p>
+<ol type="1">
+<li>둘 가운데 하나를 반반의 확률로 몰래 꺼낸다.</li>
+<li>꺼낸 동전 하나만 세 번 던져, 앞면이면 1, 뒷면이면 0 으로 적는다.</li>
+</ol>
+<p>어느 동전인지 모르면 독립이 아니다. <span class="math inline">\(P(X_1=1)=\frac12\times0.2+\frac12\times0.8=0.5\)</span> 인데</p>
+<p><span class="math display">\[P(X_1=1,X_2=1)=\frac12\times0.2^2+\frac12\times0.8^2=0.34\neq0.5\times0.5\]</span></p>
+<p>이다. 첫 번이 앞면이면 0.8 짜리 동전일 가능성이 커져서 둘째도 앞면일 확률이 커진다.</p>
+<p>그래도 교환가능하다. 어느 배열이든 확률은 <span class="math inline">\(\frac12\times0.2^k\,0.8^{3-k}+\frac12\times0.8^k\,0.2^{3-k}\)</span> 로 1 의 개수 <span class="math inline">\(k\)</span> 에만 달려 있다. 여덟 배열을 모두 적으면</p>
+<p><span class="math display">\[
+\begin{aligned}
+P(X_1=0,X_2=0,X_3=0)&amp;=\tfrac12\times0.8\times0.8\times0.8+\tfrac12\times0.2\times0.2\times0.2=0.26\\[6pt]
+P(X_1=1,X_2=0,X_3=0)&amp;=\tfrac12\times0.2\times0.8\times0.8+\tfrac12\times0.8\times0.2\times0.2=0.08\\
+P(X_1=0,X_2=1,X_3=0)&amp;=\tfrac12\times0.8\times0.2\times0.8+\tfrac12\times0.2\times0.8\times0.2=0.08\\
+P(X_1=0,X_2=0,X_3=1)&amp;=\tfrac12\times0.8\times0.8\times0.2+\tfrac12\times0.2\times0.2\times0.8=0.08\\[6pt]
+P(X_1=1,X_2=1,X_3=0)&amp;=\tfrac12\times0.2\times0.2\times0.8+\tfrac12\times0.8\times0.8\times0.2=0.08\\
+P(X_1=1,X_2=0,X_3=1)&amp;=\tfrac12\times0.2\times0.8\times0.2+\tfrac12\times0.8\times0.2\times0.8=0.08\\
+P(X_1=0,X_2=1,X_3=1)&amp;=\tfrac12\times0.8\times0.2\times0.2+\tfrac12\times0.2\times0.8\times0.8=0.08\\[6pt]
+P(X_1=1,X_2=1,X_3=1)&amp;=\tfrac12\times0.2\times0.2\times0.2+\tfrac12\times0.8\times0.8\times0.8=0.26
+\end{aligned}
+\]</span></p>
+<p>이다. 1 의 개수가 같은 배열끼리 확률이 같다. 곧 독립은 아니지만 교환가능하다.</p>
+<p><code># 예제19</code></p>
+<p>사흘 동안의 날씨를 비가 오면 1, 맑으면 0 으로 적어 <span class="math inline">\(X_1,X_2,X_3\)</span> 라 하자. 첫날 비가 올 확률은 0.5 이고, 둘째 날과 셋째 날은 전날 날씨에 따라 정해진다.</p>
+<ul>
+<li>비가 온 다음 날 비가 올 확률은 0.8 이다.</li>
+<li>맑은 다음 날 비가 올 확률은 0.2 이다.</li>
+</ul>
+<p>그러면 매일 비가 올 확률은 <span class="math inline">\(0.5\times0.8+0.5\times0.2=0.5\)</span> 로 같다. 그런데 독립이 아니다.</p>
+<p><span class="math display">\[P(X_1=1,X_2=1)=0.5\times0.8=0.4\neq0.5\times0.5\]</span></p>
+<p>교환가능하지도 않다. 여덟 배열을 모두 적으면</p>
+<p><span class="math display">\[
+\begin{aligned}
+P(X_1=0,X_2=0,X_3=0)&amp;=0.5\times0.8\times0.8=0.32\\[6pt]
+P(X_1=1,X_2=0,X_3=0)&amp;=0.5\times0.2\times0.8=0.08\\
+P(X_1=0,X_2=1,X_3=0)&amp;=0.5\times0.2\times0.2=0.02\\
+P(X_1=0,X_2=0,X_3=1)&amp;=0.5\times0.8\times0.2=0.08\\[6pt]
+P(X_1=1,X_2=1,X_3=0)&amp;=0.5\times0.8\times0.2=0.08\\
+P(X_1=1,X_2=0,X_3=1)&amp;=0.5\times0.2\times0.2=0.02\\
+P(X_1=0,X_2=1,X_3=1)&amp;=0.5\times0.2\times0.8=0.08\\[6pt]
+P(X_1=1,X_2=1,X_3=1)&amp;=0.5\times0.8\times0.8=0.32
+\end{aligned}
+\]</span></p>
+<p>이다. 1 의 개수가 같아도 확률이 다르다. 비가 이어지는 배열이 번갈아 오는 배열보다 확률이 크다. 곧 독립도 아니고 교환가능하지도 않다.</p>
+<p><code>-</code> 예제17 처럼 독립이고 분포가 같으면(iid) 언제나 교환가능하다. 그런데 예제18 처럼 독립이 아니어도 교환가능할 수 있다. 그래서 교환가능성은 독립보다 약한 조건이다. 예제18 과 예제19 는 둘 다 독립이 아니지만, 예제18 의 의존은 어느 동전인지 모르는 데서 와서 순와 상관없고, 예제19 의 의존은 전날이 다음 날에 미치는 것이라 순서가 중요하다.</p>
+</section>
+<section id="b.-정의-정리-증명" class="level2">
+<h2 class="anchored" data-anchor-id="b.-정의-정리-증명">B. 정의, 정리, 증명</h2>
+<blockquote class="blockquote">
+<p><strong>정의 (교환가능성).</strong> 0 또는 1 의 값을 갖는 확률변수 <span class="math inline">\(X_1,X_2,\dots\)</span> 가 있다. 모든 <span class="math inline">\(n\)</span> 에 대하여 <span class="math inline">\(P(X_1=x_1,\dots,X_n=x_n)\)</span> 이 1 의 개수 <span class="math inline">\(x_1+\cdots+x_n\)</span> 에만 달려 있으면, 곧 1 의 개수가 같은 배열끼리 확률이 같으면 <span class="math inline">\(X_1,X_2,\dots\)</span> 는 교환가능하다고 한다.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>정리 (드 피네티).</strong> <span class="math inline">\(X_1,X_2,\dots\)</span> 가 교환가능하다고 하자. <span class="math inline">\(K_N=X_1+\cdots+X_N\)</span>, <span class="math inline">\(Y_N=\frac{K_N}{N}\)</span> 이라 할 때, <span class="math inline">\(N\to\infty\)</span> 이면 <span class="math inline">\(Y_N\)</span> 의 분포는 <span class="math inline">\([0,1]\)</span> 위의 분포 <span class="math inline">\(\pi\)</span> 로 수렴하고(약수렴) <span class="math inline">\(\pi\)</span> 는 하나뿐이다. <span class="math inline">\(Y\sim\pi\)</span> 라 하면 모든 <span class="math inline">\(n\)</span> 과 모든 <span class="math inline">\((x_1,\dots,x_n)\in\{0,1\}^n\)</span> 에 대하여 <span class="math display">\[P(X_1=x_1,\dots,X_n=x_n)=E\big(Y^k(1-Y)^{n-k}\big),\qquad k=x_1+\cdots+x_n\]</span> 이다.</p>
+</blockquote>
+<!-- 3장 B 의 (증명)부터 E. 의미 4 까지는 COMPANY/-같이하기/261130-베이지안하니-13wk-2-3장-증명이후-draft.qmd 로 옮김 (2026-11-30 · 대표 draft 표식) -->
+</section>
+</section>
+<section id="참고문헌" class="level1">
+<h1>참고문헌</h1>
+<ul>
+<li>de Finetti, B. (1937). La prévision: ses lois logiques, ses sources subjectives. <em>Annales de l’Institut Henri Poincaré</em>, 7(1), 1–68. — p.&nbsp;13. <a href="https://www.numdam.org/item/AIHP_1937__7_1_1_0.pdf">원문</a></li>
+<li>de Finetti, B. (1972). <em>Probability, Induction and Statistics</em>. John Wiley &amp; Sons. — p.&nbsp;75 (Hájek (2009) 에서 재인용).</li>
+<li>Hájek, A. (2009). Fifteen arguments against hypothetical frequentism. <em>Erkenntnis</em>, 70, 211–235. — 14절, pp.&nbsp;230–231.</li>
+<li>Hájek, A. (2023). Interpretations of probability. In E. N. Zalta &amp; U. Nodelman (Eds.), <em>The Stanford Encyclopedia of Philosophy</em> (Winter 2023 Edition). — 3.4절.</li>
+</ul>
+
+
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>de Finetti (1972), p.75; Hájek (2009), pp.230–231.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Hájek (2023) 3.4절.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Hájek (2023) 3.4절. SEP 는 이것을 가장 강한 뜻의 ‘한 번뿐인 사건(single case)’이라고 부른다.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>드 피네티(1937) p.13.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>드 피네티(1937) p.13.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>드 피네티(1937) p.13.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
+<style>
+#replBtn {
+  position: fixed; right: 20px; bottom: 20px; z-index: 1000;
+  padding: 8px 14px; border: 1px solid #d7dce3; border-radius: 999px;
+  background: #fff; color: #1b1f24; font-size: 14px; cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,.12);
+}
+#replBtn:hover { background: #f4f6f9; }
+#replBox {
+  position: fixed; right: 20px; bottom: 68px; z-index: 1000;
+  width: 460px; height: 320px;
+  display: flex; flex-direction: column;
+  border: 1px solid #d7dce3; border-radius: 10px; overflow: hidden;
+  background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.18);
+}
+/* ★ 왼쪽 위 모서리 손잡이 — CSS resize 는 오른쪽 아래만 되고 그 자리가 화면 밖이라 직접 만든다 */
+#replGrip {
+  position: absolute; left: 0; top: 0; width: 18px; height: 18px;
+  cursor: nwse-resize; z-index: 2;
+  background: linear-gradient(135deg, #b9c2cc 0 2px, transparent 2px 5px,
+                              #b9c2cc 5px 7px, transparent 7px 10px,
+                              #b9c2cc 10px 12px, transparent 12px);
+  border-top-left-radius: 10px;
+}
+#replBox iframe { flex: 1 1 auto; width: 100%; border: 0; display: block; min-height: 0; }
+#replBar {
+  flex: 0 0 auto;
+  display: flex; gap: 6px; align-items: center; justify-content: flex-end;
+  padding: 4px 8px; border-bottom: 1px solid #e7ebf2; background: #fafbfc;
+  font-size: 12px; color: #6b7480;
+}
+#replBar .grow { margin-right: auto; }
+#replBar button {
+  border: 1px solid #d7dce3; border-radius: 6px; background: #fff;
+  padding: 2px 8px; font-size: 12px; cursor: pointer; color: #1b1f24;
+}
+@media (max-width: 820px) {
+  #replBox { right: 10px; left: 10px; width: auto; height: 70vh; }
+}
+</style>
+
+<!-- 떠 있는 실행창 — BS2026-Play (JupyterLite · R webR / Python Pyodide) -->
+<button id="replBtn" type="button">▶ 실행창</button>
+
+<div id="replBox" hidden="">
+  <div id="replGrip" title="끌어서 크기 조절"></div>
+  <div id="replBar">
+    <span class="grow">실행창</span>
+    <button type="button" data-kernel="R" title="R (webR)">R</button>
+    <button type="button" data-kernel="python">Python</button>
+    <button type="button" id="replLab" title="노트북(JupyterLab) 새 창">↗ Lab</button>
+    <button type="button" id="replClose" title="닫기">✕</button>
+  </div>
+  <iframe id="replFrame" title="BS2026 실행창" loading="lazy"></iframe>
+</div>
+
+<script>
+(function () {
+  var BASE = "https://guebin.github.io/BS2026-Play/repl/index.html";
+  var btn = document.getElementById("replBtn");
+  var box = document.getElementById("replBox");
+  var frame = document.getElementById("replFrame");
+  if (!btn || !box || !frame) return;
+
+  // ★ 커널 이름은 대소문자를 가린다 — R 은 "webR" (실측 2026-09-08)
+  var KERNEL = { R: "webR", python: "python" };
+  var current = localStorage.getItem("bs2026-repl-kernel") || "R";
+
+  function kernelParam(which) { return KERNEL[which] || KERNEL.R; }
+
+  function load(which) {
+    current = which;
+    try { localStorage.setItem("bs2026-repl-kernel", which); } catch (e) {}
+    var want = BASE + "?kernel=" + kernelParam(which) + "&toolbar=1";
+    frame.setAttribute("src", want);
+    box.querySelectorAll("[data-kernel]").forEach(function (b) {
+      b.style.fontWeight = (b.dataset.kernel === which) ? "700" : "400";
+    });
+  }
+
+  btn.addEventListener("click", function () {
+    box.hidden = !box.hidden;                       // 접어도 iframe 은 살아 있다 (변수 유지)
+    btn.textContent = box.hidden ? "▶ 실행창" : "▼ 실행창";
+    if (!box.hidden && !frame.getAttribute("src")) load(current);
+  });
+
+  box.querySelectorAll("[data-kernel]").forEach(function (b) {
+    b.addEventListener("click", function () { load(b.dataset.kernel); });
+  });
+
+  // ★ 왼쪽 위를 끌면 오른쪽·아래는 고정한 채 폭·높이가 는다
+  (function () {
+    var grip = document.getElementById("replGrip");
+    var start = null;
+    grip.addEventListener("pointerdown", function (e) {
+      start = { x: e.clientX, y: e.clientY, w: box.offsetWidth, h: box.offsetHeight };
+      grip.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    grip.addEventListener("pointermove", function (e) {
+      if (!start) return;
+      var w = start.w - (e.clientX - start.x);
+      var h = start.h - (e.clientY - start.y);
+      // ★ 위로는 네비바(상단 배너) 아래까지만 — 그 위로 올라가면 가려서 못 쓴다
+      var nav = document.querySelector(".navbar, header#quarto-header, #quarto-header");
+      var top = nav ? nav.getBoundingClientRect().bottom + 8 : 8;
+      var maxH = window.innerHeight - top - 76;      // 76 = 아래 버튼 자리
+      box.style.width  = Math.max(320, Math.min(w, window.innerWidth - 40)) + "px";
+      box.style.height = Math.max(240, Math.min(h, maxH)) + "px";
+    });
+    function end(e) { if (start) { start = null; try { grip.releasePointerCapture(e.pointerId); } catch (_) {} } }
+    grip.addEventListener("pointerup", end);
+    grip.addEventListener("pointercancel", end);
+  })();
+
+  document.getElementById("replClose").addEventListener("click", function () {
+    box.hidden = true; btn.textContent = "▶ 실행창";
+  });
+
+  document.getElementById("replLab").addEventListener("click", function () {
+    // ★ 크기를 주면 브라우저가 «별도 창»으로 연다 (탭이 아니라)
+    var w = Math.min(1200, Math.round(screen.availWidth  * 0.8));
+    var h = Math.min(860,  Math.round(screen.availHeight * 0.85));
+    var x = Math.round((screen.availWidth  - w) / 2);
+    var y = Math.round((screen.availHeight - h) / 2);
+    window.open(
+      "https://guebin.github.io/BS2026-Play/lab/index.html",
+      "bs2026lab",
+      "popup=yes,width=" + w + ",height=" + h + ",left=" + x + ",top=" + y +
+      ",noopener,resizable=yes,scrollbars=yes"
+    );
+  });
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
