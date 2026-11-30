@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -11,9 +11,6 @@
 
 <title>13wk-2: 베이지안의 역사 (2) – BS2026</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -37,14 +34,15 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-8b4baf804e461d9b72633f0de59a0cac.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-3e8e79f88d1bde9ba70f99b7ac2b4743.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-3bbbbd466991e281563892c5dce73c3d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -79,7 +77,7 @@ table { width: auto !important; margin-left: auto !important; margin-right: auto
 </style>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -278,7 +276,7 @@ window.Quarto = {
 <li><span class="math inline">\({\cal F}=\big\{\emptyset,\{\text{앞면}\},\{\text{뒷면}\},\{\text{앞면},\text{뒷면}\}\big\}\)</span></li>
 <li><span class="math inline">\(P\)</span>: <span class="math inline">\(P(\emptyset)=0\)</span>, <span class="math inline">\(P(\{\text{앞면}\})=0.6\)</span>, <span class="math inline">\(P(\{\text{뒷면}\})=0.4\)</span>, <span class="math inline">\(P(\{\text{앞면},\text{뒷면}\})=1\)</span></li>
 </ul>
-<p>분명히 <span class="math inline">\((\Omega,{\cal F})\)</span>는 가측공간이고 <span class="math inline">\(P\)</span>는 <span class="math inline">\((\Omega, {\cal F})\)</span> 위에서의 확률임. 그런데 이 예제는 고전적 해석이 잘 동작하지 않음. (근원사건이 equally likely 하지 않아서) 그렇지만 이건 해석 도구를 개선해야할 문제라고 생각하지 확률의 정의가 아쉬운건 아님.</p>
+<p>분명히 <span class="math inline">\((\Omega,{\cal F})\)</span>는 가측공간이고 <span class="math inline">\(P\)</span>는 <span class="math inline">\((\Omega, {\cal F})\)</span> 위에서의 확률임. 그런데 이 예제는 고전적 해석이 잘 동작하지 않음. (근원사건이 equally likely 하지 않아서)</p>
 <p><code># 예제3</code> – 로또 당첨</p>
 <ul>
 <li><span class="math inline">\(\Omega=\{\text{당첨},\text{당첨되지 않음}\}\)</span></li>
@@ -299,7 +297,7 @@ window.Quarto = {
 <p><code>-</code> 확률을 어떤 사건을 반복하였을때 일어나는 상대빈도수로 봐야한다. 같은 시행을 <span class="math inline">\(n\)</span>번 반복했을 때 사건 <span class="math inline">\(A\)</span>가 일어난 횟수를 <span class="math inline">\(n_A\)</span>라고 하면</p>
 <p><span class="math display">\[P(A)=\lim_{n\to\infty}\frac{n_A}{n}\]</span></p>
 <p><code>-</code> 고전적확률과 달리 빈도적확률은 선험적지식이 아니라 귀납적으로 도출된 지식으로 본다.</p>
-<p><code>-</code> 이 해석은 대부분 유용하지만</p>
+<p><code>-</code> 이 해석은 대부분 유용하다. 그런데 가끔 그렇지 못할 때가 있다.</p>
 <p><code># 예제5</code> – 두 사람의 동전 내기</p>
 <p>공평한 동전을 끝없이 던진다고 하자. 두 사람, 베이와 지안이 매번 내기를 건다.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 <ol type="1">
@@ -327,20 +325,20 @@ window.Quarto = {
 <p><img src="attachments/261130-몽상가-빈도-두사람동전내기-매트릭스-아래칸-세줄.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
 </figure>
 </div>
-<p>지안이 H 에 거는 구간에서는 두 사람이 같은 면에 걸었으므로 둘 다 맞히는 일이 절반쯤 일어나고, T 에 거는 구간에서는 한 번도 일어나지 않는다.</p>
+<p>베이와 지안이 같은 면에 거는 구간에서는 사건 <span class="math inline">\(A \cap B = A = B\)</span> 이므로 둘 다 맞히는 일이 절반쯤 일어나고, 베이와 지안이 다른 면에 거는 구간에서는 사건 <span class="math inline">\(A \cap B =\emptyset\)</span> 이므로 둘 다 맞치는 일이 한번도 일어날 수 없다.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
+<col style="width: 11%">
+<col style="width: 4%">
+<col style="width: 23%">
+<col style="width: 9%">
+<col style="width: 22%">
+<col style="width: 28%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>끝난 구간의 길이</th>
-<th>지안이 건 면</th>
+<th>일치여부</th>
 <th>그 구간의 <span class="math inline">\(n_{A\cap B}\)</span></th>
 <th>그때까지 <span class="math inline">\(n\)</span></th>
 <th>그때까지 <span class="math inline">\(n_{A\cap B}\)</span></th>
@@ -350,7 +348,7 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td><span class="math inline">\(2^0\)</span></td>
-<td>H</td>
+<td>일치</td>
 <td>0.5</td>
 <td>1</td>
 <td>0.5</td>
@@ -358,7 +356,7 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td><span class="math inline">\(2^1\)</span></td>
-<td>T</td>
+<td>불일치</td>
 <td>0</td>
 <td>3</td>
 <td>0.5</td>
@@ -366,7 +364,7 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td><span class="math inline">\(2^2\)</span></td>
-<td>H</td>
+<td>일치</td>
 <td>2</td>
 <td>7</td>
 <td>2.5</td>
@@ -374,7 +372,7 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td><span class="math inline">\(2^3\)</span></td>
-<td>T</td>
+<td>불일치</td>
 <td>0</td>
 <td>15</td>
 <td>2.5</td>
@@ -382,7 +380,7 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td><span class="math inline">\(2^4\)</span></td>
-<td>H</td>
+<td>일치</td>
 <td>8</td>
 <td>31</td>
 <td>10.5</td>
@@ -390,7 +388,7 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td><span class="math inline">\(2^5\)</span></td>
-<td>T</td>
+<td>불일치</td>
 <td>0</td>
 <td>63</td>
 <td>10.5</td>
@@ -398,7 +396,7 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td><span class="math inline">\(2^6\)</span></td>
-<td>H</td>
+<td>일치</td>
 <td>32</td>
 <td>127</td>
 <td>42.5</td>
@@ -406,7 +404,7 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td><span class="math inline">\(2^7\)</span></td>
-<td>T</td>
+<td>불일치</td>
 <td>0</td>
 <td>255</td>
 <td>42.5</td>
@@ -414,7 +412,7 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td><span class="math inline">\(2^8\)</span></td>
-<td>H</td>
+<td>일치</td>
 <td>128</td>
 <td>511</td>
 <td>170.5</td>
@@ -422,7 +420,7 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td><span class="math inline">\(2^9\)</span></td>
-<td>T</td>
+<td>불일치</td>
 <td>0</td>
 <td>1023</td>
 <td>170.5</td>
@@ -430,7 +428,7 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td><span class="math inline">\(2^{10}\)</span></td>
-<td>H</td>
+<td>일치</td>
 <td>512</td>
 <td>2047</td>
 <td>682.5</td>
@@ -438,7 +436,7 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>H 구간이 끝날 때마다 <span class="math inline">\(0.5000, 0.3571, 0.3387, 0.3346, \dots\)</span> 로 <span class="math inline">\(\frac13\)</span> 에 다가가고, T 구간이 끝날 때마다 <span class="math inline">\(\frac16\)</span> 이 된다. 구간은 끝없이 이어지므로 <span class="math inline">\(\frac{n_{A\cap B}}{n}\)</span> 은 <span class="math inline">\(\frac13\)</span> 근처와 <span class="math inline">\(\frac16\)</span> 근처를 끝없이 오가고, 극한이 없다.</p>
+<p>H 구간이 끝날 때마다 <span class="math inline">\(0.5000, 0.3571, 0.3387, 0.3346, \dots\)</span> 로 <span class="math inline">\(\frac13\)</span> 에 다가가고, T 구간이 끝날 때마다 <span class="math inline">\(0.1667, 0.1667, 0.1667, 0.1667, \dots\)</span> 로 <span class="math inline">\(\frac16\)</span> 이 된다. 구간은 끝없이 이어지므로 <span class="math inline">\(\frac{n_{A\cap B}}{n}\)</span> 은 <span class="math inline">\(\frac13\)</span> 근처와 <span class="math inline">\(\frac16\)</span> 근처를 끝없이 오가고, 극한이 없다.</p>
 <p><code>(4)</code> <span class="math inline">\(P(A\cup B)\)</span> 도 정의되지 않는다.</p>
 <p>그림1의 아래 칸을 지안의 구간별로 다시 보자.</p>
 <div class="quarto-figure quarto-figure-center">
@@ -459,7 +457,7 @@ window.Quarto = {
 <thead>
 <tr class="header">
 <th>끝난 구간의 길이</th>
-<th>지안이 건 면</th>
+<th>일치여부</th>
 <th>그 구간의 <span class="math inline">\(n_{A\cup B}\)</span></th>
 <th>그때까지 <span class="math inline">\(n\)</span></th>
 <th>그때까지 <span class="math inline">\(n_{A\cup B}\)</span></th>
@@ -469,7 +467,7 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td><span class="math inline">\(2^0\)</span></td>
-<td>H</td>
+<td>일치</td>
 <td>0.5</td>
 <td>1</td>
 <td>0.5</td>
@@ -477,7 +475,7 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td><span class="math inline">\(2^1\)</span></td>
-<td>T</td>
+<td>불일치</td>
 <td>2</td>
 <td>3</td>
 <td>2.5</td>
@@ -485,7 +483,7 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td><span class="math inline">\(2^2\)</span></td>
-<td>H</td>
+<td>일치</td>
 <td>2</td>
 <td>7</td>
 <td>4.5</td>
@@ -493,7 +491,7 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td><span class="math inline">\(2^3\)</span></td>
-<td>T</td>
+<td>불일치</td>
 <td>8</td>
 <td>15</td>
 <td>12.5</td>
@@ -501,7 +499,7 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td><span class="math inline">\(2^4\)</span></td>
-<td>H</td>
+<td>일치</td>
 <td>8</td>
 <td>31</td>
 <td>20.5</td>
@@ -509,7 +507,7 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td><span class="math inline">\(2^5\)</span></td>
-<td>T</td>
+<td>불일치</td>
 <td>32</td>
 <td>63</td>
 <td>52.5</td>
@@ -517,7 +515,7 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td><span class="math inline">\(2^6\)</span></td>
-<td>H</td>
+<td>일치</td>
 <td>32</td>
 <td>127</td>
 <td>84.5</td>
@@ -525,7 +523,7 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td><span class="math inline">\(2^7\)</span></td>
-<td>T</td>
+<td>불일치</td>
 <td>128</td>
 <td>255</td>
 <td>212.5</td>
@@ -533,7 +531,7 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td><span class="math inline">\(2^8\)</span></td>
-<td>H</td>
+<td>일치</td>
 <td>128</td>
 <td>511</td>
 <td>340.5</td>
@@ -541,7 +539,7 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td><span class="math inline">\(2^9\)</span></td>
-<td>T</td>
+<td>불일치</td>
 <td>512</td>
 <td>1023</td>
 <td>852.5</td>
@@ -549,7 +547,7 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td><span class="math inline">\(2^{10}\)</span></td>
-<td>H</td>
+<td>일치</td>
 <td>512</td>
 <td>2047</td>
 <td>1364.5</td>
@@ -557,7 +555,7 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>H 구간이 끝날 때마다 <span class="math inline">\(0.5000, 0.6429, 0.6613, 0.6654, \dots\)</span> 로 <span class="math inline">\(\frac23\)</span> 에 다가가고, T 구간이 끝날 때마다 <span class="math inline">\(\frac56\)</span> 이 된다. 구간은 끝없이 이어지므로 <span class="math inline">\(\frac{n_{A\cup B}}{n}\)</span> 은 <span class="math inline">\(\frac23\)</span> 근처와 <span class="math inline">\(\frac56\)</span> 근처를 끝없이 오가고, 극한이 없다.</p>
+<p>H 구간이 끝날 때마다 <span class="math inline">\(0.5000, 0.6429, 0.6613, 0.6654, \dots\)</span> 로 <span class="math inline">\(\frac23\)</span> 에 다가가고, T 구간이 끝날 때마다 <span class="math inline">\(0.8333, 0.8333, 0.8333, 0.8333, \dots\)</span> 로 <span class="math inline">\(\frac56\)</span> 이 된다. 구간은 끝없이 이어지므로 <span class="math inline">\(\frac{n_{A\cup B}}{n}\)</span> 은 <span class="math inline">\(\frac23\)</span> 근처와 <span class="math inline">\(\frac56\)</span> 근처를 끝없이 오가고, 극한이 없다.</p>
 <p>(충돌에 대한 해설)</p>
 <p><code>-</code> 정리하면:</p>
 <div class="quarto-figure quarto-figure-center">
@@ -1184,7 +1182,7 @@ P(X_1=1,X_2=1,X_3=1)&amp;=0.5\times0.8\times0.8=0.32
 <ol>
 <li id="fn1"><p>de Finetti (1972), p.75; Hájek (2009), pp.230–231.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn2"><p>Hájek (2023) 3.4절.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>Hájek (2023) 3.4절. SEP 는 이것을 가장 강한 뜻의 ‘한 번뿐인 사건(single case)’이라고 부른다.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Hájek (2023) 3.4절. SEP 는 이것을 가장 강한 뜻의 ’한 번뿐인 사건(single case)’이라고 부른다.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn4"><p>드 피네티(1937) p.13.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn5"><p>드 피네티(1937) p.13.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn6"><p>드 피네티(1937) p.13.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
