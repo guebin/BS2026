@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.9.38">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -11,6 +11,9 @@
 
 <title>13wk-2: 베이지안의 역사 (2) – BS2026</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -34,15 +37,14 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-8b4baf804e461d9b72633f0de59a0cac.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-3bbbbd466991e281563892c5dce73c3d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-3e8e79f88d1bde9ba70f99b7ac2b4743.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -77,7 +79,7 @@ table { width: auto !important; margin-left: auto !important; margin-right: auto
 </style>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -162,11 +164,6 @@ window.Quarto = {
   <li><a href="#e.-연도" id="toc-e.-연도" class="nav-link" data-scroll-target="#e.-연도">E. 연도</a></li>
   <li><a href="#f.-정리" id="toc-f.-정리" class="nav-link" data-scroll-target="#f.-정리">F. 정리</a></li>
   </ul></li>
-  <li><a href="#드-피네티의-교환가능성" id="toc-드-피네티의-교환가능성" class="nav-link" data-scroll-target="#드-피네티의-교환가능성">3. 드 피네티의 교환가능성</a>
-  <ul class="collapse">
-  <li><a href="#a.-교환가능성" id="toc-a.-교환가능성" class="nav-link" data-scroll-target="#a.-교환가능성">A. 교환가능성</a></li>
-  <li><a href="#b.-정의-정리-증명" id="toc-b.-정의-정리-증명" class="nav-link" data-scroll-target="#b.-정의-정리-증명">B. 정의, 정리, 증명</a></li>
-  </ul></li>
   <li><a href="#참고문헌" id="toc-참고문헌" class="nav-link" data-scroll-target="#참고문헌">참고문헌</a></li>
   </ul>
 </nav>
@@ -207,6 +204,7 @@ window.Quarto = {
 
 <section id="강의영상" class="level1">
 <h1>1. 강의영상</h1>
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/playlist?list=PLOF1iAKpGXk4&amp;si=UUrLmX5SL3gwO9GI" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
 </section>
 <section id="확률을-해석하는-다양한-관점" class="level1">
 <h1>2. 확률을 해석하는 다양한 관점</h1>
@@ -260,7 +258,7 @@ window.Quarto = {
 <li>만약에 근원사건들이 equally likely를 가정할 수 없다면 어쩔래?</li>
 <li>순환오류: 확률을 설명하는데 확률의 개념을 가져오면 어쩌자는 거지?</li>
 </ul>
-<p><code>-</code> 이 해석은 확률의 공리로 정의되는 <span class="math inline">\((\Omega, {\cal F}, P)\)</span>를 반도 적절히 해석하지 못한다.</p>
+<p><code>-</code> 이 해석은 확률의 공리로 정의되는 <span class="math inline">\((\Omega, {\cal F}, P)\)</span>를 적절히 해석하지 못한다.</p>
 <p><code># 예제1</code> – 동전던지기</p>
 <p>공평한 동전을 던지는 시행을 상상하자.</p>
 <ul>
@@ -339,10 +337,10 @@ window.Quarto = {
 <tr class="header">
 <th>끝난 구간의 길이</th>
 <th>일치여부</th>
-<th>그 구간의 <span class="math inline">\(n_{A\cap B}\)</span></th>
+<th>그 구간의 <span class="math inline">\(n_{A\cap B}\)</span> (기댓값)</th>
 <th>그때까지 <span class="math inline">\(n\)</span></th>
-<th>그때까지 <span class="math inline">\(n_{A\cap B}\)</span></th>
-<th><span class="math inline">\(\frac{n_{A\cap B}}{n}\)</span></th>
+<th>그때까지 <span class="math inline">\(n_{A\cap B}\)</span> (기댓값)</th>
+<th><span class="math inline">\(\frac{n_{A\cap B}}{n}\)</span> (기댓값)</th>
 </tr>
 </thead>
 <tbody>
@@ -458,10 +456,10 @@ window.Quarto = {
 <tr class="header">
 <th>끝난 구간의 길이</th>
 <th>일치여부</th>
-<th>그 구간의 <span class="math inline">\(n_{A\cup B}\)</span></th>
+<th>그 구간의 <span class="math inline">\(n_{A\cup B}\)</span> (기댓값)</th>
 <th>그때까지 <span class="math inline">\(n\)</span></th>
-<th>그때까지 <span class="math inline">\(n_{A\cup B}\)</span></th>
-<th><span class="math inline">\(\frac{n_{A\cup B}}{n}\)</span></th>
+<th>그때까지 <span class="math inline">\(n_{A\cup B}\)</span> (기댓값)</th>
+<th><span class="math inline">\(\frac{n_{A\cup B}}{n}\)</span> (기댓값)</th>
 </tr>
 </thead>
 <tbody>
@@ -560,8 +558,8 @@ window.Quarto = {
 <p><code>-</code> 정리하면:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="attachments/261130-몽상가-빈도-두사람동전내기-상대빈도-색점선.png" class="img-fluid figure-img" style="width:100.0%"></p>
-<figcaption>그림2: 예제5. <span class="math inline">\(n\)</span> 에 따른 상대빈도 <span class="math inline">\(\frac{n_A}{n}\)</span>, <span class="math inline">\(\frac{n_B}{n}\)</span>, <span class="math inline">\(\frac{n_{A\cap B}}{n}\)</span>, <span class="math inline">\(\frac{n_{A\cup B}}{n}\)</span> (그림1과 같은 수열, 가로축은 로그 눈금).</figcaption>
+<p><img src="attachments/261130-몽상가-빈도-두사람동전내기-상대빈도-기댓값.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>그림2: 예제5. <span class="math inline">\(n\)</span> 에 따른 상대빈도 <span class="math inline">\(\frac{n_A}{n}\)</span>, <span class="math inline">\(\frac{n_B}{n}\)</span>, <span class="math inline">\(\frac{n_{A\cap B}}{n}\)</span>, <span class="math inline">\(\frac{n_{A\cup B}}{n}\)</span> 의 기댓값 (가로축은 로그 눈금).</figcaption>
 </figure>
 </div>
 <p><code>-</code> 공리적확률과 충돌</p>
@@ -623,7 +621,7 @@ window.Quarto = {
 </table>
 <p>동전이 어떻게 나오든 장하니는 잃는다. 뒷면이 나와도 1.0, 앞면이 나오면 2.0 을 잃는다.</p>
 <p><code>#</code></p>
-<p><code>-</code> 더치북: 상대가 내가 매긴 표 값에 맞춰 표를 사고팔기만 해서, 세상이 어떻게 되든 나를 확실히 잃게 만드는 내기, 또는 그런 내기들의 묶음을 더치북이라 한다. 예제7 에서 최규빈이 뒷면 표를 2.0 에 판 것이 더치북이다. 장하니는 뒷면이 나와도 앞면이 나와도 잃는다. 장하니가 더치북을 당한 까닭은 맞아도 1 밖에 주지 않는 표에 1 보다 큰 값을 매겼기 때문이다. 이처럼 어떤 사람이 매긴 표 값들로 더치북을 짤 수 있으면 그 사람의 믿음의 정도는 합리적이지 않다(정합적이지 않다)고 하고, 더치북을 짤 수 없으면 합리적이다(정합적이다)고 한다.</p>
+<p><code>-</code> 더치북: 상대가 내가 매긴 표 값에 맞춰 표를 사고팔기만 해서, 세상이 어떻게 되든 내가 확실히 잃게 만드는 내기, 또는 그런 내기들의 묶음을 더치북이라 한다. 예제7 에서 최규빈이 뒷면 표를 2.0 에 판 것이 더치북이다. 장하니는 뒷면이 나와도 앞면이 나와도 잃는다. 장하니가 더치북을 당한 이유는 맞아도 1 밖에 주지 않는 표에 1 보다 큰 값을 매겼기 때문이다. 이처럼 어떤 사람이 매긴 표 값들로 더치북을 짤 수 있으면 그 사람의 믿음의 정도는 합리적이지 않다(정합적이지 않다)고 하고, 더치북을 짤 수 없으면 합리적이다(정합적이다)고 한다.</p>
 <p><code>-</code> 주관적 확률의 인정조건 = 더치북을 만들 수 없다.</p>
 <p><code># 예제8</code> – 앞면 0.8</p>
 <p>장하니는 동전을 던질 때 앞면이 나오리라는 믿음의 정도를 0.8 로 가지고 있다고 하자. 곧 장하니는 “동전을 던져서 앞면이면 1 을 주겠음”이라는 표를 0.8 에 매긴 것이다. (이 값에 사고팔 수 있음)</p>
@@ -841,14 +839,14 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>날씨가 어떻게 되든 장하니는 0.1 을 잃는다. 곧 더치북이다.</p>
+<p>날씨가 어떻게 되든 장하니는 0.1 을 잃는다. 더치북이다.</p>
 <p><code>#</code></p>
 <p><code>-</code> 더치북을 당하지 않으려면 일단 “유한가법성을 만족”해야 한다. 곧 함께 일어나지 않는 두 사건(비, 눈)의 표 값을 더하면, 둘 가운데 하나가 일어나는 사건(비나 눈)의 표 값과 같아야 한다. (이것도 확률의 공리….는 아니구나, 가산가법성이 아니네???)</p>
 <p><code>-</code> 참고: 유한개의 더치북으로는 가산가법성을 이끌어낼 수 없다. 드 피네티가 가산가법성을 거부한 이유임. 참고로 무한개의 내기로 짠 더치북으로는 가산가법성을 이끌어낼 수 있다.</p>
 <blockquote class="blockquote">
 <p>제 생각: 드 피네티가 콜모고로프식 확률의 공리라는 틀에 주관적확률을 끼워맞추는걸 끝까지 거부했다고 보는게 타당할 것 같음.</p>
 </blockquote>
-<p><code>-</code> 더치북 논증의 결론: 더치북을 만들 수 없다는 것과, 가산가법성을 유한가법성으로 바꾼 확률의 공리 1–3 을 만족한다는 것은 동치이다.</p>
+<p><code>-</code> 더치북 논증의 결론: 유한 더치북을 만들 수 없다는 것과, 가산가법성을 유한가법성으로 바꾼 확률의 공리 1–3 을 만족한다는 것은 동치이다.</p>
 <p><code>-</code> 예제5 와 예제6 도 주관적 확률로 보면 문제가 없다.</p>
 <p><code># 예제12</code> – 두 사람의 동전 내기를 주관적 확률로</p>
 <p>예제5 의 동전 던지기를 다시 보자. 주관적 확률은 상대빈도의 극한을 묻지 않고, 던지기 한 번 한 번에 표 값을 매긴다. 장하니는 동전이 공평하다고 믿는다고 하자. <span class="math inline">\(n\)</span> 번째 던지기에서 <span class="math inline">\(A\)</span> = “베이가 맞힌다”, <span class="math inline">\(B\)</span> = “지안이 맞힌다” 라고 하면, 베이와 지안이 어느 면에 걸든 동전이 공평하므로 장하니는 두 표에 모두 <span class="math inline">\(\frac12\)</span> 를 매긴다. (이 값에 사고팔 수 있음)</p>
@@ -871,7 +869,7 @@ window.Quarto = {
 </tbody>
 </table>
 <p>이러한 매김에는 더치북을 만들 수 없다. 따라서 이것은 주관적 확률로 인정받는다. 빈도적 해석에서는 <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> 에만 값이 있고 <span class="math inline">\(A\cup B\)</span> 에는 값이 없어서 시그마필드가 되지 못하는 것이 문제였다. 주관적 확률은 사고파는 표에만 값을 매기면 되므로, 표가 두 개뿐이어도 더치북만 만들 수 없으면 된다.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
-<p><code>-</code> 예제12 에서 <span class="math inline">\(A\cap B\)</span>, <span class="math inline">\(A\cup B\)</span> 의 표 값은 하나로 정해지지 않는다. <span class="math inline">\(P(A)=P(B)=\frac12\)</span> 와 맞으려면 <span class="math inline">\(P(A\cap B)\)</span> 는 <span class="math inline">\(0\)</span> 과 <span class="math inline">\(\frac12\)</span> 사이, <span class="math inline">\(P(A\cup B)\)</span> 는 <span class="math inline">\(\frac12\)</span> 와 <span class="math inline">\(1\)</span> 사이에 있어야 하고, 그 범위 안이면 어느 값이든 정합적이다. 그러니 <span class="math inline">\(A\cap B\)</span>, <span class="math inline">\(A\cup B\)</span> 는 그냥 확률이 어떤 범위 안에 있는 사건이라고 해석하면 그만이다.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<p><code>-</code> 예제12 에서 <span class="math inline">\(A\cap B\)</span>, <span class="math inline">\(A\cup B\)</span> 의 표 값은 하나로 정해지지 않는다. <span class="math inline">\(P(A)=P(B)=\frac12\)</span> 와 맞으려면 <span class="math inline">\(P(A\cap B)\)</span> 는 <span class="math inline">\(0\)</span> 과 <span class="math inline">\(\frac12\)</span> 사이, <span class="math inline">\(P(A\cup B)\)</span> 는 <span class="math inline">\(\frac12\)</span> 와 <span class="math inline">\(1\)</span> 사이에 있어야 하고, 그 범위 안이면 어느 값이든 정합적이다(더치북이 아니다). 그러니 <span class="math inline">\(A\cap B\)</span>, <span class="math inline">\(A\cup B\)</span> 는 그냥 확률이 어떤 범위 안에 있는 사건이라고 해석하면 그만이다.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
 <p><code># 예제13</code> – 우주의 운명을 주관적 확률로</p>
 <p>예제6 의 우주를 다시 보자. 장하니는 우주가 닫혀 있으리라는 믿음의 정도를 0.3, 열려 있으리라는 믿음의 정도를 0.7 로 가지고 있다고 하자. 곧 장하니는 “우주가 닫혀 있으면 1 을 주겠음”이라는 표를 0.3 에, “우주가 열려 있으면 1 을 주겠음”이라는 표를 0.7 에 매긴 것이다. (이 값에 사고팔 수 있음) 우주는 하나뿐이라 되풀이할 수 없지만, 표의 값은 이렇게 매길 수 있다. 이러한 매김에 더치북을 만들 수 없고, 장하니의 믿음은 주관적 확률로 인정받는다. 빈도적 해석과 달리 주관적 확률은 한 번뿐인 사건에도 값을 줄 수 있다.</p>
 <p><code># 예제14</code> – 자연수 하나에 0.01</p>
@@ -912,7 +910,7 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>어떤 수가 뽑히든 장하니는 잃는다. 곧 더치북이다. 0.01 대신 아무리 작은 양수를 매겨도, 값을 더해 1 을 넘을 만큼 표를 많이 팔면 마찬가지다. 그러니 모든 수를 똑같이 믿는다면 수 하나의 표 값은 0 이어야 한다.</p>
+<p>어떤 수가 뽑히든 장하니는 잃는다. 더치북이다. 0.01 대신 아무리 작은 양수를 매겨도, 값을 더해 1 을 넘을 만큼 표를 많이 팔면 마찬가지다. 그러니 모든 수를 똑같이 믿는다면 수 하나의 표 값은 0 이어야 한다.</p>
 <p><code># 예제15</code> – 수 하나는 0, 짝수는 1/2</p>
 <p>장하니는 수 하나하나에는 0, 짝수에는 <span class="math inline">\(\frac12\)</span>, 홀수에는 <span class="math inline">\(\frac12\)</span>, 자연수 전체에는 1 을 믿음의 정도로 준다고 하자. 곧 장하니는 표에 다음과 같이 값을 매긴 것이다. (이 값에 사고팔 수 있음) 다만 한 번에 사고팔 수 있는 표는 유한 개라고 하자. 무한히 많은 표는 실제로 다 사고팔고 정산할 수 없기 때문이다.</p>
 <table class="caption-top table">
@@ -943,7 +941,7 @@ window.Quarto = {
 </table>
 <p>이를테면 최규빈이 짝수 표와 홀수 표를 <span class="math inline">\(\frac12\)</span> 에 하나씩 팔면 장하니는 1 을 내고 무엇이 뽑히든 1 을 받아 손익이 0 이다. 최규빈이 1 부터 100 까지 표 100 장을 0 에 사 가면 장하니는 뽑은 수가 100 이하일 때만 1 을 내주고, 101 이상이면 아무것도 내주지 않는다. 이 값들은 유한가법성을 만족하므로, 표를 유한 개만 사고팔아서는 어떻게 짜도 장하니를 확실히 잃게 만들 수 없다. 곧 유한 개의 내기로는 더치북을 만들 수 없고, 드 피네티의 기준으로 장하니의 믿음은 주관적 확률로 인정받는다.</p>
 <p><code># 예제16</code> – 표를 무한히 많이 사고팔면</p>
-<p>이번에는 표를 무한히 많이 사고팔 수 있다고 하자. 예제15 의 장하니에게 최규빈이</p>
+<p>이번에는 표를 무한히 많이 사고팔 수 있다고 하자. (참고로 드 피네티는 이러한 거래를 인정하지 않음) 예제15 의 장하니에게 최규빈이</p>
 <blockquote class="blockquote">
 <p>최규빈: 1 이 뽑히면 1 을 주는 표, 2 가 뽑히면 1 을 주는 표, 3 이 뽑히면 1 을 주는 표, … 를 모두 0 에 살게요.</p>
 </blockquote>
@@ -974,7 +972,10 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>어떤 수가 뽑히든 장하니는 1 을 잃는다. 표를 무한히 많이 사고팔면 더치북이 된다. 수 하나하나의 값을 다 더하면 <span class="math inline">\(0+0+\cdots=0\)</span> 인데 자연수 전체의 값은 1 이라, 장하니의 믿음이 가산가법성을 어기기 때문이다. 드 피네티는 정합성을 유한 개의 내기로만 따졌으므로 예제15 의 믿음을 주관적 확률로 인정한다.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<p>어떤 수가 뽑히든 장하니는 1 을 잃는다. 따라서 더치북이다. (참고로 드 피네티는 이걸 더치북이라 인정하지 않음) 따라서 이 주관적 확률은 인정하지 않는다.</p>
+<blockquote class="blockquote">
+<p>사실 이것은 더치북이라고 보는 쪽과 보지 않는 쪽으로 갈리는데, 드 피네티는 더치북으로 보지 않았다. 왜냐하면 무한번의 거래를 (그것이 비록 셀 수 있는 무한이라 할지라도) 인정하지 않았기 때문이다.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+</blockquote>
 <p><code>-</code> 참고: 더치북을 당하지 않는 내기는 공평한 내기라는 뜻이 아니다.</p>
 </section>
 <section id="e.-연도" class="level2">
@@ -1071,97 +1072,7 @@ window.Quarto = {
 </tbody>
 </table>
 <!-- colwidths: 2 12 6 -->
-</section>
-</section>
-<section id="드-피네티의-교환가능성" class="level1">
-<h1>3. 드 피네티의 교환가능성</h1>
-<section id="a.-교환가능성" class="level2">
-<h2 class="anchored" data-anchor-id="a.-교환가능성">A. 교환가능성</h2>
-<p><code>-</code> 교환가능성: 동전을 던져서 나온 결과가</p>
-<ul>
-<li>0, 0, 1, 1</li>
-</ul>
-<p>이라고 하자. 이러한 결과가 나올 확률과 아래의 결과들이 나올 확률이 같다고 볼 수 있을까?</p>
-<ul>
-<li>0, 1, 0, 1</li>
-<li>1, 0, 0, 1</li>
-<li>0, 1, 1, 0</li>
-<li>1, 0, 1, 0</li>
-<li>1, 1, 0, 0</li>
-</ul>
-<p>만약에 그렇다면 우리는 이것을 “교환가능하다” 라고 표현한다. (정확한 정의는 추후 다시 논의)</p>
-<p><code># 예제17</code></p>
-<p><span class="math inline">\(X_1,X_2,X_3\overset{i.i.d.}{\sim}Ber(0.6)\)</span> 라고 하자.</p>
-<p>여덟 배열을 모두 적으면</p>
-<p><span class="math display">\[
-\begin{aligned}
-P(X_1=0,X_2=0,X_3=0)&amp;=0.4\times0.4\times0.4=0.064\\[6pt]
-P(X_1=1,X_2=0,X_3=0)&amp;=0.6\times0.4\times0.4=0.096\\
-P(X_1=0,X_2=1,X_3=0)&amp;=0.4\times0.6\times0.4=0.096\\
-P(X_1=0,X_2=0,X_3=1)&amp;=0.4\times0.4\times0.6=0.096\\[6pt]
-P(X_1=1,X_2=1,X_3=0)&amp;=0.6\times0.6\times0.4=0.144\\
-P(X_1=1,X_2=0,X_3=1)&amp;=0.6\times0.4\times0.6=0.144\\
-P(X_1=0,X_2=1,X_3=1)&amp;=0.4\times0.6\times0.6=0.144\\[6pt]
-P(X_1=1,X_2=1,X_3=1)&amp;=0.6\times0.6\times0.6=0.216
-\end{aligned}
-\]</span></p>
-<p>이다. 1 의 개수가 같은 배열끼리 확률이 같다. 곧 교환가능하다. 따라서 이 예제는 독립이고 교환가능한 예제이다.</p>
-<p><code># 예제18</code></p>
-<p>주머니에 앞면이 나올 확률이 0.2 인 동전과 0.8 인 동전이 하나씩 있다.</p>
-<ol type="1">
-<li>둘 가운데 하나를 반반의 확률로 몰래 꺼낸다.</li>
-<li>꺼낸 동전 하나만 세 번 던져, 앞면이면 1, 뒷면이면 0 으로 적는다.</li>
-</ol>
-<p>어느 동전인지 모르면 독립이 아니다. <span class="math inline">\(P(X_1=1)=\frac12\times0.2+\frac12\times0.8=0.5\)</span> 인데</p>
-<p><span class="math display">\[P(X_1=1,X_2=1)=\frac12\times0.2^2+\frac12\times0.8^2=0.34\neq0.5\times0.5\]</span></p>
-<p>이다. 첫 번이 앞면이면 0.8 짜리 동전일 가능성이 커져서 둘째도 앞면일 확률이 커진다.</p>
-<p>그래도 교환가능하다. 어느 배열이든 확률은 <span class="math inline">\(\frac12\times0.2^k\,0.8^{3-k}+\frac12\times0.8^k\,0.2^{3-k}\)</span> 로 1 의 개수 <span class="math inline">\(k\)</span> 에만 달려 있다. 여덟 배열을 모두 적으면</p>
-<p><span class="math display">\[
-\begin{aligned}
-P(X_1=0,X_2=0,X_3=0)&amp;=\tfrac12\times0.8\times0.8\times0.8+\tfrac12\times0.2\times0.2\times0.2=0.26\\[6pt]
-P(X_1=1,X_2=0,X_3=0)&amp;=\tfrac12\times0.2\times0.8\times0.8+\tfrac12\times0.8\times0.2\times0.2=0.08\\
-P(X_1=0,X_2=1,X_3=0)&amp;=\tfrac12\times0.8\times0.2\times0.8+\tfrac12\times0.2\times0.8\times0.2=0.08\\
-P(X_1=0,X_2=0,X_3=1)&amp;=\tfrac12\times0.8\times0.8\times0.2+\tfrac12\times0.2\times0.2\times0.8=0.08\\[6pt]
-P(X_1=1,X_2=1,X_3=0)&amp;=\tfrac12\times0.2\times0.2\times0.8+\tfrac12\times0.8\times0.8\times0.2=0.08\\
-P(X_1=1,X_2=0,X_3=1)&amp;=\tfrac12\times0.2\times0.8\times0.2+\tfrac12\times0.8\times0.2\times0.8=0.08\\
-P(X_1=0,X_2=1,X_3=1)&amp;=\tfrac12\times0.8\times0.2\times0.2+\tfrac12\times0.2\times0.8\times0.8=0.08\\[6pt]
-P(X_1=1,X_2=1,X_3=1)&amp;=\tfrac12\times0.2\times0.2\times0.2+\tfrac12\times0.8\times0.8\times0.8=0.26
-\end{aligned}
-\]</span></p>
-<p>이다. 1 의 개수가 같은 배열끼리 확률이 같다. 곧 독립은 아니지만 교환가능하다.</p>
-<p><code># 예제19</code></p>
-<p>사흘 동안의 날씨를 비가 오면 1, 맑으면 0 으로 적어 <span class="math inline">\(X_1,X_2,X_3\)</span> 라 하자. 첫날 비가 올 확률은 0.5 이고, 둘째 날과 셋째 날은 전날 날씨에 따라 정해진다.</p>
-<ul>
-<li>비가 온 다음 날 비가 올 확률은 0.8 이다.</li>
-<li>맑은 다음 날 비가 올 확률은 0.2 이다.</li>
-</ul>
-<p>그러면 매일 비가 올 확률은 <span class="math inline">\(0.5\times0.8+0.5\times0.2=0.5\)</span> 로 같다. 그런데 독립이 아니다.</p>
-<p><span class="math display">\[P(X_1=1,X_2=1)=0.5\times0.8=0.4\neq0.5\times0.5\]</span></p>
-<p>교환가능하지도 않다. 여덟 배열을 모두 적으면</p>
-<p><span class="math display">\[
-\begin{aligned}
-P(X_1=0,X_2=0,X_3=0)&amp;=0.5\times0.8\times0.8=0.32\\[6pt]
-P(X_1=1,X_2=0,X_3=0)&amp;=0.5\times0.2\times0.8=0.08\\
-P(X_1=0,X_2=1,X_3=0)&amp;=0.5\times0.2\times0.2=0.02\\
-P(X_1=0,X_2=0,X_3=1)&amp;=0.5\times0.8\times0.2=0.08\\[6pt]
-P(X_1=1,X_2=1,X_3=0)&amp;=0.5\times0.8\times0.2=0.08\\
-P(X_1=1,X_2=0,X_3=1)&amp;=0.5\times0.2\times0.2=0.02\\
-P(X_1=0,X_2=1,X_3=1)&amp;=0.5\times0.2\times0.8=0.08\\[6pt]
-P(X_1=1,X_2=1,X_3=1)&amp;=0.5\times0.8\times0.8=0.32
-\end{aligned}
-\]</span></p>
-<p>이다. 1 의 개수가 같아도 확률이 다르다. 비가 이어지는 배열이 번갈아 오는 배열보다 확률이 크다. 곧 독립도 아니고 교환가능하지도 않다.</p>
-<p><code>-</code> 예제17 처럼 독립이고 분포가 같으면(iid) 언제나 교환가능하다. 그런데 예제18 처럼 독립이 아니어도 교환가능할 수 있다. 그래서 교환가능성은 독립보다 약한 조건이다. 예제18 과 예제19 는 둘 다 독립이 아니지만, 예제18 의 의존은 어느 동전인지 모르는 데서 와서 순와 상관없고, 예제19 의 의존은 전날이 다음 날에 미치는 것이라 순서가 중요하다.</p>
-</section>
-<section id="b.-정의-정리-증명" class="level2">
-<h2 class="anchored" data-anchor-id="b.-정의-정리-증명">B. 정의, 정리, 증명</h2>
-<blockquote class="blockquote">
-<p><strong>정의 (교환가능성).</strong> 0 또는 1 의 값을 갖는 확률변수 <span class="math inline">\(X_1,X_2,\dots\)</span> 가 있다. 모든 <span class="math inline">\(n\)</span> 에 대하여 <span class="math inline">\(P(X_1=x_1,\dots,X_n=x_n)\)</span> 이 1 의 개수 <span class="math inline">\(x_1+\cdots+x_n\)</span> 에만 달려 있으면, 곧 1 의 개수가 같은 배열끼리 확률이 같으면 <span class="math inline">\(X_1,X_2,\dots\)</span> 는 교환가능하다고 한다.</p>
-</blockquote>
-<blockquote class="blockquote">
-<p><strong>정리 (드 피네티).</strong> <span class="math inline">\(X_1,X_2,\dots\)</span> 가 교환가능하다고 하자. <span class="math inline">\(K_N=X_1+\cdots+X_N\)</span>, <span class="math inline">\(Y_N=\frac{K_N}{N}\)</span> 이라 할 때, <span class="math inline">\(N\to\infty\)</span> 이면 <span class="math inline">\(Y_N\)</span> 의 분포는 <span class="math inline">\([0,1]\)</span> 위의 분포 <span class="math inline">\(\pi\)</span> 로 수렴하고(약수렴) <span class="math inline">\(\pi\)</span> 는 하나뿐이다. <span class="math inline">\(Y\sim\pi\)</span> 라 하면 모든 <span class="math inline">\(n\)</span> 과 모든 <span class="math inline">\((x_1,\dots,x_n)\in\{0,1\}^n\)</span> 에 대하여 <span class="math display">\[P(X_1=x_1,\dots,X_n=x_n)=E\big(Y^k(1-Y)^{n-k}\big),\qquad k=x_1+\cdots+x_n\]</span> 이다.</p>
-</blockquote>
-<!-- 3장 B 의 (증명)부터 E. 의미 4 까지는 COMPANY/-같이하기/261130-베이지안하니-13wk-2-3장-증명이후-draft.qmd 로 옮김 (2026-11-30 · 대표 draft 표식) -->
+<!-- 3장(드 피네티의 교환가능성)은 나중에 넣는다 — 3장 전체를 COMPANY/-같이하기/261130-베이지안하니-13wk-2-3장-증명이후-draft.qmd 로 옮김 (2026-11-30 15:50 대표 “3장이후는 나중에 넣어줘”) -->
 </section>
 </section>
 <section id="참고문헌" class="level1">
@@ -1182,7 +1093,7 @@ P(X_1=1,X_2=1,X_3=1)&amp;=0.5\times0.8\times0.8=0.32
 <ol>
 <li id="fn1"><p>de Finetti (1972), p.75; Hájek (2009), pp.230–231.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn2"><p>Hájek (2023) 3.4절.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>Hájek (2023) 3.4절. SEP 는 이것을 가장 강한 뜻의 ’한 번뿐인 사건(single case)’이라고 부른다.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Hájek (2023) 3.4절. SEP 는 이것을 가장 강한 뜻의 ‘한 번뿐인 사건(single case)’이라고 부른다.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn4"><p>드 피네티(1937) p.13.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn5"><p>드 피네티(1937) p.13.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn6"><p>드 피네티(1937) p.13.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
