@@ -1,0 +1,329 @@
+---
+title: "**14wk-1**: 베이지안식 해석 (4)"
+author: 최규빈
+date: "12/02/2026"
+draft: false
+format:
+  html:
+    header-includes: |
+      <style>
+      table { width: auto !important; margin-left: auto !important; margin-right: auto !important; }
+      /* 좁은 화면(휴대폰)에서는 표만 옆으로 밀리게 — 쪽 전체가 넘치지 않게 */
+      @media (max-width: 600px) { main table { display: block; overflow-x: auto; } }
+      </style>
+---
+
+# 1. 강의영상
+
+# 2. 숙제풀이: 태양이 폭발했다
+
+`-` 12wk-2 예제4 는 숙제였다. 다음 만화를 비판하시오.
+
+![xkcd 1132: Frequentists vs. Bayesians (Randall Munroe, <https://xkcd.com/1132>, CC BY-NC 2.5)](attachments/261123-강민-12wk2-xkcd1132-원본.png){fig-align="center" width="100%"}
+
+> 태양이 방금 폭발했나? (밤이라서 확실하지 않다.)
+>
+> 이 중성미자 검출기는 태양이 신성이 되었는지 잰다. 그다음 주사위 두 개를 굴린다. 둘 다 6 이 나오면 우리에게 거짓말을 한다. 그렇지 않으면 참말을 한다.
+>
+> 해 보자. 검출기야! 태양이 신성이 되었니? (굴림) 예.
+>
+> 빈도주의 통계학자: 이 결과가 우연히 일어날 확률은 $\frac{1}{36}=0.027$ 이다. $p<0.05$ 이므로, 나는 태양이 폭발했다고 결론 내린다.
+>
+> 베이지안 통계학자: 안 터졌다에 50달러 건다.
+
+## A. 학생들의 논리
+
+`-` 48명이 답안
+
+**사전확률을 가져오는 논리**
+
+| 논리 | 답안 수 |
+|:---|:---:|
+| 태양이 폭발할 사전확률(기저율)을 무시했다 | 34 |
+| 베이지안도 사전확률을 어떻게 잡느냐에 따라 결론이 달라진다 | 17 |
+| 베이즈 정리로 $P(H_1\mid\text{예})$ 를 직접 계산했다 | 14 |
+
+**$p$-value 의 뜻을 짚는 논리**
+
+| 논리 | 답안 수 |
+|:---|:---:|
+| $p$-value $\frac{1}{36}$ 은 $P(\text{예}\mid H_0)$ 이지 $P(H_0\mid\text{예})$ 가 아니다 | 36 |
+| 확률이 붙은 명제에는 대우를 쓸 수 없다(12wk-2 의 국회의원 예) | 10 |
+
+**기타 논리**
+
+| 논리 | 답안 수 |
+|:---|:---:|
+| 만화가 빈도주의자를 너무 단순하게 그렸다. 제대로 된 빈도주의자라면 0.05 를 기계적으로 쓰지 않는다 | 19 |
+| 관측이 한 번뿐이다. 검출기를 한 번 더 돌려야 한다 | 10 |
+| 내기는 추론이 아니라 손익이 걸린 결정이다. 태양이 터지면 돈을 받을 사람이 없다 | 9 |
+
+`-` 눈에 띈 논리 몇 가지.
+
+`(1)` 사전확률을 $\pi=P(H_1)$ 로 두고 계산하면
+
+  $$P(H_1\mid\text{예})=\frac{\frac{35}{36}\pi}{\frac{35}{36}\pi+\frac{1}{36}(1-\pi)}=\frac{35\pi}{1+34\pi}$$
+
+ 이고, 이것이 $\frac12$ 을 넘으려면 $\pi>\frac{1}{36}$ 이어야 한다. 곧 “안 터졌다” 에 건 베이지안은 처음부터 폭발 가능성을 $\frac{1}{36}$ 보다 작게 본 것이다. 사전확률을 반반으로 두면 베이지안도 $\frac{35}{36}\approx0.97$ 로 “폭발했다” 쪽이다.
+
+`(2)` 일부러 넉넉하게 $\pi=0.01$ 을 주어도 $P(H_1\mid\text{예})=\frac{0.35}{1.34}\approx0.26$ 에 그친다.
+
+`(3)` 같은 $0.027$ 이라도 “오늘 밤은 반달이다” 처럼 흔한 일을 묻는 것이었다면 그렇게 결론 내려도 이상하지 않다. $p$-value 하나로는 가설이 얼마나 그럴듯한지 볼 수 없다.
+
+`(4)` 이 검출기를 매일 밤 쓰면 $p<0.05$ 규칙으로는 36일에 한 번꼴로 “태양이 폭발했다” 고 결론 내리게 된다.
+
+`(5)` 검출기가 절대 거짓말을 하지 않는다면 “예” 에서 “폭발했다” 로 가는 것은 연역으로 맞다. 거짓말 확률 $\frac{1}{36}$ 이 끼는 순간 12wk-2 의 국회의원 예와 같은 구조가 되어 대우를 쓸 수 없다.
+
+## B. 학자들의 반론
+
+`-` xkcd 1132 가 나온 2012년 11월, All of Statistics 의 저자 와서먼(Wasserman)은 블로그에 이렇게 썼다.
+
+> Some of you may have noticed that the recent installment of the always entertaining web comic, xkcd, had a statistical theme with a decidedly anti-frequentist flavor … In the interest of balance, here is my (admittedly crude) attempt at an xkcd style comic. Right back at you Randall Munroe!
+>
+> --- Wasserman (2012)
+
+늘 재미있는 웹툰 xkcd 의 최근 편이 확연히 반빈도주의 색채의 통계 주제를 다뤘다는 것을 눈치챈 분도 있을 것이다 … 균형을 위해, 여기 xkcd 풍 만화를 그려 본 나의 (솔직히 엉성한) 시도가 있다. 랜들 먼로, 그대로 돌려드립니다!
+
+![anti xkcd (Wasserman, 2012, <https://normaldeviate.wordpress.com/2012/11/09/anti-xkcd/>)](attachments/261202-강민-14wk1-wasserman-antixkcd.png){fig-align="center" width="80%"}
+
+> 1. “이 톱 쿼크의 질량을 추정해 줘.” — “여기 베이지안 95% 구간이야.”
+> 2. “이 뮤온 중성미자의 질량을 추정해 줘.” — “여기 베이지안 95% 구간이야.”
+> 3. “허블 상수를 추정해 줘.” — “여기 베이지안 95% 구간이야.”
+> 4. “… 그렇게 계속 …”
+> 5. “이봐! 이 구간들 가운데 참값을 담은 게 하나도 없잖아!” — “당연하지. 그건 드 피네티 식의, 완전히 일관된 네 믿음의 표현이었어. 신뢰구간이 아니었다고.”
+> 6. “환불되나요?”
+
+`-` xkcd 1132 가 사전확률을 무시하는 빈도주의를 놀렸다면, 이 만화는 참값을 맞히는 비율을 보장하지 않는 베이지안을 놀린다. 베이지안 95% 구간은 “내가 95% 믿는 구간” 이지, 되풀이하면 그 가운데 95% 가 참값을 담는다는 보장(신뢰구간의 뜻)이 아니다.
+
+`-` 와서먼 말고도 여러 학자가 이 만화가 빈도주의를 공정하게 다루지 않았다고 반론했다. 베이지안 쪽 학자인 겔먼(Gelman)도 그중 하나다.
+
+> I think the lower-left panel of the cartoon unfairly misrepresents frequentist statisticians. … it compares a sensible Bayesian to a frequentist statistician who blindly follows the advice of shallow textbooks.
+>
+> --- Gelman (2012)
+
+만화의 왼쪽 아래 칸은 빈도주의 통계학자를 부당하게 그렸다고 생각한다. … 이 만화는 분별 있는 베이지안을, 얕은 교과서의 조언을 맹목적으로 따르는 빈도주의 통계학자와 비교한다.
+
+> There's a tendency for people who learnt frequentist statistics from bad textbooks and Bayesian statistics from good statisticians to think it's the philosophy that makes the textbook bad, rather than the textbook that makes the philosophy bad.
+>
+> --- Lumley (2012)
+
+빈도주의 통계는 나쁜 교과서로 배우고 베이지안 통계는 좋은 통계학자에게 배운 사람들은, 교과서가 철학을 나쁘게 만든 것인데도 철학이 교과서를 나쁘게 만들었다고 생각하는 경향이 있다.
+
+> Here, the fun relies on setting up a straw-man; p-values are not the only tools used in a skillful frequentist analysis.
+>
+> --- Rice (2018, slide 40)
+
+여기서 웃음은 허수아비를 세우는 데서 나온다. 숙련된 빈도주의 분석에서 쓰는 도구가 $p$-value 만은 아니다.
+
+> The problem is that the howlers have to be constructed against a straw man. For instance, a Bayesian howler against frequentist methods could have a hypothetical situation with clear and obviously important prior information ignored by the frequentist method. That won't generalize to cases with weaker and more ambiguous prior information.
+>
+> --- Owen, in Gelman et al. (2019, p. 14)
+
+문제는 이런 우스개가 허수아비를 상대로 지어져야 한다는 것이다. 이를테면 빈도주의 방법을 비웃는 베이지안의 우스개는, 분명하고 누가 봐도 중요한 사전 정보를 빈도주의 방법이 무시하는 가상의 상황을 내세울 수 있다. 그런 것은 사전 정보가 더 약하고 모호한 경우로 일반화되지 않는다.
+
+> the entire premise is pretty unfair to traditional frequentist techniques.
+>
+> --- Betancourt (2026)
+
+이 만화의 전제 자체가 전통적인 빈도주의 기법에 꽤 불공정하다. (Betancourt, 2026, §2).
+
+`-` 여담: xkcd 작가 먼로는 결국 공식사과 했다고 합니다. 
+
+## C. 교과서적 정리 + 제 생각
+
+`-` 교과서: 의사결정을 할때 $p$-value만 보는 것은 위험하고 $p$-value를 맹신해서도 안된다. 왜냐하면 $p$-value는 그 가설이 참일 확률을 의미하지 않기 때문이다. 
+
+`-` 제 생각: 
+
+- 검출기를 계속 돌릴수 있는 상황: 그냥 몇번 연속적으로 더 돌릴것이다. 
+- 검출기를 계속 돌릴수 없는 상황: 나 같으면 가설검정을 하지 않는다. 가설검정은 일어날 일이 있을 때 하는 것이지, 한쪽 믿음이 압도적으로 강할 때는 하지 않는다. 
+
+# 3. 린들리 역설
+
+`# 예제1` -- 정상인 경우: 어느 도시의 남녀 출생 수
+
+> 어느 도시에서 일정 기간 동안 남자아이 5200명과 여자아이 4800명이 태어났다($5200/(5200+4800)=0.52$). 남자아이 출생 수가 모수 $n=5200+4800=10000$ 과 $\theta$ 인 이항분포를 따른다고 가정하고, 가설 $H_0:\theta=0.5$ 를 검정하라.
+
+베이지안은 50% 는 $\theta=0.5$ 라고 확신하고, 나머지 50% 는 $0$ 과 $1$ 사이 어디든 같다고 생각한다.
+
+1. $\begin{cases}H_0:\theta=0.5, & P(H_0)=0.5\\ H_1:\theta\neq0.5, & P(H_1)=0.5,\quad \theta\mid H_1\sim U(0,1)\end{cases}$
+2. $X_1,\dots,X_n\mid\theta\overset{i.i.d.}{\sim}Ber(\theta)$, $\ n=10000$, $\ \sum_{i=1}^{n} x_i=5200$ ($x_i=1$ 이면 남자아이)
+
+`(1)` 빈도주의 $p$-value 를 구하라.
+
+(풀이)
+
+`ver1` -- 이항분포로 정확히 계산
+
+$$
+\begin{align*}
+\MoveEqLeft[2] p\text{-value}=P(|Y-5000|\ge200)=2P(Y\ge5200) \\
+&=2\sum_{k=5200}^{10000}\binom{10000}{k}0.5^{10000}\approx0.0000659
+\end{align*}
+$$
+
+`ver2` -- 정규분포로 근사
+
+$Y$ 의 평균은 $10000\times0.5=5000$, 표준편차는 $\sqrt{10000\times0.5\times0.5}=50$ 이므로
+
+$$z=\frac{5200-5000}{50}=4,\qquad p\text{-value}\approx P(|Z|\ge4)=2\{1-\Phi(4)\}\approx0.0000633$$
+
+`(2)` $P(H_0\mid\text{data})$ 를 구하라.
+
+(풀이)
+
+`Step1` -- 사전분포(혼합형)
+
+$$\pi_1(\theta)=\begin{cases}0.5 & (\theta=0.5)\\ 0 & (\text{그 외})\end{cases}\qquad\pi_2(\theta)=\begin{cases}0.5 & (0<\theta<1)\\ 0 & (\text{그 외})\end{cases}$$
+
+`Step2` -- 가능도
+
+$$L(\theta)=\theta^{\sum x_i}(1-\theta)^{n-\sum x_i}=\theta^{5200}(1-\theta)^{4800}\qquad(0\le\theta\le1)$$
+
+`Step3` -- 사전분포 $\times$ 가능도
+
+$$\pi_1(\theta)\times L(\theta)=\begin{cases}0.5\times0.5^{10000} & (\theta=0.5)\\ 0 & (\text{그 외})\end{cases}$$
+
+$$\pi_2(\theta)\times L(\theta)=\begin{cases}0.5\,\theta^{5200}(1-\theta)^{4800} & (0<\theta<1)\\ 0 & (\text{그 외})\end{cases}$$
+
+`Step4` -- 정규화상수
+
+$$
+\begin{align*}
+\MoveEqLeft[2] \sum_{\theta}\pi_1(\theta)\,L(\theta)+\int_0^1\pi_2(\theta)\,L(\theta)\,d\theta \\
+&=0.5\times0.5^{10000}+0.5\int_0^1\theta^{5200}(1-\theta)^{4800}\,d\theta \\
+&=0.5\times0.5^{10000}+0.5\times\frac{5200!\,4800!}{10001!}
+\end{align*}
+$$
+
+(적분은 11wk-1 예제5 의 Step4 에서 구한 $\int_0^1\theta^{p}(1-\theta)^{q}\,d\theta=\frac{p!\,q!}{(p+q+1)!}$ 이다.) 곧 $P(\text{data}\mid H_0)=0.5^{10000}$, $P(\text{data}\mid H_1)=\frac{5200!\,4800!}{10001!}$ 이다.
+
+`Step5` -- 사후분포(혼합형)
+
+$$P(H_0\mid\text{data})=\pi_1(0.5\mid\text{data})=\frac{0.5\times0.5^{10000}}{0.5\times0.5^{10000}+0.5\times\frac{5200!\,4800!}{10001!}}\approx0.026$$
+
+`(3)` 1 의 비율을 $0.52$ 로 묶어 두고 $n$ 을 키우면 $p$-value 와 $P(H_0\mid\text{data})$ 는 어떻게 되는가?
+
+(풀이) 같은 방법으로 계산하면 다음과 같다.
+
+| $n$ | 1 의 개수 | $p$-value | $P(H_0\mid\text{data})$ |
+|---|---|---|---|
+| $100$ | $52$ | $0.7644$ | $0.8813$ |
+| $1000$ | $520$ | $0.2174$ | $0.9190$ |
+| $10000$ | $5200$ | $0.0000659$ | $0.0260$ |
+| $100000$ | $52000$ | $1.2\times10^{-36}$ | $4.5\times10^{-33}$ |
+
+<!-- colwidths: 10 12 12 16 -->
+
+$n$ 이 작을 때는 둘 다 $H_0$ 를 버리지 못하고, $n$ 이 커지면 둘 다 $H_0$ 를 기각한다. 비율이 $0.52$ 로 그대로면 $n$ 이 클수록 치우침 $0.02$ 가 점점 뚜렷해지기 때문이다. ($p$-value 는 이항분포로 정확히 계산한 양쪽 값이다.)
+
+`-` 요약: 곧 빈도주의도 $H_0$ 를 기각하고 ($p$-value 가 0.0000659) , 베이지안도 $H_0$ 를 2.6% 로만 믿는다. 두 해석이 같은 결론을 낸다. 
+
+`-` 편안함: 1 의 비율을 $0.52$ 로 묶어 두고 $n$ 을 키우면 둘은 같은 결론으로 간다.
+
+`# 예제2` -- 베이지안이 $H_0$ 를 점점 더 믿는 경우: 어느 도시의 남녀 출생 수
+
+> 어느 도시에서 일정 기간 동안 남자아이 5000명과 여자아이 5000명이 태어났다($5000/(5000+5000)=0.5$). 남자아이 출생 수가 모수 $n=5000+5000=10000$ 과 $\theta$ 인 이항분포를 따른다고 가정하고, 가설 $H_0:\theta=0.5$ 를 검정하라.
+
+베이지안은 50% 는 $\theta=0.5$ 라고 확신하고, 나머지 50% 는 $0$ 과 $1$ 사이 어디든 같다고 생각한다.
+
+1. $\begin{cases}H_0:\theta=0.5, & P(H_0)=0.5\\ H_1:\theta\neq0.5, & P(H_1)=0.5,\quad \theta\mid H_1\sim U(0,1)\end{cases}$
+2. $X_1,\dots,X_n\mid\theta\overset{i.i.d.}{\sim}Ber(\theta)$, $\ n=10000$, $\ \sum_{i=1}^{n} x_i=5000$ ($x_i=1$ 이면 남자아이)
+
+`(1)` 빈도주의 $p$-value 를 구하라.
+
+(풀이) 남자아이 수가 $H_0$ 아래의 평균 $10000\times0.5=5000$ 과 같으므로 $z=0$ 이다. ver1(이항분포로 정확히)과 ver2(정규근사) 모두 양쪽 $p$-value 는 $1$ 이고, 빈도주의는 $H_0$ 를 기각하지 못한다.
+
+`(2)` $P(H_0\mid\text{data})$ 를 구하라.
+
+(풀이) 예제1 의 Step1~Step5 에서 $5200,\ 4800$ 대신 $5000,\ 5000$ 을 넣으면
+
+$$P(H_0\mid\text{data})=\frac{0.5\times0.5^{10000}}{0.5\times0.5^{10000}+0.5\times\frac{5000!\,5000!}{10001!}}\approx0.9876$$
+
+`(3)` 남자아이와 여자아이가 정확히 절반씩인 채로 $n$ 을 키우면 $p$-value 와 $P(H_0\mid\text{data})$ 는 어떻게 되는가?
+
+(풀이) 같은 방법으로 계산하면 다음과 같다.
+
+| $n$ | 1 의 개수 | $p$-value | $P(H_0\mid\text{data})$ |
+|---|---|---|---|
+| $100$ | $50$ | $1$ | $0.8894$ |
+| $1000$ | $500$ | $1$ | $0.9619$ |
+| $10000$ | $5000$ | $1$ | $0.9876$ |
+| $100000$ | $50000$ | $1$ | $0.9961$ |
+
+<!-- colwidths: 10 12 12 16 -->
+
+`-` 편안함: 빈도주의는 $n$ 과 상관없이 $p$-value 가 $1$ 이라 $H_0$ 를 기각하지 못한다(기각할 근거가 없다는 것까지만 말한다). 베이지안은 $n$ 이 클수록 $H_0$ 를 점점 더 믿는다.
+
+`-` 대부분의 예제는 베이지안식 해석과 빈도주의식 해석이 가설검정에서도 편안하게 일치한다. $n$이 커질수록 그렇다. 이것은 매우 합리적이다. 그런데 "불편한" 상황도 존재한다. 
+
+`# 예제3` -- 린들리 역설: 어느 도시의 남녀 출생 수 (Guntuboyina, 2026, Example 1.2)
+
+> 어느 도시에서 일정 기간 동안 남자아이 49581명과 여자아이 48870명이 태어났다($49581/(49581+48870)=0.5036109$ 에 주의). 남자아이 출생 수가 모수 $n=49581+48870=98451$ 과 $p$ 인 이항분포를 따른다고 가정하고, 가설 $H_0:p=0.5$ 를 검정하라. (Guntuboyina, 2026, p. 2)
+
+베이지안은 50% 는 $\theta=0.5$ 라고 확신하고, 나머지 50% 는 $0$ 과 $1$ 사이 어디든 같다고 생각한다.
+
+1. $\begin{cases}H_0:\theta=0.5, & P(H_0)=0.5\\ H_1:\theta\neq0.5, & P(H_1)=0.5,\quad \theta\mid H_1\sim U(0,1)\end{cases}$
+2. $X_1,\dots,X_n\mid\theta\overset{i.i.d.}{\sim}Ber(\theta)$, $\ n=98451$, $\ \sum_{i=1}^{n} x_i=49581$ ($x_i=1$ 이면 남자아이)
+
+`(1)` 빈도주의 $p$-value 를 구하라.
+
+(풀이) $H_0$ 아래에서 남자아이 수 $Y=\sum_{i=1}^{n}X_i$ 는 $B(98451,\,0.5)$ 를 따른다. 양쪽 $p$-value 를 두 가지로 구해 보자.
+
+`ver1` -- 이항분포로 정확히 계산
+
+$$
+\begin{align*}
+\MoveEqLeft[2] p\text{-value}=P(|Y-49225.5|\ge355.5)=2P(Y\ge49581) \\
+&=2\sum_{k=49581}^{98451}\binom{98451}{k}0.5^{98451}\approx0.0236
+\end{align*}
+$$
+
+`ver2` -- 정규분포로 근사
+
+$Y$ 의 평균은 $98451\times0.5=49225.5$, 표준편차는 $\sqrt{98451\times0.5\times0.5}\approx156.9$ 이므로
+
+$$z=\frac{49581-49225.5}{156.9}\approx2.266,\qquad p\text{-value}\approx P(|Z|\ge2.266)=2\{1-\Phi(2.266)\}\approx0.0235$$
+
+두 값 모두 $0.05$ 보다 작으므로 빈도주의는 $H_0$ 를 기각한다.
+
+`(2)` $P(H_0\mid\text{data})$ 를 구하라.
+
+(풀이)
+
+$$P(\text{data}\mid H_0)=0.5^{98451},\qquad P(\text{data}\mid H_1)=\int_0^1\theta^{49581}(1-\theta)^{48870}\,d\theta=\frac{49581!\,48870!}{98452!}$$
+
+$$P(H_0\mid\text{data})=\frac{0.5^{98451}\times0.5}{0.5^{98451}\times0.5+\frac{49581!\,48870!}{98452!}\times0.5}\approx0.9505$$
+
+곧 빈도주의는 $p$-value $0.0236$ 으로 $H_0$ 를 기각하는데, 베이지안은 $H_0$ 를 95% 로 믿는다. 이 엇갈림을 제프리스–린들리 역설(Jeffreys-Lindley paradox)이라 부른다(Guntuboyina, 2026, p. 2). 
+
+`(3)` $p$-value 가 $0.05$ 바로 아래가 되도록 1 의 개수를 맞추면서 $n$ 을 키우면 $p$-value 와 $P(H_0\mid\text{data})$ 는 어떻게 되는가?
+
+(풀이) 같은 방법으로 계산하면 다음과 같다.
+
+| $n$ | 1 의 개수 | 1 의 비율 | $p$-value | $P(H_0\mid\text{data})$ |
+|---|---|---|---|---|
+| $20$ | $15$ | $0.7500$ | $0.0414$ | $0.2369$ |
+| $100$ | $61$ | $0.6100$ | $0.0352$ | $0.4180$ |
+| $1000$ | $532$ | $0.5320$ | $0.0463$ | $0.7652$ |
+| $10000$ | $5099$ | $0.5099$ | $0.0488$ | $0.9183$ |
+| $98451$ | $49534$ | $0.5031$ | $0.0496$ | $0.9731$ |
+| $1000000$ | $500981$ | $0.5010$ | $0.0499$ | $0.9915$ |
+| $10000000$ | $5003100$ | $0.5003$ | $0.04996$ | $0.9973$ |
+| $100000000$ | $50009801$ | $0.5001$ | $0.04998$ | $0.9991$ |
+
+<!-- colwidths: 10 11 11 11 15 -->
+
+빈도주의는 모든 줄에서 $H_0$ 를 기각하는데, $n$ 이 클수록 베이지안은 $H_0$ 쪽으로 간다. $n$ 이 클수록 같은 $p$-value 에 해당하는 치우침(1 의 비율 $-\,0.5$)이 작아지기 때문이다. 
+
+`-` 불편함: 린들리의 역설은 같은 상황에서 서로 반대인 결론을 주는 두 해석이 모두 나름의 일리가 있는 경우를 나타낸다.
+
+# 참고문헌
+
+- Betancourt, M. (2026). *The xkcd Neutrino Detector*.
+- Gelman, A. (2012, November 10). I don't like this cartoon. *Statistical Modeling, Causal Inference, and Social Science*.
+- Gelman, A., Haig, B., Hennig, C., Owen, A. B., Cousins, R., Young, S., Robert, C., Yanofsky, C., Wagenmakers, E. J., Kenett, R., & Lakeland, D. (2019). Many perspectives on Deborah Mayo's “Statistical Inference as Severe Testing: How to Get Beyond the Statistics Wars”. arXiv:1905.08876.
+- Guntuboyina, A. (2026). *STAT 238 Bayesian Statistics, Lecture Five*. UC Berkeley, 30 January 2026.
+- Lumley, T. (2012, November 11). XKCD misfire. *StatsChat*.
+- Rice, K. (2018). *Bayesian Statistics (a very brief introduction)*. Epi 516 / Biost 520 lecture slides, University of Washington, April 4, 2018.
+- Wasserman, L. (2012, November 9). anti xkcd. *Normal Deviate*. <https://normaldeviate.wordpress.com/2012/11/09/anti-xkcd/>
