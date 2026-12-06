@@ -2,7 +2,7 @@
 title: "**15wk-1**: 베이지안의 역사 (4)"
 author: 최규빈
 date: "12/09/2026"
-draft: false
+draft: true
 format:
   html:
     header-includes: |
