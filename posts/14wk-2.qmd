@@ -15,7 +15,78 @@ format:
 
 # 1. 강의영상
 
-# 2. 드 피네티의 교환가능성
+# 2. 레이디 두아
+
+`-` 진짜와 구별할 수 없는데, 가짜라고 볼 수 있나요? 
+
+- <https://www.youtube.com/shorts/Jivjl_YoOu8> 
+- <https://www.youtube.com/shorts/21N8Iz7Y6hk> 
+
+`# 예제1` 
+
+사라가 난수 1000개를 생성한 다음 히스토그램을 그렸다. 
+
+![](attachments/261206-몽상가-14wk2-부두아예제1-히스토그램.png){width=65% fig-align="center"}
+
+사라가 질문했다. 
+
+> “저는 R을 써서 난수를 뽑았습니다. 무슨 함수를 써서 1000개의 난수를 생성했을까요?”
+
+사람들은 저것이 정규분포모양이라고 생각했다. 
+
+>  “정규분포에서 뽑은 것 아닌가요?  R에서 `rnorm` 쓴 것 같은데요?!”
+
+사라가 코드를 공개하며 대답했다. 
+
+> “맞아요. 정규분포에서 만들었어요. ”
+
+```r
+set.seed(1)
+x <- rnorm(1000)   # N(0,1) 에서 1000 개
+```
+
+`#`
+
+`# 예제2` 
+
+미정이 숫자 1000 개로 히스토그램을 그렸다. 
+
+![](attachments/261206-몽상가-14wk2-부두아예제2-히스토그램.png){width=65% fig-align="center"}
+
+미정이 질문했다. 
+
+>“저는 R을 써서 난수를 뽑았습니다. 무슨 함수를 써서 1000개의 난수를 생성했을까요?”
+
+사람들은 저것이 정규분포모양이라고 생각했다. 
+
+>  “정규분포에서 뽑은 것 아닌가요?  R에서 `rnorm` 쓴 것 같은데요?!”
+
+미정은 굳이 코드를 공개하지 않았다. 그리고 미소를 지으며 대답했다.
+
+> "그렇게 보이나요?"
+
+갑자기 예제1의 사라가 나타났다. 
+
+> "미정은 정규분포에서 뽑은게 아니에요! 이건 가짜에요!" 
+
+사라는 강제로 미정의 코드를 공개했다. 
+
+```r
+set.seed(2)
+u1 <- runif(1000)                            # U(0,1) 에서 1000 개
+u2 <- runif(1000)                            # U(0,1) 에서 1000 개 더
+x <- sqrt(-2 * log(u1)) * cos(2 * pi * u2)   # (박스-뮬러 변환)
+```
+
+그렇지만 미정은 태연하게 대답했다. 
+
+> "진짜와 구분할 수 없는데, 가짜라고 할 수 있나요?"
+
+`#`
+
+
+
+# 3. 드 피네티의 교환가능성
 
 ## A. 교환가능성
 
@@ -33,7 +104,7 @@ format:
  
 만약에 그렇다면 우리는 이것을 "교환가능하다" 라고 표현한다. (정확한 정의는 추후 다시 논의)
 
-`# 예제1` 
+`# 예제3`  -- 독립O, 교환가능O
 
 $X_1,X_2,X_3\overset{i.i.d.}{\sim}Ber(0.6)$ 라고 하자. 
 
@@ -52,22 +123,22 @@ P(X_1=1,X_2=1,X_3=1)&=0.6\times0.6\times0.6=0.216
 \end{aligned}
 $$
 
-이다. 1 의 개수가 같은 배열끼리 확률이 같다. 곧 교환가능하다. 따라서 이 예제는 독립이고 교환가능한 예제이다. 
+이다. 위의 수식도 명확하지만 때때로 그림이 편리하다. 위를 그림으로 나타내면 아래와 같다. 
 
-`# 예제2` 
+![](attachments/261206-몽상가-14wk2-예제1-배열네모숫자-범례가로.png){width=40% fig-align="center"}
+
+1 의 개수가 같은 배열끼리 확률이 같다. 곧 교환가능하다. 따라서 이 예제는 독립이고 교환가능한 예제이다. 
+
+`#`
+
+`# 예제4`  -- 독립X, 교환가능O
 
 주머니에 앞면이 나올 확률이 0.2 인 동전과 0.8 인 동전이 하나씩 있다.
 
 1. 둘 가운데 하나를 반반의 확률로 몰래 꺼낸다.
-2. 꺼낸 동전 하나만 세 번 던져, 앞면이면 1, 뒷면이면 0 으로 적는다.
+2. 꺼낸 동전을 세 번 던져, 앞면이면 1, 뒷면이면 0 으로 적는다.
 
-어느 동전인지 모르면 독립이 아니다. $P(X_1=1)=\frac12\times0.2+\frac12\times0.8=0.5$ 인데
-
-$$P(X_1=1,X_2=1)=\frac12\times0.2^2+\frac12\times0.8^2=0.34\neq0.5\times0.5$$
-
-이다. 첫 번이 앞면이면 0.8 짜리 동전일 가능성이 커져서 둘째도 앞면일 확률이 커진다.
-
-그래도 교환가능하다. 어느 배열이든 확률은 $\frac12\times0.2^k\,0.8^{3-k}+\frac12\times0.8^k\,0.2^{3-k}$ 로 1 의 개수 $k$ 에만 달려 있다. 여덟 배열을 모두 적으면
+여덟 배열을 모두 적으면
 
 $$
 \begin{aligned}
@@ -82,20 +153,28 @@ P(X_1=1,X_2=1,X_3=1)&=\tfrac12\times0.2\times0.2\times0.2+\tfrac12\times0.8\time
 \end{aligned}
 $$
 
-이다. 1 의 개수가 같은 배열끼리 확률이 같다. 곧 독립은 아니지만 교환가능하다.
+이다. 그림으로 나타내면 아래와 같다.
 
-`# 예제3` 
+![](attachments/261206-몽상가-14wk2-예제2-배열네모.png){width=70% fig-align="center"}
+
+어느 배열이든 확률은 $\frac12\times0.2^k\,0.8^{3-k}+\frac12\times0.8^k\,0.2^{3-k}$ 로 1 의 개수 $k$ 에만 달려 있다. 1 의 개수가 같은 배열끼리 확률이 같다. 곧 교환가능하다.
+
+그런데 어느 동전인지 모르면 독립이 아니다. $P(X_1=1)=\frac12\times0.2+\frac12\times0.8=0.5$ 인데
+
+$$P(X_1=1,X_2=1)=\frac12\times0.2^2+\frac12\times0.8^2=0.34\neq0.5\times0.5$$
+
+이다. 첫 번이 앞면이면 0.8 짜리 동전일 가능성이 커져서 둘째도 앞면일 확률이 커진다. 곧 독립은 아니지만 교환가능하다.
+
+`#`
+
+`# 예제5`  -- 독립X, 교환가능X
 
 사흘 동안의 날씨를 비가 오면 1, 맑으면 0 으로 적어 $X_1,X_2,X_3$ 라 하자. 첫날 비가 올 확률은 0.5 이고, 둘째 날과 셋째 날은 전날 날씨에 따라 정해진다.
 
 - 비가 온 다음 날 비가 올 확률은 0.8 이다.
 - 맑은 다음 날 비가 올 확률은 0.2 이다.
 
-그러면 매일 비가 올 확률은 $0.5\times0.8+0.5\times0.2=0.5$ 로 같다. 그런데 독립이 아니다.
-
-$$P(X_1=1,X_2=1)=0.5\times0.8=0.4\neq0.5\times0.5$$
-
-교환가능하지도 않다. 여덟 배열을 모두 적으면
+여덟 배열을 모두 적으면
 
 $$
 \begin{aligned}
@@ -110,291 +189,490 @@ P(X_1=1,X_2=1,X_3=1)&=0.5\times0.8\times0.8=0.32
 \end{aligned}
 $$
 
-이다. 1 의 개수가 같아도 확률이 다르다. 비가 이어지는 배열이 번갈아 오는 배열보다 확률이 크다. 곧 독립도 아니고 교환가능하지도 않다.
+이다. 그림으로 나타내면 아래와 같다.
 
-`-` 예제1 처럼 독립이고 분포가 같으면(iid) 언제나 교환가능하다. 그런데 예제2 처럼 독립이 아니어도 교환가능할 수 있다. 그래서 교환가능성은 독립보다 약한 조건이다. 예제2 와 예제3 은 둘 다 독립이 아니지만, 예제2 의 의존은 어느 동전인지 모르는 데서 와서 순서와 상관없고, 예제3 의 의존은 전날이 다음 날에 미치는 것이라 순서가 중요하다.
+![](attachments/261206-몽상가-14wk2-예제3-배열네모.png){width=35% fig-align="center"}
 
+1 의 개수가 같아도 확률이 다르다. 비가 이어지는 배열이 번갈아 오는 배열보다 확률이 크다. 곧 교환가능하지 않다.
 
-## B. 정의, 정리, 증명
+매일 비가 올 확률은 $0.5\times0.8+0.5\times0.2=0.5$ 로 같다. 그런데 독립도 아니다.
 
-> **정의 (교환가능성).** 0 또는 1 의 값을 갖는 확률변수 $X_1,X_2,\dots$ 가 있다. 모든 $n$ 에 대하여 $P(X_1=x_1,\dots,X_n=x_n)$ 이 1 의 개수 $x_1+\cdots+x_n$ 에만 달려 있으면, 곧 1 의 개수가 같은 배열끼리 확률이 같으면 $X_1,X_2,\dots$ 는 교환가능하다고 한다.
+$$P(X_1=1,X_2=1)=0.5\times0.8=0.4\neq0.5\times0.5$$
 
-> **정리 (드 피네티).** $X_1,X_2,\dots$ 가 교환가능하다고 하자. $K_N=X_1+\cdots+X_N$, $Y_N=\frac{K_N}{N}$ 이라 할 때, $N\to\infty$ 이면 $Y_N$ 의 분포는 $[0,1]$ 위의 분포 $\pi$ 로 수렴하고(약수렴) $\pi$ 는 하나뿐이다. $Y\sim\pi$ 라 하면 모든 $n$ 과 모든 $(x_1,\dots,x_n)\in\{0,1\}^n$ 에 대하여
-> $$P(X_1=x_1,\dots,X_n=x_n)=E\big(Y^k(1-Y)^{n-k}\big),\qquad k=x_1+\cdots+x_n$$
-> 이다.
+이다. 곧 독립도 아니고 교환가능하지도 않다.
 
+`#`
 
-(증명) Durrett (2019, p. 255) 가 소개한 증명을 따른다.
+`-` 정리: 교환가능은 독립을 임플라이 하지만 독립은 교환가능을 임플라이하지 않음
 
-`-` $n$ 과 $(x_1,\dots,x_n)\in\{0,1\}^n$ 을 고정한다. $(x_1,\dots,x_n)$ 은 처음 $n$ 개 관측에 대해 확률을 구하려는 값이고 $k=x_1+\cdots+x_n$ 이다. $Y_N=\frac{K_N}{N}$ 은 처음 $N$ 개 관측 가운데 1 의 비율이다. 증명의 줄기는 아래와 같다.
+$$\text{iid}\ \ \begin{array}{c}\Longrightarrow\\[-3pt] \not\Longleftarrow\end{array}\ \ \text{교환가능}$$
 
-1. $K_N=r$ 이 주어지면 $(X_1,\dots,X_n)$ 은 1 이 $r$ 개, 0 이 $N-r$ 개 든 항아리(그림에서 1 은 흑 공, 0 은 백 공)에서 $n$ 개를 **비복원추출**한 것이다. (가)
-2. $N$ 이 크면 이것은 **복원추출**한 것, 곧 $Ber\big(\frac{r}{N}\big)$ 을 $n$ 번 독립으로 던진 것과 거의 같다. (나)
-3. $N\to\infty$ 이면 $Y_N$ 의 분포가 $\pi$ 로 간다. (다), (라)
+## B. 폴리아 항아리 
 
-**(가) 항아리 — 비복원추출.**
+`# 예제6` 
 
-$N\ge n$ 이고 $P(K_N=r)>0$ 이라 하자. 아래의 $y=(y_1,\dots,y_N)$, $y'$ 은 처음 $N$ 개 관측 $(X_1,\dots,X_N)$ 이 가질 수 있는 0·1 배열이다.
+주머니에 흑 공 1 개와 백 공 1 개가 있다.
+
+1. 공 하나를 꺼내 색을 적는다. 흑이면 1, 백이면 0 으로 적는다.
+2. 꺼낸 공을 주머니에 돌려놓으면서 그 공과 같은 색 공을 하나 더 넣는다.
+
+이것을 세 번 되풀이해 적은 수를 $X_1,X_2,X_3$ 라 하자.
+
+여덟 배열을 모두 적으면
 
 $$
 \begin{aligned}
-&y,\ y' \text{ 의 1 의 개수가 둘 다 } r \\
-\Longrightarrow\ &P(X_1=y_1,\dots,X_N=y_N)=P(X_1=y'_1,\dots,X_N=y'_N) \quad (\because\ \text{정의}) \\
-\Longrightarrow\ &\text{1 이 } r \text{ 개인 배열 } \tbinom{N}{r} \text{ 개는 모두 같은 확률} \quad (\because\ y,\ y' \text{ 은 그런 아무 두 배열}) \\
-\Longrightarrow\ &K_N=r \text{ 이면 처음 } N \text{ 개는 그중 하나를 고르게 뽑은 것} \quad (\because\ \{K_N=r\} \text{ 은 그 사건들의 합}) \\
-\Longrightarrow\ &K_N=r \text{ 이면 } (X_1,\dots,X_n) \text{ 은 비복원추출한 } n \text{ 개} \quad (\because\ \text{섞인 배열의 앞 } n \text{ 자리})
+P(X_1=0,X_2=0,X_3=0)&=\tfrac12\times\tfrac23\times\tfrac34=\tfrac14\\[6pt]
+P(X_1=1,X_2=0,X_3=0)&=\tfrac12\times\tfrac13\times\tfrac24=\tfrac{1}{12}\\
+P(X_1=0,X_2=1,X_3=0)&=\tfrac12\times\tfrac13\times\tfrac24=\tfrac{1}{12}\\
+P(X_1=0,X_2=0,X_3=1)&=\tfrac12\times\tfrac23\times\tfrac14=\tfrac{1}{12}\\[6pt]
+P(X_1=1,X_2=1,X_3=0)&=\tfrac12\times\tfrac23\times\tfrac14=\tfrac{1}{12}\\
+P(X_1=1,X_2=0,X_3=1)&=\tfrac12\times\tfrac13\times\tfrac24=\tfrac{1}{12}\\
+P(X_1=0,X_2=1,X_3=1)&=\tfrac12\times\tfrac13\times\tfrac24=\tfrac{1}{12}\\[6pt]
+P(X_1=1,X_2=1,X_3=1)&=\tfrac12\times\tfrac23\times\tfrac34=\tfrac14
 \end{aligned}
 $$
 
-`-` 예를 들어 $N=5$, $r=2$, $n=2$ 이면 그림1과 같다. $N$ 은 조건으로 삼는 처음 관측의 수이고 $n$ 은 확률을 구하는 처음 관측의 수다($n\le N$). 마지막 화살표는 “고르게 섞인 배열의 앞 $n$ 자리만 보면 항아리에서 $n$ 개를 비복원추출한 것과 분포가 같다” 는 뜻이다. 실제로 $P(X_1=1,X_2=0\mid K_5=2)=\frac{3}{10}=\frac{2}{5}\cdot\frac{3}{4}$ 이다.
+이다. 그림으로 나타내면 아래와 같다.
 
-![그림1: $N=5$, $r=2$, $n=2$ 의 예. 왼쪽은 $K_5=2$ 일 때 1 이 2 개인 길이 5 배열 10 개(모두 확률 $\frac{1}{10}$)를 앞 2 자리로 묶은 것이고, 오른쪽은 1 이 2 개, 0 이 3 개 든 항아리에서 2 개를 비복원추출할 때의 확률이다.](attachments/261129-몽상가-드피네티-항아리N5n2.png){width=100% fig-align="center"}
+![](attachments/261206-몽상가-14wk2-예제4-배열네모분수.png){width=45% fig-align="center"}
 
-**(나) 비복원추출과 복원추출은 거의 같다 — 차이는 $\frac{n^2}{2N}$ 이하.**
+1 의 개수가 같은 배열끼리 확률이 같다. 곧 교환가능하다.
 
-`-` 같은 항아리에서 $n$ 개를 복원추출해 보자. 꺼낸 $n$ 개가 $x_1,\dots,x_n$ 인 사건을 $A$ 라 하자. 공 $N$ 개에 번호 $1,\dots,N$ 을 붙이고, 같은 번호의 공이 두 번 이상 나오지 않는 사건을 $D$ 라 하자(색이 같아도 번호가 다르면 다른 공이다). $D$ 가 일어나면 복원추출한 $n$ 개의 분포는 비복원추출한 것과 같다. 
+그런데 독립이 아니다. $P(X_1=1)=\frac12$, $P(X_2=1)=\frac12\times\frac23+\frac12\times\frac13=\frac12$ 인데
+
+$$P(X_1=1,X_2=1)=\frac12\times\frac23=\frac13\neq\frac12\times\frac12$$
+
+이다. 첫 공이 흑이면 주머니에 흑 공이 늘어서 둘째도 흑일 확률이 커진다. 곧 독립은 아니지만 교환가능하다. (왜 독립은 아니야?) 
+
+`#`
+
+`-` 이 항아리는 에겐베르거와 폴리아가 1923년에 낸 모형으로, 폴리아의 이름을 따서 폴리아 항아리라고 부른다. (흥미롭지만 사실 베이지안과 큰 관련있는건 아님)
+
+- 폴리아는 이 항아리를 전염병이 퍼지는 모습을 가장 간단하게 줄인 것이것. 
+- 병에 걸린 사람은 병균을 퍼뜨려 주변 사람이 병에 걸릴 확률을 높이는데, 이 항아리에서도 한 번 나온 색이 다음에 또 나올 확률이 커짐
+- 폴리아는 이것을 “성공도 실패도 전염된다” 고 썼음(Pólya, 1930, pp. 134–135)
+
+`# 예제7` 
+
+`예제6`의 과정에서 공을 3회가 아니라 $n$회 뽑는것으로 확장을 하여도 교환가능성은 보장이 된다. 
+
+`-` $n=4$ 일 때
+
+![](attachments/261206-몽상가-14wk2-예제5-n4-배열네모분수.png){width=95% fig-align="center"}
+
+`-` $n=5$ 일 때
+
+![](attachments/261206-몽상가-14wk2-예제5-n5-배열네모분수.png){width=100% fig-align="center"}
+
+같은 묶음의 배열은 모두 확률이 같다. 분모는 늘 $2\times3\times\cdots\times(n+1)$ 이고, 분자는 차례만 바뀌기 때문이다.
+
+`-` $n=3,4,5$ 만 되는게 아니고 일반적인 $n \in \mathbb{N}$에 대하여서도 교환가능성이 성립한다. 
+
+(증명) skip -- 됩니다. 절 믿으세요. $\square$
+
+`#`
+
+`# 예제8`  -- 뭔가 깨달았음!!
+
+예제를 풀다 보니까 갑자기 규칙을 발견했다.
+
+![](attachments/261206-몽상가-14wk2-예제6-합-3칸.png){width=100% fig-align="center"}
+
+즉 폴리아 항아리에서 공을 $n=3,4,5$ 번 꺼낼 때, 1 의 개수가 같은 것끼리 묶음을 만들면 그 묶음 안의 배열에 대응하는 확률의 총합은 어느 묶음이든 같다. 
+
+(직관) $n=6,7,8,\dots$ 에서도 이러한 규칙이 성립하지 않을까? 결론만 말하면 성립한다. 
+
+(증명) 스킵합시다. 절 믿으세요.
+
+그렇다면 아래와 같이 일반화 할 수 있겠다. 아래와 같은 폴리아 항아리를 생각하자.
+
+주머니에 흑 공 1 개와 백 공 1 개가 있다.
+
+1. 공 하나를 꺼내 색을 적는다. 흑이면 1, 백이면 0 으로 적는다.
+2. 꺼낸 공을 주머니에 돌려놓으면서 그 공과 같은 색 공을 하나 더 넣는다.
+
+이것을 $n$ 번 되풀이해 적은 수를 $X_1,\dots,X_n$ 이라 하자.
+
+ 폴리아 항아리에서 공을 $n$ 번 꺼냈을 때 1(흑)이 나온 비율을
+
+$$Y_n=\frac{X_1+\cdots+X_n}{n}$$
+
+이라 하자. 그러면 
+
+$$P\Big(Y_n=\frac kn\Big)=\frac{1}{n+1},\qquad k=0,1,\dots,n$$
+
+이다. 곧 $Y_n$ 은 $0,\frac1n,\dots,1$ 의 $n+1$ 개 값에 고르게 퍼져 있다.
+
+그러면 $n$ 이 무한으로 가면 $Y_n$ 의 분포는 무엇으로 갈까?  $n$ 이 커질수록 $Y_n$ 이 가질 수 있는 값이 $0$ 과 $1$ 사이를 촘촘히 채우고 그 확률은 모두 같으므로, $Y_n$ 의 분포는 $U(0,1)$ 로 간다.
+
+![](attachments/261206-몽상가-14wk2-예제6-Yn-pmf.gif){width=90% fig-align="center"}
+
+`#`
+
+
+`# 예제9` 
+
+`예제6`의 폴리아 항아리를 생각하자. 주머니에 흑 공 1 개와 백 공 1 개가 있다.
+
+1. 공 하나를 꺼내 색을 적는다. 흑이면 1, 백이면 0 으로 적는다.
+2. 꺼낸 공을 주머니에 돌려놓으면서 그 공과 같은 색 공을 하나 더 넣는다.
+
+이것을 $n$번 되풀이해 적은 수를 $X_1,\dots,X_n$ 이라 하자. 아래를 구하여라.
+
+`(1)` $n=3$ 일 때 $P(X_1=0,X_2=0,X_3=1)$
+
+(풀이)
+
+![](attachments/261206-몽상가-14wk2-예제7-n3-001빨간네모-얇게.png){width=19% fig-align="center"}
+
+$n=3$ 이면 1 의 개수가 1 인 묶음은 총 4개 있다. 이중에서 아래의 묶음을 선택할 확률은 $\frac{1}{4}$ 이다. 
+
+![](attachments/261206-몽상가-14wk2-예제7-n3-묶음1-001빨간네모-얇게.png){width=19% fig-align="center"}
+
+이 묶음 안의 배열은 3개있고 (같은 것을 포함한 순열의 수 $\frac{3!}{2!\,1!}=3$) 교환가능하므로 이 세 배열의 확률은 모두 같다. 따라서 이중에서 빨간네모를 선택할 확률은 $\frac{1}{3}$이다. 즉 
+
+$$P(X_1=0,X_2=0,X_3=1)=\frac14\times\frac13=\frac{1}{12}$$
+
+이다.
+
+
+`(2)` $n=8$ 일 때 $P(X_1=0,X_2=0,X_3=0,X_4=1,X_5=1,X_6=1,X_7=1,X_8=1)$
+
+(풀이)
+
+![](attachments/261206-몽상가-14wk2-예제9-n8-00011111빨간네모-얇게.png){width=96% fig-align="center"}
+
+$n=8$ 이면 1 의 개수에 따라 묶은 묶음은 총 9개($1$ 의 개수 $0,1,\dots,8$) 있다. 이중에서 1 의 개수가 5 인 묶음을 선택할 확률은 $\frac{1}{9}$ 이다.
+
+![](attachments/261206-몽상가-14wk2-예제9-n8-묶음5-00011111빨간네모-얇게.png){width=82% fig-align="center"}
+
+이 묶음 안의 배열은 56개 있고 (같은 것을 포함한 순열의 수 $\frac{8!}{3!\,5!}=56$) 교환가능하므로 이 56개 배열의 확률은 모두 같다. 따라서 이중에서 $(0,0,0,1,1,1,1,1)$ 을 선택할 확률은 $\frac{1}{56}$ 이다. 즉
 
 $$
 \begin{aligned}
-&P(A)=\big(\tfrac{r}{N}\big)^k\big(1-\tfrac{r}{N}\big)^{n-k} \quad (\because\ \text{독립인 } Ber\big(\tfrac{r}{N}\big) \text{ 를 } n \text{ 번}) \\
-&P(D^c)\le\sum_{i<j}P(i \text{ 번째와 } j \text{ 번째가 같은 번호}) \quad (\because\ \text{합집합} \le \text{합}) \\
-&\hphantom{P(D^c)}=\binom{n}{2}\frac{1}{N}\le\frac{n^2}{2N} \quad (\because\ \text{짝 } (i,j) \text{ 는 } \tbinom{n}{2} \text{ 개, 짝마다 } \tfrac{1}{N}) \\
-&P(A)-P(A\mid D)=P(A\cap D^c)-P(A\mid D)\,P(D^c) \quad (\because\ \text{전확률공식}) \\
-\Longrightarrow\ &\big|P(A)-P(A\mid D)\big|\le P(D^c)\le\frac{n^2}{2N} \quad (\because\ \text{두 항 모두 } [0,P(D^c)] \text{ 안}) \\
-&P(A\mid D)=P(X_1=x_1,\dots,X_n=x_n\mid K_N=r) \quad (\because\ \text{위 문단, (가)}) \\
-\Longrightarrow\ &\Big|P(X_1=x_1,\dots,X_n=x_n\mid K_N=r)-\big(\tfrac{r}{N}\big)^k\big(1-\tfrac{r}{N}\big)^{n-k}\Big|\le\frac{n^2}{2N}\ \ (\because\ \text{첫 줄}) \\
-\Longrightarrow\ &\Big|P(X_1=x_1,\dots,X_n=x_n)-E\big(Y_N^{\,k}(1-Y_N)^{n-k}\big)\Big|\le\frac{n^2}{2N}\ \ (\because\ K_N \text{ 에 대해 평균})
-\end{aligned}
-$$
-
-`-` 예를 들어 그림1 과 같이 $N=5$, $r=2$, $n=2$ 이면 $\frac{r}{N}=\frac25$ 이다. 복원추출로 2 개를 꺼낼 때 같은 번호의 공이 두 번 나올 확률은 $P(D^c)=\frac15$ 이다. $A=\{(1,1)\}$ 로 위 분해를 셈하면 $P(A)=\frac{4}{25}$, $P(A\mid D)=\frac{1}{10}$ (그림1), $P(A\cap D^c)=\frac{2}{25}$ 이고, 실제로 $\frac{4}{25}=\frac{1}{10}\cdot\frac45+\frac{2}{25}$ 이다.
-
-`-` 1 의 비율 $Y_N=\frac{K_N}{N}$ 은 $K_N=r$ 이 주어지면 $\frac{r}{N}$ 이다. 이 비율을 $\frac25$ 로 둔 채(1 이 $r$ 개, 0 이 $N-r$ 개) 공의 수 $N$ 만 키워 보자. $n=2$ 개를 꺼낼 때 가운데 세 칸은 비복원추출의 확률 $P(X_1=x_1,X_2=x_2\mid K_N=r)$ 이고, 오른쪽 칸은 복원추출의 확률 $\big(\frac25\big)^{k}\big(\frac35\big)^{2-k}$ ($k=x_1+x_2$) 이며, 아래 두 줄은 복원추출 칸과의 가장 큰 차이와 $P(D^c)$ 다. $N$ 이 커지면 가운데 세 칸이 오른쪽 칸으로 다가간다. (표의 값은 반올림해 소수 넷째 자리까지 적었다.)
-
-| $(x_1,x_2)$ | $N=5,\ r=2$ | $N=50,\ r=20$ | $N=500,\ r=200$ | 복원추출 |
-|:---:|:---:|:---:|:---:|:---:|
-| $(1,1)$ | $0.1000$ | $0.1551$ | $0.1595$ | $0.1600$ |
-| $(1,0)$ | $0.3000$ | $0.2449$ | $0.2405$ | $0.2400$ |
-| $(0,1)$ | $0.3000$ | $0.2449$ | $0.2405$ | $0.2400$ |
-| $(0,0)$ | $0.3000$ | $0.3551$ | $0.3595$ | $0.3600$ |
-| 가장 큰 차이 | $0.0600$ | $0.0049$ | $0.0005$ | |
-| $P(D^c)=\frac{1}{N}$ | $0.2000$ | $0.0200$ | $0.0020$ | |
-
-차이는 늘 $P(D^c)$ 이하이고, $N$ 이 10 배가 되면 차이는 약 $\frac{1}{10}$ 이 된다.
-
-**(다) 극한.**
-
-`-` $Y_N$ 의 분포는 $Y_N=\frac{K_N}{N}$ 이 $0,\frac1N,\dots,1$ 가운데 어느 값이 될지의 확률, 곧 $P\big(Y_N=\frac{r}{N}\big)=P(K_N=r)$ $(r=0,1,\dots,N)$ 이다. 예를 들어 $Y_5$ 의 분포는 $Y_5=\frac{K_5}{5}$ 가 $0,\frac15,\frac25,\frac35,\frac45,1$ 가운데 어느 값이 될지의 확률이다. (나) 의 표의 한 열은 그중 한 값($Y_N=\frac25$)을 준 경우다.
-
-`-` $Y_N$ 은 늘 $[0,1]$ 안에 있으므로, 분포가 수렴하는 부분열을 잡을 수 있다.
-
-$$
-\begin{aligned}
-&Y_{N_j} \text{ 의 분포가 어떤 } \pi \text{ 로 약수렴하는 부분열 } N_1<N_2<\cdots \text{ 이 있다} \quad (\because\ \text{헬리의 선택정리}) \\
-\Longrightarrow\ &E\big(Y_{N_j}^{\,k}(1-Y_{N_j})^{n-k}\big)\to E\big(Y^k(1-Y)^{n-k}\big),\quad Y\sim\pi\ \ (\because\ \theta^k(1-\theta)^{n-k} \text{ 은 연속}) \\
-\Longrightarrow\ &P(X_1=x_1,\dots,X_n=x_n)=E\big(Y^k(1-Y)^{n-k}\big) \quad (\because\ \text{(나)}) \\
-&\pi \text{ 는 } Y_N \text{ 만 보고 골랐다}\ \Longrightarrow\ \text{모든 } n,\ (x_1,\dots,x_n) \text{ 에 같은 } \pi
-\end{aligned}
-$$
-
-**(라) 하나뿐.**
-
-`-` 아래의 $g_\ell(\theta)=\max\{0,\ \min\{1,\ 1-\ell(\theta-s)\}\}$ $(0\le s<1,\ \ell=1,2,\dots)$ 는 $\theta$ 의 연속함수이고, $\ell\to\infty$ 이면 $1_{[0,s]}(\theta)$ 로 내려간다.
-
-$$
-\begin{aligned}
-&E(Y^m)=P(X_1=\cdots=X_m=1)\quad(m=1,2,\dots) \quad (\because\ \text{정리의 식}) \\
-\Longrightarrow\ &\pi \text{ 의 모멘트는 } X_1,X_2,\dots \text{ 의 분포로 정해진다} \\
-&\pi' \text{ 도 정리의 식을 만족하고 } Y'\sim\pi' \text{ 이라 하자} \\
-\Longrightarrow\ &Y,\ Y' \text{ 의 모멘트가 같다} \quad (\because\ \text{첫 줄}) \\
-\Longrightarrow\ &\text{모든 연속함수 } f \text{ 에 대하여 } E\big(f(Y)\big)=E\big(f(Y')\big) \quad (\because\ \text{바이어슈트라스}) \\
-\Longrightarrow\ &P(Y\le s)=\lim_{\ell}E\big(g_\ell(Y)\big)=\lim_{\ell}E\big(g_\ell(Y')\big)=P(Y'\le s) \quad (\because\ \text{유계수렴정리}) \\
-\Longrightarrow\ &Y,\ Y' \text{ 의 분포가 같다. 곧 } \pi \text{ 는 하나뿐이다} \\
-&Y_N \text{ 의 어느 부분열에서도 (다) 처럼 약수렴하는 부분열을 고를 수 있고, 그 극한은 } \pi \qquad (\star) \\
-&\text{아니라고 하자: 연속함수 } f,\ \varepsilon>0,\ \text{부분열 } N'_i \text{ 가 있어 } \big|E\big(f(Y_{N'_i})\big)-E\big(f(Y)\big)\big|\ge\varepsilon \\
-\Longrightarrow\ &N'_i \text{ 안의 부분열 } N''_i \text{ 에서 } E\big(f(Y_{N''_i})\big)\to E\big(f(Y)\big) \text{ 이므로 모순} \quad (\because\ (\star)) \\
-\Longrightarrow\ &Y_N \text{ 의 분포는 } \pi \text{ 로 약수렴한다}
-\end{aligned}
-$$
-
-$\square$
-
-`-` 그림1 은 $K_5$ 를 안다고 할 때다. 이때는 앞 2 개에서 흑(1)을 볼수록 3 번째가 흑일 확률이 줄어든다: $P(X_3=1\mid X_1,X_2,K_5)=\frac{K_5-k}{3}$ ($k$ 는 앞 2 개 가운데 흑의 수). 그런데 $K_5$ 를 모르면 거꾸로일 수 있다. 균등 사전이면 $P(X_3=1\mid X_1,X_2)=\frac{k+1}{4}$ 로, 흑을 볼수록 늘어난다(그림2).
-
-![그림2: $N=5$, $n=2$. 회색 선은 $K_5$ 를 알 때 항아리마다의 $\frac{K_5-k}{3}$, 빨간 선은 $K_5$ 가 $0,1,\dots,5$ 에 고르게 퍼진(균등 사전) 경우의 $\frac{k+1}{4}$ 이다. 동그라미 크기는 앞 2 개를 본 뒤 그 항아리일 확률이다.](attachments/261129-베이지안하니-드피네티-역설.png){width=90% fig-align="center"}
-
-`-` 왜 그럴까? 공 하나가 관측 하나이고 흑 공의 비율 $\frac{K_N}{N}$ 이 $Y_N$ 이다. 흑을 하나 보면 두 가지가 함께 일어난다.
-
-1. 같은 항아리 안에서는 흑이 하나 빠졌으므로 다음이 흑일 확률이 줄어든다(비복원추출이므로).
-2. 흑이 나왔다는 것은 흑이 많은 항아리라는 증거이므로, 흑이 많은 항아리일 확률이 커진다.
-
-$K_5$ 를 알면 2 가 없고 1 만 남아서 내려간다. $K_5$ 를 모르면(균등 사전처럼) 2 가 1 보다 커서 올라간다. 그림2 에서 흑을 볼수록 큰 동그라미가 위쪽 항아리로 옮겨 가는 것이 2 다.
-
-`-` 항아리 둘로 줄이면 더 잘 보인다. 흑 1 개·백 4 개인 항아리 A 와 흑 4 개·백 1 개인 항아리 B 가운데 하나를 반반으로 골랐는데, 어느 것인지 모른다고 하자. 첫 공이 흑일 확률은 $\frac12\cdot\frac15+\frac12\cdot\frac45=\frac12$ 이다. 첫 공이 흑이었다면
-
-- 다음이 흑일 확률은 A 에서 $\frac15\to0$, B 에서 $\frac45\to\frac34$ 로 둘 다 줄어든다.
-- 그런데 B 일 확률은 $\frac12\to\frac45$ 로 커진다.
-- 그래서 다음이 흑일 확률은 $\frac15\cdot0+\frac45\cdot\frac34=\frac35$ 로, $\frac12$ 보다 커진다.
-
-![그림3: 두 항아리 예를 넓이로 본 것. 폭은 그 항아리일 확률, 높이는 그 항아리에서 다음 공이 흑일 확률이고, 검은 넓이를 더한 것이 다음 공이 흑일 확률이다.](attachments/261129-강민-드피네티-두항아리.png){width=100% fig-align="center"}
-
-(끝없이 교환가능하면, 곧 드 피네티의 정리 꼴이면 흑을 볼수록 다음이 흑일 확률은 결코 줄지 않는다. 유한 개만 교환가능할 때는 줄 수도 있다. 그림1 이 그런 경우다.)
-
-## C. 의미 1: 약한 가정에서 iid 가 나온다
-
-`-` 교환가능성은 “관측의 순서는 정보가 없다”는 대칭만 가정한다. 독립은 가정하지 않았다. 그런데 B 의 정리는 “$Y$ 가 주어지면 iid” 라는 강한 결론을 준다.
-
-`-` 정리의 식에서 이것을 확인하자. $x\in\{0,1\}$ 이면 $\theta^{x}(1-\theta)^{1-x}$ 는 $x=1$ 일 때 $\theta$, $x=0$ 일 때 $1-\theta$ 다($0^0=1$ 로 둔다). 곧 $Ber(\theta)$ 를 한 번 던져 $x$ 가 나올 확률이다. 그러므로 $Ber(\theta)$ 를 $n$ 번 독립으로 던져 $x_1,\dots,x_n$ 이 나올 확률은
-
-$$\prod_{i=1}^n\theta^{x_i}(1-\theta)^{1-x_i}=\theta^{x_1+\cdots+x_n}(1-\theta)^{n-(x_1+\cdots+x_n)}=\theta^k(1-\theta)^{n-k}$$
-
-이다. B 의 정리에서 기댓값 안에 있는 것이 바로 이것이다.
-
-`-` 이제 두 단계로 수열 $Z_1,Z_2,\dots$ 를 만들자.
-
-1. $Y\sim\pi$ 를 뽑는다.
-2. 뽑힌 값이 $\theta$ 이면 $Z_1,Z_2,\dots$ 를 $Ber(\theta)$ 로 독립으로 던진다. 곧 $P(Z_1=x_1,\dots,Z_n=x_n\mid Y=\theta)=\prod_{i=1}^n\theta^{x_i}(1-\theta)^{1-x_i}$ 이다.
-
-`-` 그러면 모든 $n$ 과 모든 $(x_1,\dots,x_n)\in\{0,1\}^n$ 에 대하여
-
-$$
-\begin{aligned}
-P(Z_1=x_1,\dots,Z_n=x_n)&=E\big(P(Z_1=x_1,\dots,Z_n=x_n\mid Y)\big) \quad (\because\ \text{반복기댓값})\\
-&=E\Big(\prod_{i=1}^n Y^{x_i}(1-Y)^{1-x_i}\Big) \quad (\because\ \text{2단계})\\
-&=E\big(Y^k(1-Y)^{n-k}\big) \quad (\because\ \text{위의 곱})\\
-&=P(X_1=x_1,\dots,X_n=x_n) \quad (\because\ \text{B 의 정리})
+\MoveEqLeft[2] P(X_1=0,X_2=0,X_3=0,X_4=1,X_5=1,X_6=1,X_7=1,X_8=1) \\
+&=\frac19\times\frac{1}{56}=\frac{1}{504}
 \end{aligned}
 $$
 
 이다.
 
-`-` 곧 모든 $n$ 에서 $(X_1,\dots,X_n)$ 과 $(Z_1,\dots,Z_n)$ 은 분포가 같다. 교환가능한 $X_1,X_2,\dots$ 는 “$Y\sim\pi$ 를 뽑고, 그 값 $\theta$ 로 $Ber(\theta)$ 를 독립으로 던진 수열” 과 확률로는 구별되지 않는다. 이것이 “$Y$ 가 주어지면 iid” 의 뜻이다. 곱 꼴(독립)과 매번 같은 $\theta$(같은 분포)는 가정한 것이 아니라 정리의 식 안에서 나온 것이다.
+`#`
 
-`-` 항아리로 비유하면 이렇다. B 절 끝의 두 항아리(항아리 A 는 흑 1 · 백 4, 항아리 B 는 흑 4 · 백 1, 그림3)를 다시 쓰되, 꺼낸 공을 다시 넣는다(복원추출). 흑을 1, 백을 0 으로 적는다.
+`-` 일반화해보자. $P(X_1=x_1,\dots,X_n=x_n)$를 구해야한다고 생각해보자. 여기에서 $x_1,\dots,x_n$은 0과 1중 아무값이나 넣을 수 있다고 상상하자. 막막해 보이지만 아래의 과정을 따라가면 쉽게 답을 얻을 수 있다.
 
-1. 항아리 A 와 B 가운데 하나를 반반으로 **몰래** 고른다. 고른 항아리의 흑 비율($\frac15$ 또는 $\frac45$)이 $Y$ 이고, 반반이 $\pi$ 다.
-2. 고른 항아리에서 공을 꺼내 색을 적고 다시 넣기를 끝없이 되풀이한다. 적은 수가 $Z_1,Z_2,\dots$ 다.
+1. 교환가능한 묶음들은 $n+1$개 이겠지? 
+2. $n$개중 1이 실현된 갯수 $\sum_{i=1}^{n}x_i$를 구한다. 그러면 묶음내에 존재하는 배열의 수는 $$\frac{n!}{(\sum_{i=1}^{n}x_i)!\,(n-\sum_{i=1}^{n}x_i)!}$$ 이겠지? 
+3. 그러면 답은 $$\frac{1}{n+1}\times\frac{(\sum_{i=1}^{n}x_i)!\,(n-\sum_{i=1}^{n}x_i)!}{n!}=\frac{(\sum_{i=1}^{n}x_i)!\,(n-\sum_{i=1}^{n}x_i)!}{(n+1)!}$$
 
-`-` 이 실험에서
 
-- 순서는 상관없다: $P(Z_1=1,Z_2=0)=P(Z_1=0,Z_2=1)=\frac{4}{25}$.
-- 어느 항아리인지 알면 iid 다: 다시 넣으므로 매번 같은 비율로 독립이다. 예를 들어 $P(Z_1=1,Z_2=1\mid \text{항아리 A})=\frac15\cdot\frac15$.
-- 모르면 독립이 아니다: $P(Z_1=1)=\frac12$ 인데 $P(Z_1=1,Z_2=1)=\frac12\cdot\frac{1}{25}+\frac12\cdot\frac{16}{25}=\frac{17}{50}\neq\frac14$. 첫 공이 흑이면 항아리 B 일 확률이 $\frac12$ 에서 $\frac45$ 로 커져, 다음이 흑일 확률이 $\frac15\cdot\frac15+\frac45\cdot\frac45=\frac{17}{25}$ 로 올라간다.
-- 끝없이 꺼내 본 흑의 비율은 고른 항아리의 흑 비율로 간다. 곧 $\theta$ 는 “몰래 고른 항아리의 구성” 이고, 사전분포 $\pi$ 는 어느 항아리를 골랐을지에 대한 믿음이다.
+`-` 정리하면 
 
-`-` B 의 정리는, 끝없이 교환가능한 0 · 1 수열은 모두 어떤 $\pi$ 에 대해 “항아리를 몰래 고르고 복원추출하는 실험” 과 확률로 구별되지 않는다는 말이다. 항아리는 둘일 수도 있고, 흑 비율이 $[0,1]$ 에 고르게 퍼진 무수히 많은 항아리일 수도 있다. B 절 끝의 예처럼 다시 넣지 않으면(비복원추출) 항아리를 알아도 독립이 아니고, 다음이 흑일 확률도 $\frac35$ 다. 다시 넣거나 항아리가 무한히 크면(B 의 증명 (나)에서 $N\to\infty$) 독립이 된다. 이것은 비유이지 증명이 아니다. 정리가 말하는 것은 확률이 같다는 것까지다.
+$$P(X_1=x_1,\dots,X_n=x_n)=\frac{(\sum_{i=1}^{n}x_i)!\,(n-\sum_{i=1}^{n}x_i)!}{(n+1)!}$$
+이다. 보통은 $\sum_{i=1}^{n}x_i$가 너무 길어서 $k$로 정리한 아래와 같은 형태를 더 선호한다. 
 
-`-` 폴리아 항아리와 견주면 놀라운 일이 보인다. 폴리아 항아리는 흑 1 · 백 1 에서 시작해, 공을 꺼내 색을 적고 그 공과 **같은 색 공을 하나 더** 넣어 돌려놓는다.^[Durrett (2019), pp.226–227; Klenke (2014), 예 12.29, pp.242–243.]
+$$P(X_1=x_1,\dots,X_n=x_n)=\frac{k!\,(n-k)!}{(n+1)!}, \quad k =\sum_{i=1}^{n}x_i$$
 
-`-` 이 항아리에서 $n$ 번 가운데 흑이 $k$ 번인 한 배열의 확률은, 분모가 매번 $2,3,\dots,n+1$ 이고 분자가 흑이 나올 때마다 $1,2,\dots,k$, 백이 나올 때마다 $1,2,\dots,n-k$ 이므로
+>사실 $P(X_1=x_1,\dots,X_n=x_n)=\frac{k!\,(n-k)!}{(n+1)!}, \quad k =\sum_{i=1}^{n}x_i$ 이것만 봐도 “음\~ 교환가능하군” 하는 생각이 들어야 한다. 말 그대로, 관측치를 얻은 순서를 바꿔 써도 1 의 개수 $k$ 는 그대로이므로, 바꾸기 전과 바꾼 후의 확률이 변하지 않는다는 뜻이니까.
 
-$$\frac{k!\,(n-k)!}{(n+1)!}$$
 
-이다. 순서와 상관없으니 교환가능하다.^[Klenke (2014), p.243: “The right-hand side depends on sn only and not on the order of the x1, …, xn. Hence (Xn) is exchangeable.”]
+`# 예제10`  
 
-`-` 한편 흑 비율이 $[0,1]$ 에 고르게 퍼진 항아리 가운데 하나를 몰래 고르고 복원추출하면($\pi$ 가 균등분포), 같은 배열의 확률은
+아래와 같은 상황을 가정하자. (갑자기 베이지안?)
 
-$$\int_0^1\theta^k(1-\theta)^{n-k}\,d\theta=\frac{k!\,(n-k)!}{(n+1)!}$$
+1. $\Theta\sim U(0,1)$
+2. $X_1,\dots,X_n\mid\Theta=\theta\overset{i.i.d.}{\sim}Ber(\theta)$
 
-이다. 두 실험은 모든 배열에서 확률이 같다. 이를테면 다섯 번 가운데 흑 둘인 한 배열은 둘 다 $\frac{1}{60}$ 이다.
+$P(X_1=x_1,\dots,X_n=x_n)$ 을 구하라.
 
-`-` 폴리아 항아리에는 “몰래 고르는” 단계가 없다. 꺼낸 색을 하나 더 넣는 규칙만으로, “균등분포에서 $\theta$ 를 뽑고 $Ber(\theta)$ 를 독립으로 던진” 수열과 확률로 구별되지 않는 수열이 나온다. B 의 정리로 보면 당연하다. 폴리아 수열은 교환가능하니 어떤 $\pi$ 의 혼합이어야 하고, 계산해 보면 그 $\pi$ 가 균등분포다. 끝없이 꺼냈을 때 흑의 비율 $Y$ 가 균등분포라는 것이 그 $\pi$ 다.^[Durrett (2019), p.227: “X∞ has a uniform distribution on (0,1)”; Klenke (2014), p.243: “(Xn) is i.i.d. BerZ-distributed given Z”.]
+(풀이) 
 
-`-` 배우는 모습도 같다. 폴리아 항아리에서 $n$ 번 가운데 흑이 $k$ 번이면 항아리에는 흑 $k+1$ · 백 $n-k+1$ 이 있으니, 다음이 흑일 확률은 $\frac{k+1}{n+2}$ 이다. F 에서 볼 균등 사전의 값(라플라스의 규칙)과 같다. 창고 그림에서는 “어느 항아리인지” 를 고쳐 가며 배우고, 폴리아 그림에서는 항아리 자체가 바뀌며 같은 배움이 일어난다.
+$$
+\begin{align*}
+\MoveEqLeft[2] P(X_1=x_1,\dots,X_n=x_n) \\
+&=\int_0^1 P(\Theta=\theta,\ X_1=x_1,\dots,X_n=x_n)\,d\theta \\
+&=\int_0^1 P(X_1=x_1,\dots,X_n=x_n\mid\Theta=\theta)\,P(\Theta=\theta)\,d\theta \\
+&=\int_0^1\theta^{k}(1-\theta)^{n-k}\,d\theta, \quad k=\sum_{i=1}^{n}x_i \\
+&=\frac{n-k}{k+1}\int_0^1\theta^{k+1}(1-\theta)^{n-k-1}\,d\theta \quad (\because\ \text{부분적분}) \\
+&=\frac{n-k}{k+1}\cdot\frac{n-k-1}{k+2}\int_0^1\theta^{k+2}(1-\theta)^{n-k-2}\,d\theta \quad (\because\ \text{부분적분}) \\
+&\ \ \vdots \\
+&=\frac{n-k}{k+1}\cdot\frac{n-k-1}{k+2}\cdots\frac{1}{n}\int_0^1\theta^{n}\,d\theta \quad (\because\ \text{부분적분을 } n-k \text{ 번}) \\
+&=\frac{(n-k)(n-k-1)\cdots1}{(k+1)(k+2)\cdots n}\cdot\frac{1}{n+1} \\
+&=\frac{(n-k)!\,k!}{n!}\cdot\frac{1}{n+1} \\
+&=\frac{k!\,(n-k)!}{(n+1)!}
+\end{align*}
+$$
 
-`-` 그렇다고 교환가능성이 iid 를 뜻하지는 않는다. 끝없는 수열이면 언제나 “$Y$ 가 주어지면 iid” 이지만, $Y$ 가 주어지지 않으면 보통 iid 가 아니다. B 의 정리를 $n=1$, $n=2$ 에 쓰면
+> 뭐야?; 이거 폴리아 항아리랑 같잖아!!
+
+`#`
+
+`# 예제11`  -- 진짜와 구별할 수 없는데\~ 가짜라고 볼 수 있나요?
+
+어떤 사람이 아래 확률분포에서 0 과 1 로 된 난수 $X_1,\dots,X_n$ 을 뽑고 싶어 한다.
+
+$$P(X_1=x_1,\dots,X_n=x_n)=\frac{k!\,(n-k)!}{(n+1)!}, \quad k=\sum_{i=1}^{n}x_i$$
+
+사라와 미정이 서로 다른 방법으로 뽑아 주었다.
+
+- 사라(폴리아 항아리): 주머니에 흑 공 1 개와 백 공 1 개를 넣는다. 공 하나를 꺼내 색을 적고(흑이면 1, 백이면 0), 꺼낸 공을 돌려놓으면서 같은 색 공을 하나 더 넣는다. 이것을 $n$ 번 되풀이한다.
+- 미정(베이지안): 아래 순서로 뽑는다.
+    1. $\Theta\sim U(0,1)$
+    2. $X_1,\dots,X_n\mid\Theta=\theta\overset{i.i.d.}{\sim}Ber(\theta)$
+
+누가 올바른 방법으로 난수를 뽑았는가? 누가 가짜인가? 사라는 비베이지안 세팅, 미정은 베이지안 세팅이다. 어느 한 세팅이 틀렸다고 할 수 있는가?
+
+(풀이) 
+
+진짜와 구별할 수 없는데~ 가짜라고 볼 수 있나요? 
+
+`#`
+
+## C. 드 피네티의 정리
+
+`-` 폴리아항아리의 충격 결과 정리
+
+- 폴리아항아리는 비베이지안 셋팅이다. 
+- 그런데 대응하는 베이지안셋팅이 존재한다. 
+
+`-` 폴리아항아리의 결과가 너무 놀라워서 이게 혹시 일반적으로 성립하는건지 궁금함. 이 문맥에서 "일반적으로 성립한다"의 의미는 "(폴리아항아리뿐 아니라) 모든 비베이지안 셋팅에, 진짜와 구별할 수 없는 베이지안 셋팅이 존재하는가? " 임. 
+
+`-` 그냥 일반화되는건 아니지만 적당한 조건하에 가능한데, 그 조건이 바로 $X_1,X_2,\dots$ 가 교환가능하다는 조건임. 
+
+`# 예제12`  -- 다른 폴리아 항아리
+
+주머니에 흑 공 2 개와 백 공 2 개가 있다.
+
+1. 공 하나를 꺼내 색을 적는다. 흑이면 1, 백이면 0 으로 적는다.
+2. 꺼낸 공을 주머니에 돌려놓으면서 그 공과 같은 색 공을 하나 더 넣는다.
+
+이것을 $n$ 번 되풀이해 적은 수를 $X_1,\dots,X_n$ 이라 하자. 이 항아리와 구별할 수 없는 베이지안 세팅은 무엇인가?
+
+(풀이)
+
+`-` 일단 예제8 과 같이 $n=3,4,5$ 에서 배열을 그리고 확률값을 계산해 보자.
+
+![](attachments/261206-몽상가-14wk2-예제12-합-3칸.png){width=100% fig-align="center"}
+
+이번에도 1 의 개수가 같은 배열끼리는 확률이 같다(교환가능). 그런데 예제8 과 달리 묶음의 총합은 묶음마다 다르다. 이를테면 $n=3$ 이면 묶음의 총합이 차례대로 $\frac15,\ \frac{3}{10},\ \frac{3}{10},\ \frac15$ 이다.
+
+$Y_n=\frac{X_1+\cdots+X_n}{n}$ 이라 하자. $n=3,4,5$ 에 대응하는 pmf 를 그려 보면 아래와 같다.
+
+![](attachments/261206-몽상가-14wk2-예제12-Yn-pmf-3칸.png){width=100% fig-align="center"}
+
+$n$을 키우면서 pmf 의 극한을 관찰해 보자.
+
+![](attachments/261206-몽상가-14wk2-예제12-Yn-pmf-선없음.gif){width=90% fig-align="center"}
+
+잠시만.. 어디서 많이 보던 분포이다. 이거 혹시 베타아닐까? 왜냐하면 공을 1개 1개 미리넣어둔건 $Beta(1,1)$을 극한분포로 가졌으니까 이건 혹시 극한이 $Beta(2,2)$ 아닐까? 그러한 의심을 가지고 다시 살펴보자.
+
+![](attachments/261206-몽상가-14wk2-예제12-Yn-pmf.gif){width=90% fig-align="center"}
+
+예상이 맞았다. 그렇다면 혹시?? 아래의 관계가 있는것 아닐까?
+
+|  | 이전 예제 | 지금 예제 |
+|:---:|:---:|:---:|
+| 미리 넣은 공의 수 | 흑 1 · 백 1 | 흑 2 · 백 2 |
+| 극한분포 | $Beta(1,1)=U(0,1)$ | $Beta(2,2)$ |
+| 폴리아 항아리와 구별할 수 없는 베이지안 세팅 | $\Theta\sim U(0,1)$, $X_1,\dots,X_n\mid\Theta=\theta\overset{i.i.d.}{\sim}Ber(\theta)$ | $\Theta\sim Beta(2,2)$, $X_1,\dots,X_n\mid\Theta=\theta\overset{i.i.d.}{\sim}Ber(\theta)$ (?) |
+
+확인해 보자. 항아리에서 1 이 $k$ 번, 0 이 $n-k$ 번 나온 배열의 확률은, 흑이 나올 때의 분자가 차례대로 $2,3,\dots,k+1$, 백이 나올 때의 분자가 $2,3,\dots,n-k+1$ 이고 분모는 차례와 상관없이 $4,5,\dots,n+3$ 이므로
+
+$$P(X_1=x_1,\dots,X_n=x_n)=6\cdot\frac{(k+1)!\,(n-k+1)!}{(n+3)!},\quad k=\sum_{i=1}^{n}x_i$$
+
+이다. 베이지안 세팅에서는 예제10 처럼 좌변부터 풀면
+
+$$
+\begin{align*}
+\MoveEqLeft[2] P(X_1=x_1,\dots,X_n=x_n) \\
+&=\int_0^1 P(\Theta=\theta,\ X_1=x_1,\dots,X_n=x_n)\,d\theta \\
+&=\int_0^1 P(X_1=x_1,\dots,X_n=x_n\mid\Theta=\theta)\,P(\Theta=\theta)\,d\theta \\
+&=6\int_0^1\theta^{k+1}(1-\theta)^{n-k+1}\,d\theta \\
+&=6\cdot\frac{(k+1)!\,(n-k+1)!}{(n+3)!} \quad (\because\ \text{예제10 과 같은 부분적분})
+\end{align*}
+$$
+
+이다. 계산해 보니까 맞다! 흑 2 · 백 2 로 시작한 폴리아 항아리는 $\Theta\sim Beta(2,2)$ 인 베이지안 세팅과 구별되지 않는다.
+
+`#`
+
+`-` 처음 든 공의 수에 따라 짝이 되는 베이지안 세팅은 아래와 같다. 오른쪽은 모두 $X_1,\dots,X_n\mid\Theta=\theta\overset{i.i.d.}{\sim}Ber(\theta)$ 이고 사전분포만 적었다.
+
+| 폴리아 항아리 (처음 든 공) | 베이지안 세팅 (사전분포) |
+|:---:|:---:|
+| 흑 1 · 백 1 (예제6) | $\Theta\sim Beta(1,1)=U(0,1)$ (예제10) |
+| 흑 1 · 백 3 | $\Theta\sim Beta(1,3)$ |
+| 흑 2 · 백 1 | $\Theta\sim Beta(2,1)$ |
+| 흑 2 · 백 2 (예제12) | $\Theta\sim Beta(2,2)$ |
+| 흑 3 · 백 7 | $\Theta\sim Beta(3,7)$ |
+| 흑 10 · 백 10 | $\Theta\sim Beta(10,10)$ |
+| 흑 $a$ · 백 $b$ | $\Theta\sim Beta(a,b)$ |
+
+
+`#`
+
+`-` 폴리아 항아리:
+
+1. 흑 $a$ 개 · 백 $b$ 개로 시작해 꺼낸 공과 같은 색 공을 하나씩 더 넣는 폴리아 항아리는 교환가능하다.
+2. $P(X_1=x_1,\dots,X_n=x_n)$ 은 아래와 같다.
+
+   $$P(X_1=x_1,\dots,X_n=x_n)=\frac{(a+b-1)!}{(a-1)!\,(b-1)!}\cdot\frac{(k+a-1)!\,(n-k+b-1)!}{(n+a+b-1)!},\quad k=\sum_{i=1}^{n}x_i$$
+
+3. 이것은 $\Theta\sim Beta(a,b)$ 를 뽑고 $X_1,\dots,X_n\mid\Theta=\theta\overset{i.i.d.}{\sim}Ber(\theta)$ 로 던진 것과 구별할 수 없다.
+
+`-` 폴리아 항아리 말고도 (무한)확률변수열 $X_1,X_2,\dots$이  교환가능하면 항상 그것과 구별할 수 없는 베이지안 셋팅이 존재한다. 
+
+`# 예제13`  -- 예제4의 부활
+
+`예제4`의 실험을 $n$ 번 던지는 것으로 늘리자. 앞면이 나올 확률이 0.2 인 동전과 0.8 인 동전 가운데 하나를 반반의 확률로 몰래 꺼내고, 꺼낸 동전을 $n$ 번 던져 앞면이면 1, 뒷면이면 0 으로 적은 수를 $X_1,\dots,X_n$ 이라 하자. `예제8` 처럼 $n=3,4,5$ 에서 1 의 개수가 같은 것끼리 묶은 묶음의 확률의 총합을 살펴보고, $n$ 이 커질 때 1 의 비율 $Y_n=\frac{X_1+\cdots+X_n}{n}$ 의 분포가 무엇으로 가는지 구하라.
+
+(풀이)
+
+![](attachments/261206-몽상가-14wk2-예제11-동전-합-3칸.png){width=100% fig-align="center"}
+
+$n=3,4,5$ 에서 1 의 개수가 같은 것끼리 묶었다. 한 묶음 안의 배열은 확률이 모두 같다(교환가능). 그런데 `예제8` 의 폴리아 항아리와 달리 묶음의 총합은 묶음마다 다르다.
+
+일반적으로 1 의 개수가 $k$ 인 배열 하나의 확률은
+
+$$\frac12\times0.2^k\,0.8^{n-k}+\frac12\times0.8^k\,0.2^{n-k}$$
+
+로 배열의 차례와 상관없이 $k$ 에만 달려 있다. 묶음 안의 배열은 $\frac{n!}{k!\,(n-k)!}$ 개이므로 $k=0,1,\dots,n$ 에 대하여
+
+$$P\Big(Y_n=\frac kn\Big)=\frac{n!}{k!\,(n-k)!}\Big(\frac12\times0.2^k\,0.8^{n-k}+\frac12\times0.8^k\,0.2^{n-k}\Big)$$
+
+이다. 이를테면 $n=13$, $k=2$ 이면 묶음 안의 배열은 $\frac{13!}{2!\,11!}=78$ 개이고, 배열 하나의 확률은 $\frac12\times0.2^2\times0.8^{11}\approx0.001718$ 이다($\frac12\times0.8^2\times0.2^{11}$ 은 거의 0). 따라서 $P\big(Y_{13}=\frac{2}{13}\big)\approx78\times0.001718\approx0.134$ 이다.
+
+그러면 $n$ 이 무한으로 가면 $Y_n$ 의 분포는 무엇으로 갈까? 동전이 정해지면 같은 동전을 계속 던지는 것이므로 $Y_n$ 은 그 동전의 앞면 확률로 간다(큰수의 법칙). 그래서 $Y_n$ 의 분포는 0.2 와 0.8 에 반반씩 몰린다.
+
+![](attachments/261206-몽상가-14wk2-예제11-동전-Yn-pmf.gif){width=90% fig-align="center"}
+
+`#`
+
+`-` 정리: 0과 1의 값만 가지는 확률변수 $X_1,X_2,\cdots$ 이 교환가능하면, 반드시 그에 대응하는 베이지안 셋팅을 찾을 수 있다.
+
+1. $\Theta\sim\pi$
+2. $X_1,\dots,X_n\mid\Theta=\theta\overset{i.i.d.}{\sim}Ber(\theta)$
+
+여기에서 $\Theta$ 의 분포 $\pi$ 를 어떻게 구하냐고? $Y_n=\frac{X_1+\cdots+X_n}{n}$ 의 극한분포를 구하면 된다. ($Y_n$ 은 결국 $n$이 커짐에 따라 $\Theta$ 로 변신하는 확률변수였음!)
+
+::: {style="border: 1px solid #c8c8c8; padding: 10px 14px; margin: 0.6em 0;"}
+**정의 (교환가능성).** 0 또는 1 의 값을 갖는 (무한)확률변수열 $X_1,X_2,\dots$ 가 있다. 모든 $n$ 에서 $X_1,\dots,X_n$ 의 배열을 1 의 개수가 같은 것끼리 묶었을 때 한 묶음 안의 배열의 확률이 모두 같으면, 곧 $P(X_1=x_1,\dots,X_n=x_n)$ 이 $k=\sum_{i=1}^{n}x_i$ 에만 달려 있으면, $X_1,X_2,\dots$ 는 교환가능하다고 한다.
+:::
+
+::: {style="border: 1px solid #c8c8c8; padding: 10px 14px; margin: 0.6em 0;"}
+**정리 (드 피네티).** 0 또는 1 의 값을 갖는 확률변수 $X_1,X_2,\dots$ 가 교환가능하다고 하자. 1 의 비율을 $Y_n=\frac{X_1+\cdots+X_n}{n}$ 이라 하면
+
+$$Y_n\overset{d}{\to}Y:=\Theta$$
+
+인 $[0,1]$ 위의 확률변수 $Y$ 가 있고, 그 분포 $\pi$ 는 하나뿐이다. 이때 모든 $n$ 과 모든 $(x_1,\dots,x_n)\in\{0,1\}^n$ 에 대하여
+
+$$P(X_1=x_1,\dots,X_n=x_n)=E\big(Y^k(1-Y)^{n-k}\big),\quad k=\sum_{i=1}^{n}x_i$$
+
+이다. 곧 $X_1,X_2,\dots$ 는 $\Theta\sim\pi$, $X_1,\dots,X_n\mid\Theta=\theta\overset{i.i.d.}{\sim}Ber(\theta)$ 인 베이지안 세팅과 구별할 수 없다.
+:::
+
+`-` 이후 이 정리는 0 과 1 만이 아니라 일반적인 값을 갖는 경우까지 확장되었다.
+
+
+`# 예제14`  -- 왜 $X_1,\dots,X_n$ 이 아니라 $X_1,X_2,\dots$ 인가
+
+드 피네티의 정리의 조건은 $X_1,\dots,X_n$ 이 교환가능하다는 것이 아니라 $X_1,X_2,\dots$ 가 (끝없이) 교환가능하다는 것이다. 그 까닭을 예 하나로 보자.
+
+주머니에 흑 공 1 개와 백 공 1 개가 있다. 공 하나를 꺼내 색을 적고(흑이면 1, 백이면 0) 돌려놓지 않는다(비복원추출). 이것을 두 번 해서 적은 수를 $X_1,X_2$ 라 하자.
+
+1. $X_1,X_2$ 가 교환가능함을 보여라.
+2. 아래를 만족하는 $\pi$ 가 없음을 보여라.
+    - $\Theta\sim\pi$
+    - $X_1,X_2\mid\Theta=\theta\overset{i.i.d.}{\sim}Ber(\theta)$
+
+(풀이)
+
+Step1. 첫 공이 흑이면 남은 공은 백뿐이고, 첫 공이 백이면 남은 공은 흑뿐이다.
+
+![](attachments/261206-몽상가-14wk2-예제9-델타마이너스1.png){width=35% fig-align="center"}
+
+$P(X_1=1,X_2=0)=P(X_1=0,X_2=1)=\frac12$ 이고 $P(X_1=1,X_2=1)=P(X_1=0,X_2=0)=0$ 이다. 1 의 개수가 같은 배열 $(1,0)$ 과 $(0,1)$ 의 확률이 같으므로 교환가능하다.
+
+Step2. 이런 $\pi$ 가 있다고 하자. $\Theta=\theta$ 가 주어지면 $X_1,X_2$ 는 독립인 $Ber(\theta)$ 이므로
 
 $$
 \begin{aligned}
-\mathrm{Cov}(X_1,X_2)&=P(X_1=1,X_2=1)-P(X_1=1)P(X_2=1)\\
-&=E(Y^2)-\big(E(Y)\big)^2 \quad (\because\ \text{B 의 정리})\\
-&=\mathrm{Var}(Y)
+P(X_1=1,X_2=1\mid\Theta=\theta)&=\theta^2\\
+P(X_1=0,X_2=0\mid\Theta=\theta)&=(1-\theta)^2
 \end{aligned}
 $$
 
-이다. 그래서 $X_1,X_2,\dots$ 가 그냥 iid 인 것은 $\mathrm{Var}(Y)=0$, 곧 $Y$ 가 한 값 $\theta$ 로 정해진 경우($\pi$ 가 한 점)뿐이다. 위의 두 항아리는 $\mathrm{Var}(Y)=\frac{9}{100}$, 균등한 $\pi$ 는 $\mathrm{Var}(Y)=\frac1{12}$ 라서 iid 가 아니다. 거꾸로 iid 이면 언제나 교환가능하다.^[Kirsch (2018), p.1: “Obviously, independent, identically distributed random variables are exchangeable, but there are many more examples.”]
+이고, 이것을 $\Theta$ 의 분포로 평균하면
 
-`-` “$Y$ 가 주어지면” 은 꼬리 시그마필드로 말할 수 있다. $Y_N$ 은 사실 확률 1 로 어떤 확률변수로 수렴하고,^[Durrett (2019), p.253 의 식 (4.7.2).] 그 극한은 앞쪽 유한 개의 값을 바꾸거나 순서를 섞어도 바뀌지 않는다. 곧 꼬리 시그마필드로 정해진다. 그래서 교재들은 정리를 “꼬리(또는 교환가능) 시그마필드가 주어지면 iid” 로 쓴다.^[Klenke (2014), 정리 12.24, p.239: “(Xn) is exchangeable if and only if there exists a σ-algebra A ⊂ F such that (Xn) is i.i.d. given A. In this case, A can be chosen to equal the exchangeable σ-algebra E or the tail-σ-algebra T.” Durrett (2019), 정리 4.7.9, p.253 도 같다.]
+$$P(X_1=1,X_2=1)=E(\Theta^2),\qquad P(X_1=0,X_2=0)=E\big((1-\Theta)^2\big)$$
 
-`-` 유한한 수열에는 꼬리가 없다. 순서와 상관없이 쓸 수 있는 정보는 1 의 개수 $K_n$ 뿐이고, $K_n$ 이 주어지면 B 의 (가) 처럼 비복원추출이 되어 독립이 아니다. 이를테면 공 5 개 가운데 1 이 2 개인 항아리에서 비복원추출하면 $\mathrm{Cov}(X_1,X_2)=-\frac{3}{50}<0$ 이라 $\mathrm{Var}(Y)\ge0$ 과 맞지 않는다. 곧 iid 의 혼합으로 쓸 수 없다.^[Gelman et al. (2013), p.105: “The theorem does not hold when J is finite.”]
+이다. 그런데 Step1 에서 두 확률은 모두 $0$ 이다.
 
-`-` iid 이면 교환가능 시그마필드(꼬리 시그마필드를 품는다)의 사건은 확률이 0 아니면 1 이다(Hewitt–Savage 0-1 법칙).^[Durrett (2019), 정리 2.5.4, p.82.] 그래서 교환가능 수열이 그냥 iid 인 것은 꼬리가 자명한 경우, 곧 $Y$ 가 한 값인 경우이고, 위의 $\mathrm{Var}(Y)=0$ 과 같은 말이다.
+- $E(\Theta^2)=0$: $\Theta^2\ge0$ 이므로 평균이 $0$ 이려면 $\Theta$ 가 늘 $0$ 이어야 한다.
+- $E\big((1-\Theta)^2\big)=0$: 같은 까닭으로 $\Theta$ 가 늘 $1$ 이어야 한다.
 
-> This result is useful for people concerned about the foundations of statistics (see Section 3.7 of Savage (1972)), since from the palatable assumption of symmetry one gets the powerful conclusion that the sequence is a mixture of i.i.d. sequences.
->
-> --- Durrett (2019), p.255
+$\Theta$ 가 늘 $0$ 이면서 늘 $1$ 일 수는 없으므로 모순이다. 따라서 그런 $\pi$ 는 없다.
 
-(이 결과는 통계의 기초를 생각하는 사람들에게 쓸모가 있다. 받아들이기 쉬운 대칭 가정에서, 그 수열이 iid 수열들의 혼합이라는 강한 결론을 얻기 때문이다.)
+`#`
 
-`-` Kallenberg 도 불변성(대칭) 가정만으로 독립이 따라 나온다는 것이 “꽤 놀랍다”고 쓴다.^[Kallenberg (2021), p.611: “It is then quite remarkable that, under special circumstances, the independence follows from the invariance assumption alone.”]
+`-` $X_1,X_2$ 는 교환가능하지만, 공이 두 개뿐이라 셋째를 꺼낼 수 없다. 곧 끝없이 이어지는 $X_1,X_2,\dots$ 가 아니다. 이처럼 끝이 있으면 교환가능해도 “$\Theta$ 를 뽑고 $Ber(\theta)$ 를 독립으로 던진 것” 으로 못 쓸 수 있다. 그래서 드 피네티의 정리는 $X_1,\dots,X_n$ 이 아니라 $X_1,X_2,\dots$ 가 교환가능하다는 조건을 둔다.
 
-## D. 의미 2: 사전분포가 반드시 있다 — 베이지안이 될 수밖에 없다
 
-`-` B 의 정리 오른쪽에는 $Y\sim\pi$ 가 있다. 교환가능하다고 판단하면 사전분포 $\pi$ 가 반드시 있다.
+## D. 의미
+
+### <의미1: 사전분포는 도깨비 셋팅이 아님>
+
+`-` 흔히 빈도주의가 하는 셋팅은 아래와 같다. 
+
+$$X_1,X_2,\dots \overset{i.i.d.}{\sim} P_\theta \qquad \cdots(\star)$$
+
+그러면서 $\theta$ 는 랜덤이 아니라고 주장하며 베이지안 셋팅을 이상하게 몰아간다. 그런데 이것은 모순이다. $X_1,X_2,\dots$ 를 끝없이 iid 로 가정하는 순간 교환가능을 가정하는 것이고, 드 피네티의 정리에 따라 이는 베이지안셋팅을 인정하는 꼴이다. 즉 $(\star)$ 를 가정하면서 “사전분포는 없다”고 주장하는 것은 수학적으로 앞뒤가 맞지 않는다.
+
+`-` 피셔식 $진실의세계(\theta)\Rightarrow 데이터의세계(x_1,x_2,\cdots)$가 진짜이고 사전분포를 사용하는 베이지안 셋팅을 가짜라고 주장하기 위해서는 $i.i.d.$ 가정을 포기해야 한다. (그런데 못하겠지? $i.i.d.$는 빈도주의의 핵심 가정이니까) 그걸 포기하지 못한다면 결국 진짜와 구분할 수 없는 가짜를, 그러니까 사실 가짜라고 부를 수 없는 존재를 인정하는 셈이다. 
+
+`-` 결국 베이지안이 주장하는 사전분포는 그냥 "생각해보니까 이런것도 가능하지 않어?"라고 불쑥튀어나온 도깨비 셋팅이 아니다. 교환가능성에서 자연스럽게 따라오는 논리구조이다. 이미 
+$$교환가능 \Rightarrow 사전분포존재$$
+인 상황이므로 사전분포를 거부하는것은 교환가능성을 거부하는것이 되어버린다. 즉 교환가능성은 받아들이지만 사전분포존재를 받아들이지 못한다는것은 어처구니 없는 일이 된다. (마치 $x=2$임은 인정하지만 $x^2=4$임은 인정할수 없다. 이런거죠)
+
+`-` 베르나르도(발렌시아 대학교의 통계학자)는 1997년 한 대담에서 드 피네티의 정리 같은 표현 정리를 “사전분포가 존재한다”는 것을 증명한 결과로 본다. 그래서 흔히 하는 “사전분포는 없다”는 말은 수학적 오류이고, 수학적으로 앞뒤가 맞으려면 베이지안이어야 한다고 말한다.
 
 > These are proven existence results; they imply that the common sentence ‘a prior does not exist’ is a mathematical fallacy: for mathematical consistency one must be a Bayesian.
 >
-> --- Bernardo, Irony & Singpurwalla (1997), p.161
-
-(이것들은 증명된 존재 결과다. 흔히 하는 “사전분포는 없다”는 말이 수학적 오류라는 뜻이다. 수학적으로 앞뒤가 맞으려면 베이지안이어야 한다.)
+> --- Bernardo, in Irony & Singpurwalla (1997), p.161
 
 `-` Murphy 는 “사전분포는 어디서 오나?” 에 대한 답으로 이 정리를 놓고, 베이지안 접근은 교환가능성에서 저절로 나온다고 쓴다.^[Murphy (2023), p.72: “Thus the Bayesian approach follows automatically from exchangeability.”]
 
-## E. 의미 3: 모수의 정체가 바뀐다
+### <의미 2: 모수의 해석이 바뀐다>
 
-`-` B 의 정리의 식을 다시 보자.
+`-` $X_1,X_2, \cdots \overset{i.i.d.}{\sim} Ber(\theta)$에서 $\theta$ 를 "정해졌지만 모르는 값" 이라고 한다. 도데체 "정해졌지만 모르는 값"이라는게 무슨 뜻인가? (철학이야? 아니면 뭐 $\theta$는 유니콘 같은건가?)
 
-$$P(X_1=x_1,\dots,X_n=x_n)=E\big(Y^k(1-Y)^{n-k}\big),\qquad k=x_1+\cdots+x_n$$
+`-` 드 피네티식으로 이해하는게 더 깔끔하다. 
 
-`-` 이 $Y$ 는 무엇일까? $Y$ 가 어떤 값 $\theta$ 로 주어졌다고 하면, 기댓값 안은 $\theta^k(1-\theta)^{n-k}$ 가 된다. $Ber(\theta)$ 를 $n$ 번 독립으로 던진 확률이다. 세타다! 그러니 오른쪽은 아래 모형의 확률과 같다.
+1. $Y_n=\frac{X_1+\cdots+X_n}{n}$ 은 상대빈도를 의미하는 확률변수.
+2. $\Theta$ 는 상대빈도의 극한을 의미하는 확률변수 ($n$ 을 무한으로 보내면 $Y_n$ 은 $\Theta$ 로 간다. 곧 $Y_n\overset{d}{\to}\Theta$. 다시 말해 (가상으로) 끝없이 뽑았을 때 1 이 나온 비율이 $\Theta$ 임.)
+3. $P(\Theta=\theta)$는 상대빈도의 극한을 의미하는 확률변수가 $\theta$로 실현될 확률 (주관적인 믿음의 정도)을 의미한다. 
 
-1. $Y\sim\pi$ — 사전분포
-2. $X_1,X_2,\dots\mid Y=\theta\overset{i.i.d.}{\sim}Ber(\theta)$ — 모형
+> $\Theta$와 $\theta$를 모두 상대빈도의 극한이라 표현하는 대신, (조금 길더라도) $\Theta$는 상대빈도의 극한을 의미하는 확률변수, $\theta$는 상대빈도의 극한을 의미하는 확률변수의 실현치 라고 이름붙임. 
 
-`-` 바깥의 $E$ 는 1 이 맡는다. $\theta$ 를 $\pi$ 에서 뽑으므로, 오른쪽은 $\theta$ 마다의 확률 $\theta^k(1-\theta)^{n-k}$ 를 $\pi$ 의 무게로 평균한 것이다. $\pi$ 가 밀도 $\pi(\theta)$ 를 가지면
+`-` 정리하면:
 
-$$E\big(Y^k(1-Y)^{n-k}\big)=\int_0^1\theta^k(1-\theta)^{n-k}\,\pi(\theta)\,d\theta$$
+| 기호                 | 설명                                  |
+| :----------------: | :---------------------------------- |
+| $Y_n$              | 상대빈도를 의미하는 확률변수                     |
+| $\Theta$           | 상대빈도의 극한을 의미하는 확률변수                 |
+| $P(\Theta=\theta)$ | 상대빈도의 극한이 $\theta$ 라고 믿는 주관적 믿음의 정도 |
+| $\theta$           | 상대빈도의 극한을 어떤 주관적 믿음에 따라 실현시킨 값      |
 
-이다. 곧 $\theta$ 를 모를 때 이 자료가 나올 확률이고, 사후분포를 구할 때 나누는 정규화상수다.
+`-` 결국 드 피네티의 정리는 "상대빈도의 극한을 특별한 주관적 믿음에 따라 실현시킨 값이 $\theta$이다" 라고 해석할 수 있게 해 준다.
 
-`-` 보통 $X\sim Ber(\theta)$ 에서 $\theta$ 를 “정해졌지만 모르는 값” 이라고 한다. 드 피네티는 찌그러진 동전의 “모르는 확률” 은 정의할 수 없다고 보았다. 그래서 “일정하지만 모르는 확률을 갖는 독립 사건” 이라는 말을 “동등한(교환가능한) 사건” 으로 바꾸자고 했다.^[de Finetti (1937), pp.49–50.]
+`-` 의미1,2를 요약하면 드 피네티는 "알수 없지만 일정한 값인 확률 $p$ 를 갖는 독립인 사건들" 이라는 흐리멍텅한 정의대신에 "교환가능한 사건들" 이라는 명확한 정의를 사용해야 한다고 주장한 셈. 
 
-`-` 그 자리에 들어가는 것이 B 의 $Y$, 곧 처음 $N$ 번 빈도의 극한이다. 모수 $\theta$ 는 $Y$ 가 갖는 값이고, 사전분포 $\pi$ 는 그 극한 빈도에 대한 믿음이다.
-
-> In the binary case, the prior p(θ) encodes beliefs about the limiting frequency
->
-> --- Sosa, Martínez & Cruz-Reyes (2025), p.41
-
-(0·1 자료에서 사전분포 p(θ) 는 극한 빈도에 대한 믿음을 담는다.)
-
-## F. 의미 4: 빈도로 배우는 것(귀납)이 정당해진다
-
-`-` 처음 $n$ 개 가운데 1 이 $k$ 개였을 때 다음이 1 일 확률은
-
-$$
-\begin{aligned}
-P(X_{n+1}=1\mid X_1=x_1,\dots,X_n=x_n)&=\frac{E\big(Y^{k+1}(1-Y)^{n-k}\big)}{E\big(Y^{k}(1-Y)^{n-k}\big)}\\
-&=E(Y\mid X_1=x_1,\dots,X_n=x_n)
-\end{aligned}
-$$
-
-이다. $\pi$ 가 균등분포면 $\frac{k+1}{n+2}$ 이다.^[de Finetti (1937), p.53. 라플라스의 규칙이다.] 지난 빈도에 따라 다음 확률이 움직이는 것이 조건부확률만으로 나온다.
-
-> … it is exchangeability which presides over inductive reasoning …
->
-> --- Cifarelli & Regazzini (1996), p.275
-
-(… 귀납 추론을 이끄는 것은 교환가능성이다 …)
 
 # 참고문헌
 
-- Cifarelli, D. M., & Regazzini, E. (1996). De Finetti's contribution to probability and statistics. *Statistical Science*, 11(4), 253–282. — p. 275.
-- de Finetti, B. (1937). La prévision: ses lois logiques, ses sources subjectives. *Annales de l'Institut Henri Poincaré*, 7(1), 1–68. — pp. 49–50, 53. [원문](https://www.numdam.org/item/AIHP_1937__7_1_1_0.pdf)
-- Durrett, R. (2019). *Probability: Theory and Examples* (5th ed.). Cambridge University Press. — pp. 82, 226–227, 253–255.
-- Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A., & Rubin, D. B. (2013). *Bayesian Data Analysis* (3rd ed.). CRC Press. — p. 105.
+- de Finetti, B. (1937). La prévision: ses lois logiques, ses sources subjectives. *Annales de l'Institut Henri Poincaré*, 7(1), 1–68. [원문](https://www.numdam.org/item/AIHP_1937__7_1_1_0.pdf)
+- Eggenberger, F., & Pólya, G. (1923). Über die Statistik verketteter Vorgänge. *Zeitschrift für Angewandte Mathematik und Mechanik*, 3, 279–289. (Pólya (1930) p. 136 에서 재인용)
 - Irony, T. Z., & Singpurwalla, N. D. (1997). Non-informative priors do not exist: A dialogue with José M. Bernardo. *Journal of Statistical Planning and Inference*, 65, 159–189. — p. 161.
-- Kallenberg, O. (2021). *Foundations of Modern Probability* (3rd ed.). Springer. — p. 611.
-- Kirsch, W. (2018). An elementary proof of de Finetti's theorem. arXiv:1809.00882. — p. 1.
-- Klenke, A. (2014). *Probability Theory: A Comprehensive Course* (2nd ed.). Springer. — 정리 12.24, p. 239 · 예 12.29, pp. 242–243.
 - Murphy, K. P. (2023). *Probabilistic Machine Learning: Advanced Topics*. MIT Press. — p. 72.
-- Sosa, J., Martínez, C. A., & Cruz-Reyes, D. (2025). The Bayesian way: Uncertainty, learning, and statistical reasoning. arXiv:2512.05883. — p. 41.
+- Pólya, G. (1930). Sur quelques points de la théorie des probabilités. *Annales de l'Institut Henri Poincaré*, 1(2), 117–161. — pp. 134–136. [원문](https://www.numdam.org/item/AIHP_1930__1_2_117_0)

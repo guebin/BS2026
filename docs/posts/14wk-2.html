@@ -22,6 +22,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -153,14 +188,13 @@ window.Quarto = {
    
   <ul class="collapse">
   <li><a href="#강의영상" id="toc-강의영상" class="nav-link active" data-scroll-target="#강의영상">1. 강의영상</a></li>
-  <li><a href="#드-피네티의-교환가능성" id="toc-드-피네티의-교환가능성" class="nav-link" data-scroll-target="#드-피네티의-교환가능성">2. 드 피네티의 교환가능성</a>
+  <li><a href="#레이디-두아" id="toc-레이디-두아" class="nav-link" data-scroll-target="#레이디-두아">2. 레이디 두아</a></li>
+  <li><a href="#드-피네티의-교환가능성" id="toc-드-피네티의-교환가능성" class="nav-link" data-scroll-target="#드-피네티의-교환가능성">3. 드 피네티의 교환가능성</a>
   <ul class="collapse">
   <li><a href="#a.-교환가능성" id="toc-a.-교환가능성" class="nav-link" data-scroll-target="#a.-교환가능성">A. 교환가능성</a></li>
-  <li><a href="#b.-정의-정리-증명" id="toc-b.-정의-정리-증명" class="nav-link" data-scroll-target="#b.-정의-정리-증명">B. 정의, 정리, 증명</a></li>
-  <li><a href="#c.-의미-1-약한-가정에서-iid-가-나온다" id="toc-c.-의미-1-약한-가정에서-iid-가-나온다" class="nav-link" data-scroll-target="#c.-의미-1-약한-가정에서-iid-가-나온다">C. 의미 1: 약한 가정에서 iid 가 나온다</a></li>
-  <li><a href="#d.-의미-2-사전분포가-반드시-있다-베이지안이-될-수밖에-없다" id="toc-d.-의미-2-사전분포가-반드시-있다-베이지안이-될-수밖에-없다" class="nav-link" data-scroll-target="#d.-의미-2-사전분포가-반드시-있다-베이지안이-될-수밖에-없다">D. 의미 2: 사전분포가 반드시 있다 — 베이지안이 될 수밖에 없다</a></li>
-  <li><a href="#e.-의미-3-모수의-정체가-바뀐다" id="toc-e.-의미-3-모수의-정체가-바뀐다" class="nav-link" data-scroll-target="#e.-의미-3-모수의-정체가-바뀐다">E. 의미 3: 모수의 정체가 바뀐다</a></li>
-  <li><a href="#f.-의미-4-빈도로-배우는-것귀납이-정당해진다" id="toc-f.-의미-4-빈도로-배우는-것귀납이-정당해진다" class="nav-link" data-scroll-target="#f.-의미-4-빈도로-배우는-것귀납이-정당해진다">F. 의미 4: 빈도로 배우는 것(귀납)이 정당해진다</a></li>
+  <li><a href="#b.-폴리아-항아리" id="toc-b.-폴리아-항아리" class="nav-link" data-scroll-target="#b.-폴리아-항아리">B. 폴리아 항아리</a></li>
+  <li><a href="#c.-드-피네티의-정리" id="toc-c.-드-피네티의-정리" class="nav-link" data-scroll-target="#c.-드-피네티의-정리">C. 드 피네티의 정리</a></li>
+  <li><a href="#d.-의미" id="toc-d.-의미" class="nav-link" data-scroll-target="#d.-의미">D. 의미</a></li>
   </ul></li>
   <li><a href="#참고문헌" id="toc-참고문헌" class="nav-link" data-scroll-target="#참고문헌">참고문헌</a></li>
   </ul>
@@ -203,8 +237,71 @@ window.Quarto = {
 <section id="강의영상" class="level1">
 <h1>1. 강의영상</h1>
 </section>
+<section id="레이디-두아" class="level1">
+<h1>2. 레이디 두아</h1>
+<p><code>-</code> 진짜와 구별할 수 없는데, 가짜라고 볼 수 있나요?</p>
+<ul>
+<li><a href="https://www.youtube.com/shorts/Jivjl_YoOu8" class="uri">https://www.youtube.com/shorts/Jivjl_YoOu8</a></li>
+<li><a href="https://www.youtube.com/shorts/21N8Iz7Y6hk" class="uri">https://www.youtube.com/shorts/21N8Iz7Y6hk</a></li>
+</ul>
+<p><code># 예제1</code></p>
+<p>사라가 난수 1000개를 생성한 다음 히스토그램을 그렸다.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="attachments/261206-몽상가-14wk2-부두아예제1-히스토그램.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:65.0%"></p>
+</figure>
+</div>
+<p>사라가 질문했다.</p>
+<blockquote class="blockquote">
+<p>“저는 R을 써서 난수를 뽑았습니다. 무슨 함수를 써서 1000개의 난수를 생성했을까요?”</p>
+</blockquote>
+<p>사람들은 저것이 정규분포모양이라고 생각했다.</p>
+<blockquote class="blockquote">
+<p>“정규분포에서 뽑은 것 아닌가요? R에서 <code>rnorm</code> 쓴 것 같은데요?!”</p>
+</blockquote>
+<p>사라가 코드를 공개하며 대답했다.</p>
+<blockquote class="blockquote">
+<p>“맞아요. 정규분포에서 만들었어요.”</p>
+</blockquote>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">1000</span>)   <span class="co"># N(0,1) 에서 1000 개</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>#</code></p>
+<p><code># 예제2</code></p>
+<p>미정이 숫자 1000 개로 히스토그램을 그렸다.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="attachments/261206-몽상가-14wk2-부두아예제2-히스토그램.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:65.0%"></p>
+</figure>
+</div>
+<p>미정이 질문했다.</p>
+<blockquote class="blockquote">
+<p>“저는 R을 써서 난수를 뽑았습니다. 무슨 함수를 써서 1000개의 난수를 생성했을까요?”</p>
+</blockquote>
+<p>사람들은 저것이 정규분포모양이라고 생각했다.</p>
+<blockquote class="blockquote">
+<p>“정규분포에서 뽑은 것 아닌가요? R에서 <code>rnorm</code> 쓴 것 같은데요?!”</p>
+</blockquote>
+<p>미정은 굳이 코드를 공개하지 않았다. 그리고 미소를 지으며 대답했다.</p>
+<blockquote class="blockquote">
+<p>“그렇게 보이나요?”</p>
+</blockquote>
+<p>갑자기 예제1의 사라가 나타났다.</p>
+<blockquote class="blockquote">
+<p>“미정은 정규분포에서 뽑은게 아니에요! 이건 가짜에요!”</p>
+</blockquote>
+<p>사라는 강제로 미정의 코드를 공개했다.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>u1 <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">1000</span>)                            <span class="co"># U(0,1) 에서 1000 개</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>u2 <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">1000</span>)                            <span class="co"># U(0,1) 에서 1000 개 더</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="sc">-</span><span class="dv">2</span> <span class="sc">*</span> <span class="fu">log</span>(u1)) <span class="sc">*</span> <span class="fu">cos</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> u2)   <span class="co"># (박스-뮬러 변환)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>그렇지만 미정은 태연하게 대답했다.</p>
+<blockquote class="blockquote">
+<p>“진짜와 구분할 수 없는데, 가짜라고 할 수 있나요?”</p>
+</blockquote>
+<p><code>#</code></p>
+</section>
 <section id="드-피네티의-교환가능성" class="level1">
-<h1>2. 드 피네티의 교환가능성</h1>
+<h1>3. 드 피네티의 교환가능성</h1>
 <section id="a.-교환가능성" class="level2">
 <h2 class="anchored" data-anchor-id="a.-교환가능성">A. 교환가능성</h2>
 <p><code>-</code> 교환가능성: 동전을 던져서 나온 결과가</p>
@@ -220,7 +317,7 @@ window.Quarto = {
 <li>1, 1, 0, 0</li>
 </ul>
 <p>만약에 그렇다면 우리는 이것을 “교환가능하다” 라고 표현한다. (정확한 정의는 추후 다시 논의)</p>
-<p><code># 예제1</code></p>
+<p><code># 예제3</code> – 독립O, 교환가능O</p>
 <p><span class="math inline">\(X_1,X_2,X_3\overset{i.i.d.}{\sim}Ber(0.6)\)</span> 라고 하자.</p>
 <p>여덟 배열을 모두 적으면</p>
 <p><span class="math display">\[
@@ -235,17 +332,21 @@ P(X_1=0,X_2=1,X_3=1)&amp;=0.4\times0.6\times0.6=0.144\\[6pt]
 P(X_1=1,X_2=1,X_3=1)&amp;=0.6\times0.6\times0.6=0.216
 \end{aligned}
 \]</span></p>
-<p>이다. 1 의 개수가 같은 배열끼리 확률이 같다. 곧 교환가능하다. 따라서 이 예제는 독립이고 교환가능한 예제이다.</p>
-<p><code># 예제2</code></p>
+<p>이다. 위의 수식도 명확하지만 때때로 그림이 편리하다. 위를 그림으로 나타내면 아래와 같다.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="attachments/261206-몽상가-14wk2-예제1-배열네모숫자-범례가로.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:40.0%"></p>
+</figure>
+</div>
+<p>1 의 개수가 같은 배열끼리 확률이 같다. 곧 교환가능하다. 따라서 이 예제는 독립이고 교환가능한 예제이다.</p>
+<p><code>#</code></p>
+<p><code># 예제4</code> – 독립X, 교환가능O</p>
 <p>주머니에 앞면이 나올 확률이 0.2 인 동전과 0.8 인 동전이 하나씩 있다.</p>
 <ol type="1">
 <li>둘 가운데 하나를 반반의 확률로 몰래 꺼낸다.</li>
-<li>꺼낸 동전 하나만 세 번 던져, 앞면이면 1, 뒷면이면 0 으로 적는다.</li>
+<li>꺼낸 동전을 세 번 던져, 앞면이면 1, 뒷면이면 0 으로 적는다.</li>
 </ol>
-<p>어느 동전인지 모르면 독립이 아니다. <span class="math inline">\(P(X_1=1)=\frac12\times0.2+\frac12\times0.8=0.5\)</span> 인데</p>
-<p><span class="math display">\[P(X_1=1,X_2=1)=\frac12\times0.2^2+\frac12\times0.8^2=0.34\neq0.5\times0.5\]</span></p>
-<p>이다. 첫 번이 앞면이면 0.8 짜리 동전일 가능성이 커져서 둘째도 앞면일 확률이 커진다.</p>
-<p>그래도 교환가능하다. 어느 배열이든 확률은 <span class="math inline">\(\frac12\times0.2^k\,0.8^{3-k}+\frac12\times0.8^k\,0.2^{3-k}\)</span> 로 1 의 개수 <span class="math inline">\(k\)</span> 에만 달려 있다. 여덟 배열을 모두 적으면</p>
+<p>여덟 배열을 모두 적으면</p>
 <p><span class="math display">\[
 \begin{aligned}
 P(X_1=0,X_2=0,X_3=0)&amp;=\tfrac12\times0.8\times0.8\times0.8+\tfrac12\times0.2\times0.2\times0.2=0.26\\[6pt]
@@ -258,16 +359,24 @@ P(X_1=0,X_2=1,X_3=1)&amp;=\tfrac12\times0.8\times0.2\times0.2+\tfrac12\times0.2\
 P(X_1=1,X_2=1,X_3=1)&amp;=\tfrac12\times0.2\times0.2\times0.2+\tfrac12\times0.8\times0.8\times0.8=0.26
 \end{aligned}
 \]</span></p>
-<p>이다. 1 의 개수가 같은 배열끼리 확률이 같다. 곧 독립은 아니지만 교환가능하다.</p>
-<p><code># 예제3</code></p>
+<p>이다. 그림으로 나타내면 아래와 같다.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="attachments/261206-몽상가-14wk2-예제2-배열네모.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+<p>어느 배열이든 확률은 <span class="math inline">\(\frac12\times0.2^k\,0.8^{3-k}+\frac12\times0.8^k\,0.2^{3-k}\)</span> 로 1 의 개수 <span class="math inline">\(k\)</span> 에만 달려 있다. 1 의 개수가 같은 배열끼리 확률이 같다. 곧 교환가능하다.</p>
+<p>그런데 어느 동전인지 모르면 독립이 아니다. <span class="math inline">\(P(X_1=1)=\frac12\times0.2+\frac12\times0.8=0.5\)</span> 인데</p>
+<p><span class="math display">\[P(X_1=1,X_2=1)=\frac12\times0.2^2+\frac12\times0.8^2=0.34\neq0.5\times0.5\]</span></p>
+<p>이다. 첫 번이 앞면이면 0.8 짜리 동전일 가능성이 커져서 둘째도 앞면일 확률이 커진다. 곧 독립은 아니지만 교환가능하다.</p>
+<p><code>#</code></p>
+<p><code># 예제5</code> – 독립X, 교환가능X</p>
 <p>사흘 동안의 날씨를 비가 오면 1, 맑으면 0 으로 적어 <span class="math inline">\(X_1,X_2,X_3\)</span> 라 하자. 첫날 비가 올 확률은 0.5 이고, 둘째 날과 셋째 날은 전날 날씨에 따라 정해진다.</p>
 <ul>
 <li>비가 온 다음 날 비가 올 확률은 0.8 이다.</li>
 <li>맑은 다음 날 비가 올 확률은 0.2 이다.</li>
 </ul>
-<p>그러면 매일 비가 올 확률은 <span class="math inline">\(0.5\times0.8+0.5\times0.2=0.5\)</span> 로 같다. 그런데 독립이 아니다.</p>
-<p><span class="math display">\[P(X_1=1,X_2=1)=0.5\times0.8=0.4\neq0.5\times0.5\]</span></p>
-<p>교환가능하지도 않다. 여덟 배열을 모두 적으면</p>
+<p>여덟 배열을 모두 적으면</p>
 <p><span class="math display">\[
 \begin{aligned}
 P(X_1=0,X_2=0,X_3=0)&amp;=0.5\times0.8\times0.8=0.32\\[6pt]
@@ -280,300 +389,490 @@ P(X_1=0,X_2=1,X_3=1)&amp;=0.5\times0.2\times0.8=0.08\\[6pt]
 P(X_1=1,X_2=1,X_3=1)&amp;=0.5\times0.8\times0.8=0.32
 \end{aligned}
 \]</span></p>
-<p>이다. 1 의 개수가 같아도 확률이 다르다. 비가 이어지는 배열이 번갈아 오는 배열보다 확률이 크다. 곧 독립도 아니고 교환가능하지도 않다.</p>
-<p><code>-</code> 예제1 처럼 독립이고 분포가 같으면(iid) 언제나 교환가능하다. 그런데 예제2 처럼 독립이 아니어도 교환가능할 수 있다. 그래서 교환가능성은 독립보다 약한 조건이다. 예제2 와 예제3 은 둘 다 독립이 아니지만, 예제2 의 의존은 어느 동전인지 모르는 데서 와서 순서와 상관없고, 예제3 의 의존은 전날이 다음 날에 미치는 것이라 순서가 중요하다.</p>
-</section>
-<section id="b.-정의-정리-증명" class="level2">
-<h2 class="anchored" data-anchor-id="b.-정의-정리-증명">B. 정의, 정리, 증명</h2>
-<blockquote class="blockquote">
-<p><strong>정의 (교환가능성).</strong> 0 또는 1 의 값을 갖는 확률변수 <span class="math inline">\(X_1,X_2,\dots\)</span> 가 있다. 모든 <span class="math inline">\(n\)</span> 에 대하여 <span class="math inline">\(P(X_1=x_1,\dots,X_n=x_n)\)</span> 이 1 의 개수 <span class="math inline">\(x_1+\cdots+x_n\)</span> 에만 달려 있으면, 곧 1 의 개수가 같은 배열끼리 확률이 같으면 <span class="math inline">\(X_1,X_2,\dots\)</span> 는 교환가능하다고 한다.</p>
-</blockquote>
-<blockquote class="blockquote">
-<p><strong>정리 (드 피네티).</strong> <span class="math inline">\(X_1,X_2,\dots\)</span> 가 교환가능하다고 하자. <span class="math inline">\(K_N=X_1+\cdots+X_N\)</span>, <span class="math inline">\(Y_N=\frac{K_N}{N}\)</span> 이라 할 때, <span class="math inline">\(N\to\infty\)</span> 이면 <span class="math inline">\(Y_N\)</span> 의 분포는 <span class="math inline">\([0,1]\)</span> 위의 분포 <span class="math inline">\(\pi\)</span> 로 수렴하고(약수렴) <span class="math inline">\(\pi\)</span> 는 하나뿐이다. <span class="math inline">\(Y\sim\pi\)</span> 라 하면 모든 <span class="math inline">\(n\)</span> 과 모든 <span class="math inline">\((x_1,\dots,x_n)\in\{0,1\}^n\)</span> 에 대하여 <span class="math display">\[P(X_1=x_1,\dots,X_n=x_n)=E\big(Y^k(1-Y)^{n-k}\big),\qquad k=x_1+\cdots+x_n\]</span> 이다.</p>
-</blockquote>
-<p>(증명) Durrett (2019, p.&nbsp;255) 가 소개한 증명을 따른다.</p>
-<p><code>-</code> <span class="math inline">\(n\)</span> 과 <span class="math inline">\((x_1,\dots,x_n)\in\{0,1\}^n\)</span> 을 고정한다. <span class="math inline">\((x_1,\dots,x_n)\)</span> 은 처음 <span class="math inline">\(n\)</span> 개 관측에 대해 확률을 구하려는 값이고 <span class="math inline">\(k=x_1+\cdots+x_n\)</span> 이다. <span class="math inline">\(Y_N=\frac{K_N}{N}\)</span> 은 처음 <span class="math inline">\(N\)</span> 개 관측 가운데 1 의 비율이다. 증명의 줄기는 아래와 같다.</p>
-<ol type="1">
-<li><span class="math inline">\(K_N=r\)</span> 이 주어지면 <span class="math inline">\((X_1,\dots,X_n)\)</span> 은 1 이 <span class="math inline">\(r\)</span> 개, 0 이 <span class="math inline">\(N-r\)</span> 개 든 항아리(그림에서 1 은 흑 공, 0 은 백 공)에서 <span class="math inline">\(n\)</span> 개를 <strong>비복원추출</strong>한 것이다. (가)</li>
-<li><span class="math inline">\(N\)</span> 이 크면 이것은 <strong>복원추출</strong>한 것, 곧 <span class="math inline">\(Ber\big(\frac{r}{N}\big)\)</span> 을 <span class="math inline">\(n\)</span> 번 독립으로 던진 것과 거의 같다. (나)</li>
-<li><span class="math inline">\(N\to\infty\)</span> 이면 <span class="math inline">\(Y_N\)</span> 의 분포가 <span class="math inline">\(\pi\)</span> 로 간다. (다), (라)</li>
-</ol>
-<p><strong>(가) 항아리 — 비복원추출.</strong></p>
-<p><span class="math inline">\(N\ge n\)</span> 이고 <span class="math inline">\(P(K_N=r)&gt;0\)</span> 이라 하자. 아래의 <span class="math inline">\(y=(y_1,\dots,y_N)\)</span>, <span class="math inline">\(y'\)</span> 은 처음 <span class="math inline">\(N\)</span> 개 관측 <span class="math inline">\((X_1,\dots,X_N)\)</span> 이 가질 수 있는 0·1 배열이다.</p>
-<p><span class="math display">\[
-\begin{aligned}
-&amp;y,\ y' \text{ 의 1 의 개수가 둘 다 } r \\
-\Longrightarrow\ &amp;P(X_1=y_1,\dots,X_N=y_N)=P(X_1=y'_1,\dots,X_N=y'_N) \quad (\because\ \text{정의}) \\
-\Longrightarrow\ &amp;\text{1 이 } r \text{ 개인 배열 } \tbinom{N}{r} \text{ 개는 모두 같은 확률} \quad (\because\ y,\ y' \text{ 은 그런 아무 두 배열}) \\
-\Longrightarrow\ &amp;K_N=r \text{ 이면 처음 } N \text{ 개는 그중 하나를 고르게 뽑은 것} \quad (\because\ \{K_N=r\} \text{ 은 그 사건들의 합}) \\
-\Longrightarrow\ &amp;K_N=r \text{ 이면 } (X_1,\dots,X_n) \text{ 은 비복원추출한 } n \text{ 개} \quad (\because\ \text{섞인 배열의 앞 } n \text{ 자리})
-\end{aligned}
-\]</span></p>
-<p><code>-</code> 예를 들어 <span class="math inline">\(N=5\)</span>, <span class="math inline">\(r=2\)</span>, <span class="math inline">\(n=2\)</span> 이면 그림1과 같다. <span class="math inline">\(N\)</span> 은 조건으로 삼는 처음 관측의 수이고 <span class="math inline">\(n\)</span> 은 확률을 구하는 처음 관측의 수다(<span class="math inline">\(n\le N\)</span>). 마지막 화살표는 “고르게 섞인 배열의 앞 <span class="math inline">\(n\)</span> 자리만 보면 항아리에서 <span class="math inline">\(n\)</span> 개를 비복원추출한 것과 분포가 같다” 는 뜻이다. 실제로 <span class="math inline">\(P(X_1=1,X_2=0\mid K_5=2)=\frac{3}{10}=\frac{2}{5}\cdot\frac{3}{4}\)</span> 이다.</p>
+<p>이다. 그림으로 나타내면 아래와 같다.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="attachments/261129-몽상가-드피네티-항아리N5n2.png" class="img-fluid figure-img" style="width:100.0%"></p>
-<figcaption>그림1: <span class="math inline">\(N=5\)</span>, <span class="math inline">\(r=2\)</span>, <span class="math inline">\(n=2\)</span> 의 예. 왼쪽은 <span class="math inline">\(K_5=2\)</span> 일 때 1 이 2 개인 길이 5 배열 10 개(모두 확률 <span class="math inline">\(\frac{1}{10}\)</span>)를 앞 2 자리로 묶은 것이고, 오른쪽은 1 이 2 개, 0 이 3 개 든 항아리에서 2 개를 비복원추출할 때의 확률이다.</figcaption>
+<p><img src="attachments/261206-몽상가-14wk2-예제3-배열네모.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:35.0%"></p>
 </figure>
 </div>
-<p><strong>(나) 비복원추출과 복원추출은 거의 같다 — 차이는 <span class="math inline">\(\frac{n^2}{2N}\)</span> 이하.</strong></p>
-<p><code>-</code> 같은 항아리에서 <span class="math inline">\(n\)</span> 개를 복원추출해 보자. 꺼낸 <span class="math inline">\(n\)</span> 개가 <span class="math inline">\(x_1,\dots,x_n\)</span> 인 사건을 <span class="math inline">\(A\)</span> 라 하자. 공 <span class="math inline">\(N\)</span> 개에 번호 <span class="math inline">\(1,\dots,N\)</span> 을 붙이고, 같은 번호의 공이 두 번 이상 나오지 않는 사건을 <span class="math inline">\(D\)</span> 라 하자(색이 같아도 번호가 다르면 다른 공이다). <span class="math inline">\(D\)</span> 가 일어나면 복원추출한 <span class="math inline">\(n\)</span> 개의 분포는 비복원추출한 것과 같다.</p>
+<p>1 의 개수가 같아도 확률이 다르다. 비가 이어지는 배열이 번갈아 오는 배열보다 확률이 크다. 곧 교환가능하지 않다.</p>
+<p>매일 비가 올 확률은 <span class="math inline">\(0.5\times0.8+0.5\times0.2=0.5\)</span> 로 같다. 그런데 독립도 아니다.</p>
+<p><span class="math display">\[P(X_1=1,X_2=1)=0.5\times0.8=0.4\neq0.5\times0.5\]</span></p>
+<p>이다. 곧 독립도 아니고 교환가능하지도 않다.</p>
+<p><code>#</code></p>
+<p><code>-</code> 정리: 교환가능은 독립을 임플라이 하지만 독립은 교환가능을 임플라이하지 않음</p>
+<p><span class="math display">\[\text{iid}\ \ \begin{array}{c}\Longrightarrow\\[-3pt] \not\Longleftarrow\end{array}\ \ \text{교환가능}\]</span></p>
+</section>
+<section id="b.-폴리아-항아리" class="level2">
+<h2 class="anchored" data-anchor-id="b.-폴리아-항아리">B. 폴리아 항아리</h2>
+<p><code># 예제6</code></p>
+<p>주머니에 흑 공 1 개와 백 공 1 개가 있다.</p>
+<ol type="1">
+<li>공 하나를 꺼내 색을 적는다. 흑이면 1, 백이면 0 으로 적는다.</li>
+<li>꺼낸 공을 주머니에 돌려놓으면서 그 공과 같은 색 공을 하나 더 넣는다.</li>
+</ol>
+<p>이것을 세 번 되풀이해 적은 수를 <span class="math inline">\(X_1,X_2,X_3\)</span> 라 하자.</p>
+<p>여덟 배열을 모두 적으면</p>
 <p><span class="math display">\[
 \begin{aligned}
-&amp;P(A)=\big(\tfrac{r}{N}\big)^k\big(1-\tfrac{r}{N}\big)^{n-k} \quad (\because\ \text{독립인 } Ber\big(\tfrac{r}{N}\big) \text{ 를 } n \text{ 번}) \\
-&amp;P(D^c)\le\sum_{i&lt;j}P(i \text{ 번째와 } j \text{ 번째가 같은 번호}) \quad (\because\ \text{합집합} \le \text{합}) \\
-&amp;\hphantom{P(D^c)}=\binom{n}{2}\frac{1}{N}\le\frac{n^2}{2N} \quad (\because\ \text{짝 } (i,j) \text{ 는 } \tbinom{n}{2} \text{ 개, 짝마다 } \tfrac{1}{N}) \\
-&amp;P(A)-P(A\mid D)=P(A\cap D^c)-P(A\mid D)\,P(D^c) \quad (\because\ \text{전확률공식}) \\
-\Longrightarrow\ &amp;\big|P(A)-P(A\mid D)\big|\le P(D^c)\le\frac{n^2}{2N} \quad (\because\ \text{두 항 모두 } [0,P(D^c)] \text{ 안}) \\
-&amp;P(A\mid D)=P(X_1=x_1,\dots,X_n=x_n\mid K_N=r) \quad (\because\ \text{위 문단, (가)}) \\
-\Longrightarrow\ &amp;\Big|P(X_1=x_1,\dots,X_n=x_n\mid K_N=r)-\big(\tfrac{r}{N}\big)^k\big(1-\tfrac{r}{N}\big)^{n-k}\Big|\le\frac{n^2}{2N}\ \ (\because\ \text{첫 줄}) \\
-\Longrightarrow\ &amp;\Big|P(X_1=x_1,\dots,X_n=x_n)-E\big(Y_N^{\,k}(1-Y_N)^{n-k}\big)\Big|\le\frac{n^2}{2N}\ \ (\because\ K_N \text{ 에 대해 평균})
+P(X_1=0,X_2=0,X_3=0)&amp;=\tfrac12\times\tfrac23\times\tfrac34=\tfrac14\\[6pt]
+P(X_1=1,X_2=0,X_3=0)&amp;=\tfrac12\times\tfrac13\times\tfrac24=\tfrac{1}{12}\\
+P(X_1=0,X_2=1,X_3=0)&amp;=\tfrac12\times\tfrac13\times\tfrac24=\tfrac{1}{12}\\
+P(X_1=0,X_2=0,X_3=1)&amp;=\tfrac12\times\tfrac23\times\tfrac14=\tfrac{1}{12}\\[6pt]
+P(X_1=1,X_2=1,X_3=0)&amp;=\tfrac12\times\tfrac23\times\tfrac14=\tfrac{1}{12}\\
+P(X_1=1,X_2=0,X_3=1)&amp;=\tfrac12\times\tfrac13\times\tfrac24=\tfrac{1}{12}\\
+P(X_1=0,X_2=1,X_3=1)&amp;=\tfrac12\times\tfrac13\times\tfrac24=\tfrac{1}{12}\\[6pt]
+P(X_1=1,X_2=1,X_3=1)&amp;=\tfrac12\times\tfrac23\times\tfrac34=\tfrac14
 \end{aligned}
 \]</span></p>
-<p><code>-</code> 예를 들어 그림1 과 같이 <span class="math inline">\(N=5\)</span>, <span class="math inline">\(r=2\)</span>, <span class="math inline">\(n=2\)</span> 이면 <span class="math inline">\(\frac{r}{N}=\frac25\)</span> 이다. 복원추출로 2 개를 꺼낼 때 같은 번호의 공이 두 번 나올 확률은 <span class="math inline">\(P(D^c)=\frac15\)</span> 이다. <span class="math inline">\(A=\{(1,1)\}\)</span> 로 위 분해를 셈하면 <span class="math inline">\(P(A)=\frac{4}{25}\)</span>, <span class="math inline">\(P(A\mid D)=\frac{1}{10}\)</span> (그림1), <span class="math inline">\(P(A\cap D^c)=\frac{2}{25}\)</span> 이고, 실제로 <span class="math inline">\(\frac{4}{25}=\frac{1}{10}\cdot\frac45+\frac{2}{25}\)</span> 이다.</p>
-<p><code>-</code> 1 의 비율 <span class="math inline">\(Y_N=\frac{K_N}{N}\)</span> 은 <span class="math inline">\(K_N=r\)</span> 이 주어지면 <span class="math inline">\(\frac{r}{N}\)</span> 이다. 이 비율을 <span class="math inline">\(\frac25\)</span> 로 둔 채(1 이 <span class="math inline">\(r\)</span> 개, 0 이 <span class="math inline">\(N-r\)</span> 개) 공의 수 <span class="math inline">\(N\)</span> 만 키워 보자. <span class="math inline">\(n=2\)</span> 개를 꺼낼 때 가운데 세 칸은 비복원추출의 확률 <span class="math inline">\(P(X_1=x_1,X_2=x_2\mid K_N=r)\)</span> 이고, 오른쪽 칸은 복원추출의 확률 <span class="math inline">\(\big(\frac25\big)^{k}\big(\frac35\big)^{2-k}\)</span> (<span class="math inline">\(k=x_1+x_2\)</span>) 이며, 아래 두 줄은 복원추출 칸과의 가장 큰 차이와 <span class="math inline">\(P(D^c)\)</span> 다. <span class="math inline">\(N\)</span> 이 커지면 가운데 세 칸이 오른쪽 칸으로 다가간다. (표의 값은 반올림해 소수 넷째 자리까지 적었다.)</p>
+<p>이다. 그림으로 나타내면 아래와 같다.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="attachments/261206-몽상가-14wk2-예제4-배열네모분수.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:45.0%"></p>
+</figure>
+</div>
+<p>1 의 개수가 같은 배열끼리 확률이 같다. 곧 교환가능하다.</p>
+<p>그런데 독립이 아니다. <span class="math inline">\(P(X_1=1)=\frac12\)</span>, <span class="math inline">\(P(X_2=1)=\frac12\times\frac23+\frac12\times\frac13=\frac12\)</span> 인데</p>
+<p><span class="math display">\[P(X_1=1,X_2=1)=\frac12\times\frac23=\frac13\neq\frac12\times\frac12\]</span></p>
+<p>이다. 첫 공이 흑이면 주머니에 흑 공이 늘어서 둘째도 흑일 확률이 커진다. 곧 독립은 아니지만 교환가능하다. (왜 독립은 아니야?)</p>
+<p><code>#</code></p>
+<p><code>-</code> 이 항아리는 에겐베르거와 폴리아가 1923년에 낸 모형으로, 폴리아의 이름을 따서 폴리아 항아리라고 부른다. (흥미롭지만 사실 베이지안과 큰 관련있는건 아님)</p>
+<ul>
+<li>폴리아는 이 항아리를 전염병이 퍼지는 모습을 가장 간단하게 줄인 것이것.</li>
+<li>병에 걸린 사람은 병균을 퍼뜨려 주변 사람이 병에 걸릴 확률을 높이는데, 이 항아리에서도 한 번 나온 색이 다음에 또 나올 확률이 커짐</li>
+<li>폴리아는 이것을 “성공도 실패도 전염된다” 고 썼음(Pólya, 1930, pp.&nbsp;134–135)</li>
+</ul>
+<p><code># 예제7</code></p>
+<p><code>예제6</code>의 과정에서 공을 3회가 아니라 <span class="math inline">\(n\)</span>회 뽑는것으로 확장을 하여도 교환가능성은 보장이 된다.</p>
+<p><code>-</code> <span class="math inline">\(n=4\)</span> 일 때</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="attachments/261206-몽상가-14wk2-예제5-n4-배열네모분수.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:95.0%"></p>
+</figure>
+</div>
+<p><code>-</code> <span class="math inline">\(n=5\)</span> 일 때</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="attachments/261206-몽상가-14wk2-예제5-n5-배열네모분수.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+<p>같은 묶음의 배열은 모두 확률이 같다. 분모는 늘 <span class="math inline">\(2\times3\times\cdots\times(n+1)\)</span> 이고, 분자는 차례만 바뀌기 때문이다.</p>
+<p><code>-</code> <span class="math inline">\(n=3,4,5\)</span> 만 되는게 아니고 일반적인 <span class="math inline">\(n \in \mathbb{N}\)</span>에 대하여서도 교환가능성이 성립한다.</p>
+<p>(증명) skip – 됩니다. 절 믿으세요. <span class="math inline">\(\square\)</span></p>
+<p><code>#</code></p>
+<p><code># 예제8</code> – 뭔가 깨달았음!!</p>
+<p>예제를 풀다 보니까 갑자기 규칙을 발견했다.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="attachments/261206-몽상가-14wk2-예제6-합-3칸.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+<p>즉 폴리아 항아리에서 공을 <span class="math inline">\(n=3,4,5\)</span> 번 꺼낼 때, 1 의 개수가 같은 것끼리 묶음을 만들면 그 묶음 안의 배열에 대응하는 확률의 총합은 어느 묶음이든 같다.</p>
+<p>(직관) <span class="math inline">\(n=6,7,8,\dots\)</span> 에서도 이러한 규칙이 성립하지 않을까? 결론만 말하면 성립한다.</p>
+<p>(증명) 스킵합시다. 절 믿으세요.</p>
+<p>그렇다면 아래와 같이 일반화 할 수 있겠다. 아래와 같은 폴리아 항아리를 생각하자.</p>
+<p>주머니에 흑 공 1 개와 백 공 1 개가 있다.</p>
+<ol type="1">
+<li>공 하나를 꺼내 색을 적는다. 흑이면 1, 백이면 0 으로 적는다.</li>
+<li>꺼낸 공을 주머니에 돌려놓으면서 그 공과 같은 색 공을 하나 더 넣는다.</li>
+</ol>
+<p>이것을 <span class="math inline">\(n\)</span> 번 되풀이해 적은 수를 <span class="math inline">\(X_1,\dots,X_n\)</span> 이라 하자.</p>
+<p>폴리아 항아리에서 공을 <span class="math inline">\(n\)</span> 번 꺼냈을 때 1(흑)이 나온 비율을</p>
+<p><span class="math display">\[Y_n=\frac{X_1+\cdots+X_n}{n}\]</span></p>
+<p>이라 하자. 그러면</p>
+<p><span class="math display">\[P\Big(Y_n=\frac kn\Big)=\frac{1}{n+1},\qquad k=0,1,\dots,n\]</span></p>
+<p>이다. 곧 <span class="math inline">\(Y_n\)</span> 은 <span class="math inline">\(0,\frac1n,\dots,1\)</span> 의 <span class="math inline">\(n+1\)</span> 개 값에 고르게 퍼져 있다.</p>
+<p>그러면 <span class="math inline">\(n\)</span> 이 무한으로 가면 <span class="math inline">\(Y_n\)</span> 의 분포는 무엇으로 갈까? <span class="math inline">\(n\)</span> 이 커질수록 <span class="math inline">\(Y_n\)</span> 이 가질 수 있는 값이 <span class="math inline">\(0\)</span> 과 <span class="math inline">\(1\)</span> 사이를 촘촘히 채우고 그 확률은 모두 같으므로, <span class="math inline">\(Y_n\)</span> 의 분포는 <span class="math inline">\(U(0,1)\)</span> 로 간다.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="attachments/261206-몽상가-14wk2-예제6-Yn-pmf.gif" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
+</figure>
+</div>
+<p><code>#</code></p>
+<p><code># 예제9</code></p>
+<p><code>예제6</code>의 폴리아 항아리를 생각하자. 주머니에 흑 공 1 개와 백 공 1 개가 있다.</p>
+<ol type="1">
+<li>공 하나를 꺼내 색을 적는다. 흑이면 1, 백이면 0 으로 적는다.</li>
+<li>꺼낸 공을 주머니에 돌려놓으면서 그 공과 같은 색 공을 하나 더 넣는다.</li>
+</ol>
+<p>이것을 <span class="math inline">\(n\)</span>번 되풀이해 적은 수를 <span class="math inline">\(X_1,\dots,X_n\)</span> 이라 하자. 아래를 구하여라.</p>
+<p><code>(1)</code> <span class="math inline">\(n=3\)</span> 일 때 <span class="math inline">\(P(X_1=0,X_2=0,X_3=1)\)</span></p>
+<p>(풀이)</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="attachments/261206-몽상가-14wk2-예제7-n3-001빨간네모-얇게.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:19.0%"></p>
+</figure>
+</div>
+<p><span class="math inline">\(n=3\)</span> 이면 1 의 개수가 1 인 묶음은 총 4개 있다. 이중에서 아래의 묶음을 선택할 확률은 <span class="math inline">\(\frac{1}{4}\)</span> 이다.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="attachments/261206-몽상가-14wk2-예제7-n3-묶음1-001빨간네모-얇게.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:19.0%"></p>
+</figure>
+</div>
+<p>이 묶음 안의 배열은 3개있고 (같은 것을 포함한 순열의 수 <span class="math inline">\(\frac{3!}{2!\,1!}=3\)</span>) 교환가능하므로 이 세 배열의 확률은 모두 같다. 따라서 이중에서 빨간네모를 선택할 확률은 <span class="math inline">\(\frac{1}{3}\)</span>이다. 즉</p>
+<p><span class="math display">\[P(X_1=0,X_2=0,X_3=1)=\frac14\times\frac13=\frac{1}{12}\]</span></p>
+<p>이다.</p>
+<p><code>(2)</code> <span class="math inline">\(n=8\)</span> 일 때 <span class="math inline">\(P(X_1=0,X_2=0,X_3=0,X_4=1,X_5=1,X_6=1,X_7=1,X_8=1)\)</span></p>
+<p>(풀이)</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="attachments/261206-몽상가-14wk2-예제9-n8-00011111빨간네모-얇게.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:96.0%"></p>
+</figure>
+</div>
+<p><span class="math inline">\(n=8\)</span> 이면 1 의 개수에 따라 묶은 묶음은 총 9개(<span class="math inline">\(1\)</span> 의 개수 <span class="math inline">\(0,1,\dots,8\)</span>) 있다. 이중에서 1 의 개수가 5 인 묶음을 선택할 확률은 <span class="math inline">\(\frac{1}{9}\)</span> 이다.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="attachments/261206-몽상가-14wk2-예제9-n8-묶음5-00011111빨간네모-얇게.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:82.0%"></p>
+</figure>
+</div>
+<p>이 묶음 안의 배열은 56개 있고 (같은 것을 포함한 순열의 수 <span class="math inline">\(\frac{8!}{3!\,5!}=56\)</span>) 교환가능하므로 이 56개 배열의 확률은 모두 같다. 따라서 이중에서 <span class="math inline">\((0,0,0,1,1,1,1,1)\)</span> 을 선택할 확률은 <span class="math inline">\(\frac{1}{56}\)</span> 이다. 즉</p>
+<p><span class="math display">\[
+\begin{aligned}
+\MoveEqLeft[2] P(X_1=0,X_2=0,X_3=0,X_4=1,X_5=1,X_6=1,X_7=1,X_8=1) \\
+&amp;=\frac19\times\frac{1}{56}=\frac{1}{504}
+\end{aligned}
+\]</span></p>
+<p>이다.</p>
+<p><code>#</code></p>
+<p><code>-</code> 일반화해보자. <span class="math inline">\(P(X_1=x_1,\dots,X_n=x_n)\)</span>를 구해야한다고 생각해보자. 여기에서 <span class="math inline">\(x_1,\dots,x_n\)</span>은 0과 1중 아무값이나 넣을 수 있다고 상상하자. 막막해 보이지만 아래의 과정을 따라가면 쉽게 답을 얻을 수 있다.</p>
+<ol type="1">
+<li>교환가능한 묶음들은 <span class="math inline">\(n+1\)</span>개 이겠지?</li>
+<li><span class="math inline">\(n\)</span>개중 1이 실현된 갯수 <span class="math inline">\(\sum_{i=1}^{n}x_i\)</span>를 구한다. 그러면 묶음내에 존재하는 배열의 수는 <span class="math display">\[\frac{n!}{(\sum_{i=1}^{n}x_i)!\,(n-\sum_{i=1}^{n}x_i)!}\]</span> 이겠지?</li>
+<li>그러면 답은 <span class="math display">\[\frac{1}{n+1}\times\frac{(\sum_{i=1}^{n}x_i)!\,(n-\sum_{i=1}^{n}x_i)!}{n!}=\frac{(\sum_{i=1}^{n}x_i)!\,(n-\sum_{i=1}^{n}x_i)!}{(n+1)!}\]</span></li>
+</ol>
+<p><code>-</code> 정리하면</p>
+<p><span class="math display">\[P(X_1=x_1,\dots,X_n=x_n)=\frac{(\sum_{i=1}^{n}x_i)!\,(n-\sum_{i=1}^{n}x_i)!}{(n+1)!}\]</span> 이다. 보통은 <span class="math inline">\(\sum_{i=1}^{n}x_i\)</span>가 너무 길어서 <span class="math inline">\(k\)</span>로 정리한 아래와 같은 형태를 더 선호한다.</p>
+<p><span class="math display">\[P(X_1=x_1,\dots,X_n=x_n)=\frac{k!\,(n-k)!}{(n+1)!}, \quad k =\sum_{i=1}^{n}x_i\]</span></p>
+<blockquote class="blockquote">
+<p>사실 <span class="math inline">\(P(X_1=x_1,\dots,X_n=x_n)=\frac{k!\,(n-k)!}{(n+1)!}, \quad k =\sum_{i=1}^{n}x_i\)</span> 이것만 봐도 “음~ 교환가능하군” 하는 생각이 들어야 한다. 말 그대로, 관측치를 얻은 순서를 바꿔 써도 1 의 개수 <span class="math inline">\(k\)</span> 는 그대로이므로, 바꾸기 전과 바꾼 후의 확률이 변하지 않는다는 뜻이니까.</p>
+</blockquote>
+<p><code># 예제10</code></p>
+<p>아래와 같은 상황을 가정하자. (갑자기 베이지안?)</p>
+<ol type="1">
+<li><span class="math inline">\(\Theta\sim U(0,1)\)</span></li>
+<li><span class="math inline">\(X_1,\dots,X_n\mid\Theta=\theta\overset{i.i.d.}{\sim}Ber(\theta)\)</span></li>
+</ol>
+<p><span class="math inline">\(P(X_1=x_1,\dots,X_n=x_n)\)</span> 을 구하라.</p>
+<p>(풀이)</p>
+<p><span class="math display">\[
+\begin{align*}
+\MoveEqLeft[2] P(X_1=x_1,\dots,X_n=x_n) \\
+&amp;=\int_0^1 P(\Theta=\theta,\ X_1=x_1,\dots,X_n=x_n)\,d\theta \\
+&amp;=\int_0^1 P(X_1=x_1,\dots,X_n=x_n\mid\Theta=\theta)\,P(\Theta=\theta)\,d\theta \\
+&amp;=\int_0^1\theta^{k}(1-\theta)^{n-k}\,d\theta, \quad k=\sum_{i=1}^{n}x_i \\
+&amp;=\frac{n-k}{k+1}\int_0^1\theta^{k+1}(1-\theta)^{n-k-1}\,d\theta \quad (\because\ \text{부분적분}) \\
+&amp;=\frac{n-k}{k+1}\cdot\frac{n-k-1}{k+2}\int_0^1\theta^{k+2}(1-\theta)^{n-k-2}\,d\theta \quad (\because\ \text{부분적분}) \\
+&amp;\ \ \vdots \\
+&amp;=\frac{n-k}{k+1}\cdot\frac{n-k-1}{k+2}\cdots\frac{1}{n}\int_0^1\theta^{n}\,d\theta \quad (\because\ \text{부분적분을 } n-k \text{ 번}) \\
+&amp;=\frac{(n-k)(n-k-1)\cdots1}{(k+1)(k+2)\cdots n}\cdot\frac{1}{n+1} \\
+&amp;=\frac{(n-k)!\,k!}{n!}\cdot\frac{1}{n+1} \\
+&amp;=\frac{k!\,(n-k)!}{(n+1)!}
+\end{align*}
+\]</span></p>
+<blockquote class="blockquote">
+<p>뭐야?; 이거 폴리아 항아리랑 같잖아!!</p>
+</blockquote>
+<p><code>#</code></p>
+<p><code># 예제11</code> – 진짜와 구별할 수 없는데~ 가짜라고 볼 수 있나요?</p>
+<p>어떤 사람이 아래 확률분포에서 0 과 1 로 된 난수 <span class="math inline">\(X_1,\dots,X_n\)</span> 을 뽑고 싶어 한다.</p>
+<p><span class="math display">\[P(X_1=x_1,\dots,X_n=x_n)=\frac{k!\,(n-k)!}{(n+1)!}, \quad k=\sum_{i=1}^{n}x_i\]</span></p>
+<p>사라와 미정이 서로 다른 방법으로 뽑아 주었다.</p>
+<ul>
+<li>사라(폴리아 항아리): 주머니에 흑 공 1 개와 백 공 1 개를 넣는다. 공 하나를 꺼내 색을 적고(흑이면 1, 백이면 0), 꺼낸 공을 돌려놓으면서 같은 색 공을 하나 더 넣는다. 이것을 <span class="math inline">\(n\)</span> 번 되풀이한다.</li>
+<li>미정(베이지안): 아래 순서로 뽑는다.
+<ol type="1">
+<li><span class="math inline">\(\Theta\sim U(0,1)\)</span></li>
+<li><span class="math inline">\(X_1,\dots,X_n\mid\Theta=\theta\overset{i.i.d.}{\sim}Ber(\theta)\)</span></li>
+</ol></li>
+</ul>
+<p>누가 올바른 방법으로 난수를 뽑았는가? 누가 가짜인가? 사라는 비베이지안 세팅, 미정은 베이지안 세팅이다. 어느 한 세팅이 틀렸다고 할 수 있는가?</p>
+<p>(풀이)</p>
+<p>진짜와 구별할 수 없는데~ 가짜라고 볼 수 있나요?</p>
+<p><code>#</code></p>
+</section>
+<section id="c.-드-피네티의-정리" class="level2">
+<h2 class="anchored" data-anchor-id="c.-드-피네티의-정리">C. 드 피네티의 정리</h2>
+<p><code>-</code> 폴리아항아리의 충격 결과 정리</p>
+<ul>
+<li>폴리아항아리는 비베이지안 셋팅이다.</li>
+<li>그런데 대응하는 베이지안셋팅이 존재한다.</li>
+</ul>
+<p><code>-</code> 폴리아항아리의 결과가 너무 놀라워서 이게 혹시 일반적으로 성립하는건지 궁금함. 이 문맥에서 “일반적으로 성립한다”의 의미는 “(폴리아항아리뿐 아니라) 모든 비베이지안 셋팅에, 진짜와 구별할 수 없는 베이지안 셋팅이 존재하는가?” 임.</p>
+<p><code>-</code> 그냥 일반화되는건 아니지만 적당한 조건하에 가능한데, 그 조건이 바로 <span class="math inline">\(X_1,X_2,\dots\)</span> 가 교환가능하다는 조건임.</p>
+<p><code># 예제12</code> – 다른 폴리아 항아리</p>
+<p>주머니에 흑 공 2 개와 백 공 2 개가 있다.</p>
+<ol type="1">
+<li>공 하나를 꺼내 색을 적는다. 흑이면 1, 백이면 0 으로 적는다.</li>
+<li>꺼낸 공을 주머니에 돌려놓으면서 그 공과 같은 색 공을 하나 더 넣는다.</li>
+</ol>
+<p>이것을 <span class="math inline">\(n\)</span> 번 되풀이해 적은 수를 <span class="math inline">\(X_1,\dots,X_n\)</span> 이라 하자. 이 항아리와 구별할 수 없는 베이지안 세팅은 무엇인가?</p>
+<p>(풀이)</p>
+<p><code>-</code> 일단 예제8 과 같이 <span class="math inline">\(n=3,4,5\)</span> 에서 배열을 그리고 확률값을 계산해 보자.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="attachments/261206-몽상가-14wk2-예제12-합-3칸.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+<p>이번에도 1 의 개수가 같은 배열끼리는 확률이 같다(교환가능). 그런데 예제8 과 달리 묶음의 총합은 묶음마다 다르다. 이를테면 <span class="math inline">\(n=3\)</span> 이면 묶음의 총합이 차례대로 <span class="math inline">\(\frac15,\ \frac{3}{10},\ \frac{3}{10},\ \frac15\)</span> 이다.</p>
+<p><span class="math inline">\(Y_n=\frac{X_1+\cdots+X_n}{n}\)</span> 이라 하자. <span class="math inline">\(n=3,4,5\)</span> 에 대응하는 pmf 를 그려 보면 아래와 같다.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="attachments/261206-몽상가-14wk2-예제12-Yn-pmf-3칸.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+<p><span class="math inline">\(n\)</span>을 키우면서 pmf 의 극한을 관찰해 보자.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="attachments/261206-몽상가-14wk2-예제12-Yn-pmf-선없음.gif" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
+</figure>
+</div>
+<p>잠시만.. 어디서 많이 보던 분포이다. 이거 혹시 베타아닐까? 왜냐하면 공을 1개 1개 미리넣어둔건 <span class="math inline">\(Beta(1,1)\)</span>을 극한분포로 가졌으니까 이건 혹시 극한이 <span class="math inline">\(Beta(2,2)\)</span> 아닐까? 그러한 의심을 가지고 다시 살펴보자.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="attachments/261206-몽상가-14wk2-예제12-Yn-pmf.gif" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
+</figure>
+</div>
+<p>예상이 맞았다. 그렇다면 혹시?? 아래의 관계가 있는것 아닐까?</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: center;"><span class="math inline">\((x_1,x_2)\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(N=5,\ r=2\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(N=50,\ r=20\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(N=500,\ r=200\)</span></th>
-<th style="text-align: center;">복원추출</th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;">이전 예제</th>
+<th style="text-align: center;">지금 예제</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: center;"><span class="math inline">\((1,1)\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.1000\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.1551\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.1595\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.1600\)</span></td>
+<td style="text-align: center;">미리 넣은 공의 수</td>
+<td style="text-align: center;">흑 1 · 백 1</td>
+<td style="text-align: center;">흑 2 · 백 2</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;"><span class="math inline">\((1,0)\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.3000\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.2449\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.2405\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.2400\)</span></td>
+<td style="text-align: center;">극한분포</td>
+<td style="text-align: center;"><span class="math inline">\(Beta(1,1)=U(0,1)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(Beta(2,2)\)</span></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;"><span class="math inline">\((0,1)\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.3000\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.2449\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.2405\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.2400\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><span class="math inline">\((0,0)\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.3000\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.3551\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.3595\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.3600\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">가장 큰 차이</td>
-<td style="text-align: center;"><span class="math inline">\(0.0600\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.0049\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.0005\)</span></td>
-<td style="text-align: center;"></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><span class="math inline">\(P(D^c)=\frac{1}{N}\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.2000\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.0200\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(0.0020\)</span></td>
-<td style="text-align: center;"></td>
+<td style="text-align: center;">폴리아 항아리와 구별할 수 없는 베이지안 세팅</td>
+<td style="text-align: center;"><span class="math inline">\(\Theta\sim U(0,1)\)</span>, <span class="math inline">\(X_1,\dots,X_n\mid\Theta=\theta\overset{i.i.d.}{\sim}Ber(\theta)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\Theta\sim Beta(2,2)\)</span>, <span class="math inline">\(X_1,\dots,X_n\mid\Theta=\theta\overset{i.i.d.}{\sim}Ber(\theta)\)</span> (?)</td>
 </tr>
 </tbody>
 </table>
-<p>차이는 늘 <span class="math inline">\(P(D^c)\)</span> 이하이고, <span class="math inline">\(N\)</span> 이 10 배가 되면 차이는 약 <span class="math inline">\(\frac{1}{10}\)</span> 이 된다.</p>
-<p><strong>(다) 극한.</strong></p>
-<p><code>-</code> <span class="math inline">\(Y_N\)</span> 의 분포는 <span class="math inline">\(Y_N=\frac{K_N}{N}\)</span> 이 <span class="math inline">\(0,\frac1N,\dots,1\)</span> 가운데 어느 값이 될지의 확률, 곧 <span class="math inline">\(P\big(Y_N=\frac{r}{N}\big)=P(K_N=r)\)</span> <span class="math inline">\((r=0,1,\dots,N)\)</span> 이다. 예를 들어 <span class="math inline">\(Y_5\)</span> 의 분포는 <span class="math inline">\(Y_5=\frac{K_5}{5}\)</span> 가 <span class="math inline">\(0,\frac15,\frac25,\frac35,\frac45,1\)</span> 가운데 어느 값이 될지의 확률이다. (나) 의 표의 한 열은 그중 한 값(<span class="math inline">\(Y_N=\frac25\)</span>)을 준 경우다.</p>
-<p><code>-</code> <span class="math inline">\(Y_N\)</span> 은 늘 <span class="math inline">\([0,1]\)</span> 안에 있으므로, 분포가 수렴하는 부분열을 잡을 수 있다.</p>
+<p>확인해 보자. 항아리에서 1 이 <span class="math inline">\(k\)</span> 번, 0 이 <span class="math inline">\(n-k\)</span> 번 나온 배열의 확률은, 흑이 나올 때의 분자가 차례대로 <span class="math inline">\(2,3,\dots,k+1\)</span>, 백이 나올 때의 분자가 <span class="math inline">\(2,3,\dots,n-k+1\)</span> 이고 분모는 차례와 상관없이 <span class="math inline">\(4,5,\dots,n+3\)</span> 이므로</p>
+<p><span class="math display">\[P(X_1=x_1,\dots,X_n=x_n)=6\cdot\frac{(k+1)!\,(n-k+1)!}{(n+3)!},\quad k=\sum_{i=1}^{n}x_i\]</span></p>
+<p>이다. 베이지안 세팅에서는 예제10 처럼 좌변부터 풀면</p>
 <p><span class="math display">\[
-\begin{aligned}
-&amp;Y_{N_j} \text{ 의 분포가 어떤 } \pi \text{ 로 약수렴하는 부분열 } N_1&lt;N_2&lt;\cdots \text{ 이 있다} \quad (\because\ \text{헬리의 선택정리}) \\
-\Longrightarrow\ &amp;E\big(Y_{N_j}^{\,k}(1-Y_{N_j})^{n-k}\big)\to E\big(Y^k(1-Y)^{n-k}\big),\quad Y\sim\pi\ \ (\because\ \theta^k(1-\theta)^{n-k} \text{ 은 연속}) \\
-\Longrightarrow\ &amp;P(X_1=x_1,\dots,X_n=x_n)=E\big(Y^k(1-Y)^{n-k}\big) \quad (\because\ \text{(나)}) \\
-&amp;\pi \text{ 는 } Y_N \text{ 만 보고 골랐다}\ \Longrightarrow\ \text{모든 } n,\ (x_1,\dots,x_n) \text{ 에 같은 } \pi
-\end{aligned}
+\begin{align*}
+\MoveEqLeft[2] P(X_1=x_1,\dots,X_n=x_n) \\
+&amp;=\int_0^1 P(\Theta=\theta,\ X_1=x_1,\dots,X_n=x_n)\,d\theta \\
+&amp;=\int_0^1 P(X_1=x_1,\dots,X_n=x_n\mid\Theta=\theta)\,P(\Theta=\theta)\,d\theta \\
+&amp;=6\int_0^1\theta^{k+1}(1-\theta)^{n-k+1}\,d\theta \\
+&amp;=6\cdot\frac{(k+1)!\,(n-k+1)!}{(n+3)!} \quad (\because\ \text{예제10 과 같은 부분적분})
+\end{align*}
 \]</span></p>
-<p><strong>(라) 하나뿐.</strong></p>
-<p><code>-</code> 아래의 <span class="math inline">\(g_\ell(\theta)=\max\{0,\ \min\{1,\ 1-\ell(\theta-s)\}\}\)</span> <span class="math inline">\((0\le s&lt;1,\ \ell=1,2,\dots)\)</span> 는 <span class="math inline">\(\theta\)</span> 의 연속함수이고, <span class="math inline">\(\ell\to\infty\)</span> 이면 <span class="math inline">\(1_{[0,s]}(\theta)\)</span> 로 내려간다.</p>
-<p><span class="math display">\[
-\begin{aligned}
-&amp;E(Y^m)=P(X_1=\cdots=X_m=1)\quad(m=1,2,\dots) \quad (\because\ \text{정리의 식}) \\
-\Longrightarrow\ &amp;\pi \text{ 의 모멘트는 } X_1,X_2,\dots \text{ 의 분포로 정해진다} \\
-&amp;\pi' \text{ 도 정리의 식을 만족하고 } Y'\sim\pi' \text{ 이라 하자} \\
-\Longrightarrow\ &amp;Y,\ Y' \text{ 의 모멘트가 같다} \quad (\because\ \text{첫 줄}) \\
-\Longrightarrow\ &amp;\text{모든 연속함수 } f \text{ 에 대하여 } E\big(f(Y)\big)=E\big(f(Y')\big) \quad (\because\ \text{바이어슈트라스}) \\
-\Longrightarrow\ &amp;P(Y\le s)=\lim_{\ell}E\big(g_\ell(Y)\big)=\lim_{\ell}E\big(g_\ell(Y')\big)=P(Y'\le s) \quad (\because\ \text{유계수렴정리}) \\
-\Longrightarrow\ &amp;Y,\ Y' \text{ 의 분포가 같다. 곧 } \pi \text{ 는 하나뿐이다} \\
-&amp;Y_N \text{ 의 어느 부분열에서도 (다) 처럼 약수렴하는 부분열을 고를 수 있고, 그 극한은 } \pi \qquad (\star) \\
-&amp;\text{아니라고 하자: 연속함수 } f,\ \varepsilon&gt;0,\ \text{부분열 } N'_i \text{ 가 있어 } \big|E\big(f(Y_{N'_i})\big)-E\big(f(Y)\big)\big|\ge\varepsilon \\
-\Longrightarrow\ &amp;N'_i \text{ 안의 부분열 } N''_i \text{ 에서 } E\big(f(Y_{N''_i})\big)\to E\big(f(Y)\big) \text{ 이므로 모순} \quad (\because\ (\star)) \\
-\Longrightarrow\ &amp;Y_N \text{ 의 분포는 } \pi \text{ 로 약수렴한다}
-\end{aligned}
-\]</span></p>
-<p><span class="math inline">\(\square\)</span></p>
-<p><code>-</code> 그림1 은 <span class="math inline">\(K_5\)</span> 를 안다고 할 때다. 이때는 앞 2 개에서 흑(1)을 볼수록 3 번째가 흑일 확률이 줄어든다: <span class="math inline">\(P(X_3=1\mid X_1,X_2,K_5)=\frac{K_5-k}{3}\)</span> (<span class="math inline">\(k\)</span> 는 앞 2 개 가운데 흑의 수). 그런데 <span class="math inline">\(K_5\)</span> 를 모르면 거꾸로일 수 있다. 균등 사전이면 <span class="math inline">\(P(X_3=1\mid X_1,X_2)=\frac{k+1}{4}\)</span> 로, 흑을 볼수록 늘어난다(그림2).</p>
+<p>이다. 계산해 보니까 맞다! 흑 2 · 백 2 로 시작한 폴리아 항아리는 <span class="math inline">\(\Theta\sim Beta(2,2)\)</span> 인 베이지안 세팅과 구별되지 않는다.</p>
+<p><code>#</code></p>
+<p><code>-</code> 처음 든 공의 수에 따라 짝이 되는 베이지안 세팅은 아래와 같다. 오른쪽은 모두 <span class="math inline">\(X_1,\dots,X_n\mid\Theta=\theta\overset{i.i.d.}{\sim}Ber(\theta)\)</span> 이고 사전분포만 적었다.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">폴리아 항아리 (처음 든 공)</th>
+<th style="text-align: center;">베이지안 세팅 (사전분포)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">흑 1 · 백 1 (예제6)</td>
+<td style="text-align: center;"><span class="math inline">\(\Theta\sim Beta(1,1)=U(0,1)\)</span> (예제10)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">흑 1 · 백 3</td>
+<td style="text-align: center;"><span class="math inline">\(\Theta\sim Beta(1,3)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">흑 2 · 백 1</td>
+<td style="text-align: center;"><span class="math inline">\(\Theta\sim Beta(2,1)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">흑 2 · 백 2 (예제12)</td>
+<td style="text-align: center;"><span class="math inline">\(\Theta\sim Beta(2,2)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">흑 3 · 백 7</td>
+<td style="text-align: center;"><span class="math inline">\(\Theta\sim Beta(3,7)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">흑 10 · 백 10</td>
+<td style="text-align: center;"><span class="math inline">\(\Theta\sim Beta(10,10)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">흑 <span class="math inline">\(a\)</span> · 백 <span class="math inline">\(b\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\Theta\sim Beta(a,b)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><code>#</code></p>
+<p><code>-</code> 폴리아 항아리:</p>
+<ol type="1">
+<li><p>흑 <span class="math inline">\(a\)</span> 개 · 백 <span class="math inline">\(b\)</span> 개로 시작해 꺼낸 공과 같은 색 공을 하나씩 더 넣는 폴리아 항아리는 교환가능하다.</p></li>
+<li><p><span class="math inline">\(P(X_1=x_1,\dots,X_n=x_n)\)</span> 은 아래와 같다.</p>
+<p><span class="math display">\[P(X_1=x_1,\dots,X_n=x_n)=\frac{(a+b-1)!}{(a-1)!\,(b-1)!}\cdot\frac{(k+a-1)!\,(n-k+b-1)!}{(n+a+b-1)!},\quad k=\sum_{i=1}^{n}x_i\]</span></p></li>
+<li><p>이것은 <span class="math inline">\(\Theta\sim Beta(a,b)\)</span> 를 뽑고 <span class="math inline">\(X_1,\dots,X_n\mid\Theta=\theta\overset{i.i.d.}{\sim}Ber(\theta)\)</span> 로 던진 것과 구별할 수 없다.</p></li>
+</ol>
+<p><code>-</code> 폴리아 항아리 말고도 (무한)확률변수열 <span class="math inline">\(X_1,X_2,\dots\)</span>이 교환가능하면 항상 그것과 구별할 수 없는 베이지안 셋팅이 존재한다.</p>
+<p><code># 예제13</code> – 예제4의 부활</p>
+<p><code>예제4</code>의 실험을 <span class="math inline">\(n\)</span> 번 던지는 것으로 늘리자. 앞면이 나올 확률이 0.2 인 동전과 0.8 인 동전 가운데 하나를 반반의 확률로 몰래 꺼내고, 꺼낸 동전을 <span class="math inline">\(n\)</span> 번 던져 앞면이면 1, 뒷면이면 0 으로 적은 수를 <span class="math inline">\(X_1,\dots,X_n\)</span> 이라 하자. <code>예제8</code> 처럼 <span class="math inline">\(n=3,4,5\)</span> 에서 1 의 개수가 같은 것끼리 묶은 묶음의 확률의 총합을 살펴보고, <span class="math inline">\(n\)</span> 이 커질 때 1 의 비율 <span class="math inline">\(Y_n=\frac{X_1+\cdots+X_n}{n}\)</span> 의 분포가 무엇으로 가는지 구하라.</p>
+<p>(풀이)</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="attachments/261129-베이지안하니-드피네티-역설.png" class="img-fluid figure-img" style="width:90.0%"></p>
-<figcaption>그림2: <span class="math inline">\(N=5\)</span>, <span class="math inline">\(n=2\)</span>. 회색 선은 <span class="math inline">\(K_5\)</span> 를 알 때 항아리마다의 <span class="math inline">\(\frac{K_5-k}{3}\)</span>, 빨간 선은 <span class="math inline">\(K_5\)</span> 가 <span class="math inline">\(0,1,\dots,5\)</span> 에 고르게 퍼진(균등 사전) 경우의 <span class="math inline">\(\frac{k+1}{4}\)</span> 이다. 동그라미 크기는 앞 2 개를 본 뒤 그 항아리일 확률이다.</figcaption>
+<p><img src="attachments/261206-몽상가-14wk2-예제11-동전-합-3칸.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
 </figure>
 </div>
-<p><code>-</code> 왜 그럴까? 공 하나가 관측 하나이고 흑 공의 비율 <span class="math inline">\(\frac{K_N}{N}\)</span> 이 <span class="math inline">\(Y_N\)</span> 이다. 흑을 하나 보면 두 가지가 함께 일어난다.</p>
-<ol type="1">
-<li>같은 항아리 안에서는 흑이 하나 빠졌으므로 다음이 흑일 확률이 줄어든다(비복원추출이므로).</li>
-<li>흑이 나왔다는 것은 흑이 많은 항아리라는 증거이므로, 흑이 많은 항아리일 확률이 커진다.</li>
-</ol>
-<p><span class="math inline">\(K_5\)</span> 를 알면 2 가 없고 1 만 남아서 내려간다. <span class="math inline">\(K_5\)</span> 를 모르면(균등 사전처럼) 2 가 1 보다 커서 올라간다. 그림2 에서 흑을 볼수록 큰 동그라미가 위쪽 항아리로 옮겨 가는 것이 2 다.</p>
-<p><code>-</code> 항아리 둘로 줄이면 더 잘 보인다. 흑 1 개·백 4 개인 항아리 A 와 흑 4 개·백 1 개인 항아리 B 가운데 하나를 반반으로 골랐는데, 어느 것인지 모른다고 하자. 첫 공이 흑일 확률은 <span class="math inline">\(\frac12\cdot\frac15+\frac12\cdot\frac45=\frac12\)</span> 이다. 첫 공이 흑이었다면</p>
-<ul>
-<li>다음이 흑일 확률은 A 에서 <span class="math inline">\(\frac15\to0\)</span>, B 에서 <span class="math inline">\(\frac45\to\frac34\)</span> 로 둘 다 줄어든다.</li>
-<li>그런데 B 일 확률은 <span class="math inline">\(\frac12\to\frac45\)</span> 로 커진다.</li>
-<li>그래서 다음이 흑일 확률은 <span class="math inline">\(\frac15\cdot0+\frac45\cdot\frac34=\frac35\)</span> 로, <span class="math inline">\(\frac12\)</span> 보다 커진다.</li>
-</ul>
+<p><span class="math inline">\(n=3,4,5\)</span> 에서 1 의 개수가 같은 것끼리 묶었다. 한 묶음 안의 배열은 확률이 모두 같다(교환가능). 그런데 <code>예제8</code> 의 폴리아 항아리와 달리 묶음의 총합은 묶음마다 다르다.</p>
+<p>일반적으로 1 의 개수가 <span class="math inline">\(k\)</span> 인 배열 하나의 확률은</p>
+<p><span class="math display">\[\frac12\times0.2^k\,0.8^{n-k}+\frac12\times0.8^k\,0.2^{n-k}\]</span></p>
+<p>로 배열의 차례와 상관없이 <span class="math inline">\(k\)</span> 에만 달려 있다. 묶음 안의 배열은 <span class="math inline">\(\frac{n!}{k!\,(n-k)!}\)</span> 개이므로 <span class="math inline">\(k=0,1,\dots,n\)</span> 에 대하여</p>
+<p><span class="math display">\[P\Big(Y_n=\frac kn\Big)=\frac{n!}{k!\,(n-k)!}\Big(\frac12\times0.2^k\,0.8^{n-k}+\frac12\times0.8^k\,0.2^{n-k}\Big)\]</span></p>
+<p>이다. 이를테면 <span class="math inline">\(n=13\)</span>, <span class="math inline">\(k=2\)</span> 이면 묶음 안의 배열은 <span class="math inline">\(\frac{13!}{2!\,11!}=78\)</span> 개이고, 배열 하나의 확률은 <span class="math inline">\(\frac12\times0.2^2\times0.8^{11}\approx0.001718\)</span> 이다(<span class="math inline">\(\frac12\times0.8^2\times0.2^{11}\)</span> 은 거의 0). 따라서 <span class="math inline">\(P\big(Y_{13}=\frac{2}{13}\big)\approx78\times0.001718\approx0.134\)</span> 이다.</p>
+<p>그러면 <span class="math inline">\(n\)</span> 이 무한으로 가면 <span class="math inline">\(Y_n\)</span> 의 분포는 무엇으로 갈까? 동전이 정해지면 같은 동전을 계속 던지는 것이므로 <span class="math inline">\(Y_n\)</span> 은 그 동전의 앞면 확률로 간다(큰수의 법칙). 그래서 <span class="math inline">\(Y_n\)</span> 의 분포는 0.2 와 0.8 에 반반씩 몰린다.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="attachments/261129-강민-드피네티-두항아리.png" class="img-fluid figure-img" style="width:100.0%"></p>
-<figcaption>그림3: 두 항아리 예를 넓이로 본 것. 폭은 그 항아리일 확률, 높이는 그 항아리에서 다음 공이 흑일 확률이고, 검은 넓이를 더한 것이 다음 공이 흑일 확률이다.</figcaption>
+<p><img src="attachments/261206-몽상가-14wk2-예제11-동전-Yn-pmf.gif" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
 </figure>
 </div>
-<p>(끝없이 교환가능하면, 곧 드 피네티의 정리 꼴이면 흑을 볼수록 다음이 흑일 확률은 결코 줄지 않는다. 유한 개만 교환가능할 때는 줄 수도 있다. 그림1 이 그런 경우다.)</p>
-</section>
-<section id="c.-의미-1-약한-가정에서-iid-가-나온다" class="level2">
-<h2 class="anchored" data-anchor-id="c.-의미-1-약한-가정에서-iid-가-나온다">C. 의미 1: 약한 가정에서 iid 가 나온다</h2>
-<p><code>-</code> 교환가능성은 “관측의 순서는 정보가 없다”는 대칭만 가정한다. 독립은 가정하지 않았다. 그런데 B 의 정리는 “<span class="math inline">\(Y\)</span> 가 주어지면 iid” 라는 강한 결론을 준다.</p>
-<p><code>-</code> 정리의 식에서 이것을 확인하자. <span class="math inline">\(x\in\{0,1\}\)</span> 이면 <span class="math inline">\(\theta^{x}(1-\theta)^{1-x}\)</span> 는 <span class="math inline">\(x=1\)</span> 일 때 <span class="math inline">\(\theta\)</span>, <span class="math inline">\(x=0\)</span> 일 때 <span class="math inline">\(1-\theta\)</span> 다(<span class="math inline">\(0^0=1\)</span> 로 둔다). 곧 <span class="math inline">\(Ber(\theta)\)</span> 를 한 번 던져 <span class="math inline">\(x\)</span> 가 나올 확률이다. 그러므로 <span class="math inline">\(Ber(\theta)\)</span> 를 <span class="math inline">\(n\)</span> 번 독립으로 던져 <span class="math inline">\(x_1,\dots,x_n\)</span> 이 나올 확률은</p>
-<p><span class="math display">\[\prod_{i=1}^n\theta^{x_i}(1-\theta)^{1-x_i}=\theta^{x_1+\cdots+x_n}(1-\theta)^{n-(x_1+\cdots+x_n)}=\theta^k(1-\theta)^{n-k}\]</span></p>
-<p>이다. B 의 정리에서 기댓값 안에 있는 것이 바로 이것이다.</p>
-<p><code>-</code> 이제 두 단계로 수열 <span class="math inline">\(Z_1,Z_2,\dots\)</span> 를 만들자.</p>
+<p><code>#</code></p>
+<p><code>-</code> 정리: 0과 1의 값만 가지는 확률변수 <span class="math inline">\(X_1,X_2,\cdots\)</span> 이 교환가능하면, 반드시 그에 대응하는 베이지안 셋팅을 찾을 수 있다.</p>
 <ol type="1">
-<li><span class="math inline">\(Y\sim\pi\)</span> 를 뽑는다.</li>
-<li>뽑힌 값이 <span class="math inline">\(\theta\)</span> 이면 <span class="math inline">\(Z_1,Z_2,\dots\)</span> 를 <span class="math inline">\(Ber(\theta)\)</span> 로 독립으로 던진다. 곧 <span class="math inline">\(P(Z_1=x_1,\dots,Z_n=x_n\mid Y=\theta)=\prod_{i=1}^n\theta^{x_i}(1-\theta)^{1-x_i}\)</span> 이다.</li>
+<li><span class="math inline">\(\Theta\sim\pi\)</span></li>
+<li><span class="math inline">\(X_1,\dots,X_n\mid\Theta=\theta\overset{i.i.d.}{\sim}Ber(\theta)\)</span></li>
 </ol>
-<p><code>-</code> 그러면 모든 <span class="math inline">\(n\)</span> 과 모든 <span class="math inline">\((x_1,\dots,x_n)\in\{0,1\}^n\)</span> 에 대하여</p>
-<p><span class="math display">\[
-\begin{aligned}
-P(Z_1=x_1,\dots,Z_n=x_n)&amp;=E\big(P(Z_1=x_1,\dots,Z_n=x_n\mid Y)\big) \quad (\because\ \text{반복기댓값})\\
-&amp;=E\Big(\prod_{i=1}^n Y^{x_i}(1-Y)^{1-x_i}\Big) \quad (\because\ \text{2단계})\\
-&amp;=E\big(Y^k(1-Y)^{n-k}\big) \quad (\because\ \text{위의 곱})\\
-&amp;=P(X_1=x_1,\dots,X_n=x_n) \quad (\because\ \text{B 의 정리})
-\end{aligned}
-\]</span></p>
-<p>이다.</p>
-<p><code>-</code> 곧 모든 <span class="math inline">\(n\)</span> 에서 <span class="math inline">\((X_1,\dots,X_n)\)</span> 과 <span class="math inline">\((Z_1,\dots,Z_n)\)</span> 은 분포가 같다. 교환가능한 <span class="math inline">\(X_1,X_2,\dots\)</span> 는 “<span class="math inline">\(Y\sim\pi\)</span> 를 뽑고, 그 값 <span class="math inline">\(\theta\)</span> 로 <span class="math inline">\(Ber(\theta)\)</span> 를 독립으로 던진 수열” 과 확률로는 구별되지 않는다. 이것이 “<span class="math inline">\(Y\)</span> 가 주어지면 iid” 의 뜻이다. 곱 꼴(독립)과 매번 같은 <span class="math inline">\(\theta\)</span>(같은 분포)는 가정한 것이 아니라 정리의 식 안에서 나온 것이다.</p>
-<p><code>-</code> 항아리로 비유하면 이렇다. B 절 끝의 두 항아리(항아리 A 는 흑 1 · 백 4, 항아리 B 는 흑 4 · 백 1, 그림3)를 다시 쓰되, 꺼낸 공을 다시 넣는다(복원추출). 흑을 1, 백을 0 으로 적는다.</p>
+<p>여기에서 <span class="math inline">\(\Theta\)</span> 의 분포 <span class="math inline">\(\pi\)</span> 를 어떻게 구하냐고? <span class="math inline">\(Y_n=\frac{X_1+\cdots+X_n}{n}\)</span> 의 극한분포를 구하면 된다. (<span class="math inline">\(Y_n\)</span> 은 결국 <span class="math inline">\(n\)</span>이 커짐에 따라 <span class="math inline">\(\Theta\)</span> 로 변신하는 확률변수였음!)</p>
+<div style="border: 1px solid #c8c8c8; padding: 10px 14px; margin: 0.6em 0;">
+<p><strong>정의 (교환가능성).</strong> 0 또는 1 의 값을 갖는 (무한)확률변수열 <span class="math inline">\(X_1,X_2,\dots\)</span> 가 있다. 모든 <span class="math inline">\(n\)</span> 에서 <span class="math inline">\(X_1,\dots,X_n\)</span> 의 배열을 1 의 개수가 같은 것끼리 묶었을 때 한 묶음 안의 배열의 확률이 모두 같으면, 곧 <span class="math inline">\(P(X_1=x_1,\dots,X_n=x_n)\)</span> 이 <span class="math inline">\(k=\sum_{i=1}^{n}x_i\)</span> 에만 달려 있으면, <span class="math inline">\(X_1,X_2,\dots\)</span> 는 교환가능하다고 한다.</p>
+</div>
+<div style="border: 1px solid #c8c8c8; padding: 10px 14px; margin: 0.6em 0;">
+<p><strong>정리 (드 피네티).</strong> 0 또는 1 의 값을 갖는 확률변수 <span class="math inline">\(X_1,X_2,\dots\)</span> 가 교환가능하다고 하자. 1 의 비율을 <span class="math inline">\(Y_n=\frac{X_1+\cdots+X_n}{n}\)</span> 이라 하면</p>
+<p><span class="math display">\[Y_n\overset{d}{\to}Y:=\Theta\]</span></p>
+<p>인 <span class="math inline">\([0,1]\)</span> 위의 확률변수 <span class="math inline">\(Y\)</span> 가 있고, 그 분포 <span class="math inline">\(\pi\)</span> 는 하나뿐이다. 이때 모든 <span class="math inline">\(n\)</span> 과 모든 <span class="math inline">\((x_1,\dots,x_n)\in\{0,1\}^n\)</span> 에 대하여</p>
+<p><span class="math display">\[P(X_1=x_1,\dots,X_n=x_n)=E\big(Y^k(1-Y)^{n-k}\big),\quad k=\sum_{i=1}^{n}x_i\]</span></p>
+<p>이다. 곧 <span class="math inline">\(X_1,X_2,\dots\)</span> 는 <span class="math inline">\(\Theta\sim\pi\)</span>, <span class="math inline">\(X_1,\dots,X_n\mid\Theta=\theta\overset{i.i.d.}{\sim}Ber(\theta)\)</span> 인 베이지안 세팅과 구별할 수 없다.</p>
+</div>
+<p><code>-</code> 이후 이 정리는 0 과 1 만이 아니라 일반적인 값을 갖는 경우까지 확장되었다.</p>
+<p><code># 예제14</code> – 왜 <span class="math inline">\(X_1,\dots,X_n\)</span> 이 아니라 <span class="math inline">\(X_1,X_2,\dots\)</span> 인가</p>
+<p>드 피네티의 정리의 조건은 <span class="math inline">\(X_1,\dots,X_n\)</span> 이 교환가능하다는 것이 아니라 <span class="math inline">\(X_1,X_2,\dots\)</span> 가 (끝없이) 교환가능하다는 것이다. 그 까닭을 예 하나로 보자.</p>
+<p>주머니에 흑 공 1 개와 백 공 1 개가 있다. 공 하나를 꺼내 색을 적고(흑이면 1, 백이면 0) 돌려놓지 않는다(비복원추출). 이것을 두 번 해서 적은 수를 <span class="math inline">\(X_1,X_2\)</span> 라 하자.</p>
 <ol type="1">
-<li>항아리 A 와 B 가운데 하나를 반반으로 <strong>몰래</strong> 고른다. 고른 항아리의 흑 비율(<span class="math inline">\(\frac15\)</span> 또는 <span class="math inline">\(\frac45\)</span>)이 <span class="math inline">\(Y\)</span> 이고, 반반이 <span class="math inline">\(\pi\)</span> 다.</li>
-<li>고른 항아리에서 공을 꺼내 색을 적고 다시 넣기를 끝없이 되풀이한다. 적은 수가 <span class="math inline">\(Z_1,Z_2,\dots\)</span> 다.</li>
-</ol>
-<p><code>-</code> 이 실험에서</p>
+<li><span class="math inline">\(X_1,X_2\)</span> 가 교환가능함을 보여라.</li>
+<li>아래를 만족하는 <span class="math inline">\(\pi\)</span> 가 없음을 보여라.
 <ul>
-<li>순서는 상관없다: <span class="math inline">\(P(Z_1=1,Z_2=0)=P(Z_1=0,Z_2=1)=\frac{4}{25}\)</span>.</li>
-<li>어느 항아리인지 알면 iid 다: 다시 넣으므로 매번 같은 비율로 독립이다. 예를 들어 <span class="math inline">\(P(Z_1=1,Z_2=1\mid \text{항아리 A})=\frac15\cdot\frac15\)</span>.</li>
-<li>모르면 독립이 아니다: <span class="math inline">\(P(Z_1=1)=\frac12\)</span> 인데 <span class="math inline">\(P(Z_1=1,Z_2=1)=\frac12\cdot\frac{1}{25}+\frac12\cdot\frac{16}{25}=\frac{17}{50}\neq\frac14\)</span>. 첫 공이 흑이면 항아리 B 일 확률이 <span class="math inline">\(\frac12\)</span> 에서 <span class="math inline">\(\frac45\)</span> 로 커져, 다음이 흑일 확률이 <span class="math inline">\(\frac15\cdot\frac15+\frac45\cdot\frac45=\frac{17}{25}\)</span> 로 올라간다.</li>
-<li>끝없이 꺼내 본 흑의 비율은 고른 항아리의 흑 비율로 간다. 곧 <span class="math inline">\(\theta\)</span> 는 “몰래 고른 항아리의 구성” 이고, 사전분포 <span class="math inline">\(\pi\)</span> 는 어느 항아리를 골랐을지에 대한 믿음이다.</li>
-</ul>
-<p><code>-</code> B 의 정리는, 끝없이 교환가능한 0 · 1 수열은 모두 어떤 <span class="math inline">\(\pi\)</span> 에 대해 “항아리를 몰래 고르고 복원추출하는 실험” 과 확률로 구별되지 않는다는 말이다. 항아리는 둘일 수도 있고, 흑 비율이 <span class="math inline">\([0,1]\)</span> 에 고르게 퍼진 무수히 많은 항아리일 수도 있다. B 절 끝의 예처럼 다시 넣지 않으면(비복원추출) 항아리를 알아도 독립이 아니고, 다음이 흑일 확률도 <span class="math inline">\(\frac35\)</span> 다. 다시 넣거나 항아리가 무한히 크면(B 의 증명 (나)에서 <span class="math inline">\(N\to\infty\)</span>) 독립이 된다. 이것은 비유이지 증명이 아니다. 정리가 말하는 것은 확률이 같다는 것까지다.</p>
-<p><code>-</code> 폴리아 항아리와 견주면 놀라운 일이 보인다. 폴리아 항아리는 흑 1 · 백 1 에서 시작해, 공을 꺼내 색을 적고 그 공과 <strong>같은 색 공을 하나 더</strong> 넣어 돌려놓는다.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
-<p><code>-</code> 이 항아리에서 <span class="math inline">\(n\)</span> 번 가운데 흑이 <span class="math inline">\(k\)</span> 번인 한 배열의 확률은, 분모가 매번 <span class="math inline">\(2,3,\dots,n+1\)</span> 이고 분자가 흑이 나올 때마다 <span class="math inline">\(1,2,\dots,k\)</span>, 백이 나올 때마다 <span class="math inline">\(1,2,\dots,n-k\)</span> 이므로</p>
-<p><span class="math display">\[\frac{k!\,(n-k)!}{(n+1)!}\]</span></p>
-<p>이다. 순서와 상관없으니 교환가능하다.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
-<p><code>-</code> 한편 흑 비율이 <span class="math inline">\([0,1]\)</span> 에 고르게 퍼진 항아리 가운데 하나를 몰래 고르고 복원추출하면(<span class="math inline">\(\pi\)</span> 가 균등분포), 같은 배열의 확률은</p>
-<p><span class="math display">\[\int_0^1\theta^k(1-\theta)^{n-k}\,d\theta=\frac{k!\,(n-k)!}{(n+1)!}\]</span></p>
-<p>이다. 두 실험은 모든 배열에서 확률이 같다. 이를테면 다섯 번 가운데 흑 둘인 한 배열은 둘 다 <span class="math inline">\(\frac{1}{60}\)</span> 이다.</p>
-<p><code>-</code> 폴리아 항아리에는 “몰래 고르는” 단계가 없다. 꺼낸 색을 하나 더 넣는 규칙만으로, “균등분포에서 <span class="math inline">\(\theta\)</span> 를 뽑고 <span class="math inline">\(Ber(\theta)\)</span> 를 독립으로 던진” 수열과 확률로 구별되지 않는 수열이 나온다. B 의 정리로 보면 당연하다. 폴리아 수열은 교환가능하니 어떤 <span class="math inline">\(\pi\)</span> 의 혼합이어야 하고, 계산해 보면 그 <span class="math inline">\(\pi\)</span> 가 균등분포다. 끝없이 꺼냈을 때 흑의 비율 <span class="math inline">\(Y\)</span> 가 균등분포라는 것이 그 <span class="math inline">\(\pi\)</span> 다.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
-<p><code>-</code> 배우는 모습도 같다. 폴리아 항아리에서 <span class="math inline">\(n\)</span> 번 가운데 흑이 <span class="math inline">\(k\)</span> 번이면 항아리에는 흑 <span class="math inline">\(k+1\)</span> · 백 <span class="math inline">\(n-k+1\)</span> 이 있으니, 다음이 흑일 확률은 <span class="math inline">\(\frac{k+1}{n+2}\)</span> 이다. F 에서 볼 균등 사전의 값(라플라스의 규칙)과 같다. 창고 그림에서는 “어느 항아리인지” 를 고쳐 가며 배우고, 폴리아 그림에서는 항아리 자체가 바뀌며 같은 배움이 일어난다.</p>
-<p><code>-</code> 그렇다고 교환가능성이 iid 를 뜻하지는 않는다. 끝없는 수열이면 언제나 “<span class="math inline">\(Y\)</span> 가 주어지면 iid” 이지만, <span class="math inline">\(Y\)</span> 가 주어지지 않으면 보통 iid 가 아니다. B 의 정리를 <span class="math inline">\(n=1\)</span>, <span class="math inline">\(n=2\)</span> 에 쓰면</p>
+<li><span class="math inline">\(\Theta\sim\pi\)</span></li>
+<li><span class="math inline">\(X_1,X_2\mid\Theta=\theta\overset{i.i.d.}{\sim}Ber(\theta)\)</span></li>
+</ul></li>
+</ol>
+<p>(풀이)</p>
+<p>Step1. 첫 공이 흑이면 남은 공은 백뿐이고, 첫 공이 백이면 남은 공은 흑뿐이다.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="attachments/261206-몽상가-14wk2-예제9-델타마이너스1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:35.0%"></p>
+</figure>
+</div>
+<p><span class="math inline">\(P(X_1=1,X_2=0)=P(X_1=0,X_2=1)=\frac12\)</span> 이고 <span class="math inline">\(P(X_1=1,X_2=1)=P(X_1=0,X_2=0)=0\)</span> 이다. 1 의 개수가 같은 배열 <span class="math inline">\((1,0)\)</span> 과 <span class="math inline">\((0,1)\)</span> 의 확률이 같으므로 교환가능하다.</p>
+<p>Step2. 이런 <span class="math inline">\(\pi\)</span> 가 있다고 하자. <span class="math inline">\(\Theta=\theta\)</span> 가 주어지면 <span class="math inline">\(X_1,X_2\)</span> 는 독립인 <span class="math inline">\(Ber(\theta)\)</span> 이므로</p>
 <p><span class="math display">\[
 \begin{aligned}
-\mathrm{Cov}(X_1,X_2)&amp;=P(X_1=1,X_2=1)-P(X_1=1)P(X_2=1)\\
-&amp;=E(Y^2)-\big(E(Y)\big)^2 \quad (\because\ \text{B 의 정리})\\
-&amp;=\mathrm{Var}(Y)
+P(X_1=1,X_2=1\mid\Theta=\theta)&amp;=\theta^2\\
+P(X_1=0,X_2=0\mid\Theta=\theta)&amp;=(1-\theta)^2
 \end{aligned}
 \]</span></p>
-<p>이다. 그래서 <span class="math inline">\(X_1,X_2,\dots\)</span> 가 그냥 iid 인 것은 <span class="math inline">\(\mathrm{Var}(Y)=0\)</span>, 곧 <span class="math inline">\(Y\)</span> 가 한 값 <span class="math inline">\(\theta\)</span> 로 정해진 경우(<span class="math inline">\(\pi\)</span> 가 한 점)뿐이다. 위의 두 항아리는 <span class="math inline">\(\mathrm{Var}(Y)=\frac{9}{100}\)</span>, 균등한 <span class="math inline">\(\pi\)</span> 는 <span class="math inline">\(\mathrm{Var}(Y)=\frac1{12}\)</span> 라서 iid 가 아니다. 거꾸로 iid 이면 언제나 교환가능하다.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
-<p><code>-</code> “<span class="math inline">\(Y\)</span> 가 주어지면” 은 꼬리 시그마필드로 말할 수 있다. <span class="math inline">\(Y_N\)</span> 은 사실 확률 1 로 어떤 확률변수로 수렴하고,<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> 그 극한은 앞쪽 유한 개의 값을 바꾸거나 순서를 섞어도 바뀌지 않는다. 곧 꼬리 시그마필드로 정해진다. 그래서 교재들은 정리를 “꼬리(또는 교환가능) 시그마필드가 주어지면 iid” 로 쓴다.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
-<p><code>-</code> 유한한 수열에는 꼬리가 없다. 순서와 상관없이 쓸 수 있는 정보는 1 의 개수 <span class="math inline">\(K_n\)</span> 뿐이고, <span class="math inline">\(K_n\)</span> 이 주어지면 B 의 (가) 처럼 비복원추출이 되어 독립이 아니다. 이를테면 공 5 개 가운데 1 이 2 개인 항아리에서 비복원추출하면 <span class="math inline">\(\mathrm{Cov}(X_1,X_2)=-\frac{3}{50}&lt;0\)</span> 이라 <span class="math inline">\(\mathrm{Var}(Y)\ge0\)</span> 과 맞지 않는다. 곧 iid 의 혼합으로 쓸 수 없다.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
-<p><code>-</code> iid 이면 교환가능 시그마필드(꼬리 시그마필드를 품는다)의 사건은 확률이 0 아니면 1 이다(Hewitt–Savage 0-1 법칙).<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> 그래서 교환가능 수열이 그냥 iid 인 것은 꼬리가 자명한 경우, 곧 <span class="math inline">\(Y\)</span> 가 한 값인 경우이고, 위의 <span class="math inline">\(\mathrm{Var}(Y)=0\)</span> 과 같은 말이다.</p>
-<blockquote class="blockquote">
-<p>This result is useful for people concerned about the foundations of statistics (see Section 3.7 of Savage (1972)), since from the palatable assumption of symmetry one gets the powerful conclusion that the sequence is a mixture of i.i.d. sequences.</p>
-<p>— Durrett (2019), p.255</p>
-</blockquote>
-<p>(이 결과는 통계의 기초를 생각하는 사람들에게 쓸모가 있다. 받아들이기 쉬운 대칭 가정에서, 그 수열이 iid 수열들의 혼합이라는 강한 결론을 얻기 때문이다.)</p>
-<p><code>-</code> Kallenberg 도 불변성(대칭) 가정만으로 독립이 따라 나온다는 것이 “꽤 놀랍다”고 쓴다.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+<p>이고, 이것을 <span class="math inline">\(\Theta\)</span> 의 분포로 평균하면</p>
+<p><span class="math display">\[P(X_1=1,X_2=1)=E(\Theta^2),\qquad P(X_1=0,X_2=0)=E\big((1-\Theta)^2\big)\]</span></p>
+<p>이다. 그런데 Step1 에서 두 확률은 모두 <span class="math inline">\(0\)</span> 이다.</p>
+<ul>
+<li><span class="math inline">\(E(\Theta^2)=0\)</span>: <span class="math inline">\(\Theta^2\ge0\)</span> 이므로 평균이 <span class="math inline">\(0\)</span> 이려면 <span class="math inline">\(\Theta\)</span> 가 늘 <span class="math inline">\(0\)</span> 이어야 한다.</li>
+<li><span class="math inline">\(E\big((1-\Theta)^2\big)=0\)</span>: 같은 까닭으로 <span class="math inline">\(\Theta\)</span> 가 늘 <span class="math inline">\(1\)</span> 이어야 한다.</li>
+</ul>
+<p><span class="math inline">\(\Theta\)</span> 가 늘 <span class="math inline">\(0\)</span> 이면서 늘 <span class="math inline">\(1\)</span> 일 수는 없으므로 모순이다. 따라서 그런 <span class="math inline">\(\pi\)</span> 는 없다.</p>
+<p><code>#</code></p>
+<p><code>-</code> <span class="math inline">\(X_1,X_2\)</span> 는 교환가능하지만, 공이 두 개뿐이라 셋째를 꺼낼 수 없다. 곧 끝없이 이어지는 <span class="math inline">\(X_1,X_2,\dots\)</span> 가 아니다. 이처럼 끝이 있으면 교환가능해도 “<span class="math inline">\(\Theta\)</span> 를 뽑고 <span class="math inline">\(Ber(\theta)\)</span> 를 독립으로 던진 것” 으로 못 쓸 수 있다. 그래서 드 피네티의 정리는 <span class="math inline">\(X_1,\dots,X_n\)</span> 이 아니라 <span class="math inline">\(X_1,X_2,\dots\)</span> 가 교환가능하다는 조건을 둔다.</p>
 </section>
-<section id="d.-의미-2-사전분포가-반드시-있다-베이지안이-될-수밖에-없다" class="level2">
-<h2 class="anchored" data-anchor-id="d.-의미-2-사전분포가-반드시-있다-베이지안이-될-수밖에-없다">D. 의미 2: 사전분포가 반드시 있다 — 베이지안이 될 수밖에 없다</h2>
-<p><code>-</code> B 의 정리 오른쪽에는 <span class="math inline">\(Y\sim\pi\)</span> 가 있다. 교환가능하다고 판단하면 사전분포 <span class="math inline">\(\pi\)</span> 가 반드시 있다.</p>
+<section id="d.-의미" class="level2">
+<h2 class="anchored" data-anchor-id="d.-의미">D. 의미</h2>
+<section id="의미1-사전분포는-도깨비-셋팅이-아님" class="level3">
+<h3 class="anchored" data-anchor-id="의미1-사전분포는-도깨비-셋팅이-아님">&lt;의미1: 사전분포는 도깨비 셋팅이 아님&gt;</h3>
+<p><code>-</code> 흔히 빈도주의가 하는 셋팅은 아래와 같다.</p>
+<p><span class="math display">\[X_1,X_2,\dots \overset{i.i.d.}{\sim} P_\theta \qquad \cdots(\star)\]</span></p>
+<p>그러면서 <span class="math inline">\(\theta\)</span> 는 랜덤이 아니라고 주장하며 베이지안 셋팅을 이상하게 몰아간다. 그런데 이것은 모순이다. <span class="math inline">\(X_1,X_2,\dots\)</span> 를 끝없이 iid 로 가정하는 순간 교환가능을 가정하는 것이고, 드 피네티의 정리에 따라 이는 베이지안셋팅을 인정하는 꼴이다. 즉 <span class="math inline">\((\star)\)</span> 를 가정하면서 “사전분포는 없다”고 주장하는 것은 수학적으로 앞뒤가 맞지 않는다.</p>
+<p><code>-</code> 피셔식 <span class="math inline">\(진실의세계(\theta)\Rightarrow 데이터의세계(x_1,x_2,\cdots)\)</span>가 진짜이고 사전분포를 사용하는 베이지안 셋팅을 가짜라고 주장하기 위해서는 <span class="math inline">\(i.i.d.\)</span> 가정을 포기해야 한다. (그런데 못하겠지? <span class="math inline">\(i.i.d.\)</span>는 빈도주의의 핵심 가정이니까) 그걸 포기하지 못한다면 결국 진짜와 구분할 수 없는 가짜를, 그러니까 사실 가짜라고 부를 수 없는 존재를 인정하는 셈이다.</p>
+<p><code>-</code> 결국 베이지안이 주장하는 사전분포는 그냥 “생각해보니까 이런것도 가능하지 않어?”라고 불쑥튀어나온 도깨비 셋팅이 아니다. 교환가능성에서 자연스럽게 따라오는 논리구조이다. 이미 <span class="math display">\[교환가능 \Rightarrow 사전분포존재\]</span> 인 상황이므로 사전분포를 거부하는것은 교환가능성을 거부하는것이 되어버린다. 즉 교환가능성은 받아들이지만 사전분포존재를 받아들이지 못한다는것은 어처구니 없는 일이 된다. (마치 <span class="math inline">\(x=2\)</span>임은 인정하지만 <span class="math inline">\(x^2=4\)</span>임은 인정할수 없다. 이런거죠)</p>
+<p><code>-</code> 베르나르도(발렌시아 대학교의 통계학자)는 1997년 한 대담에서 드 피네티의 정리 같은 표현 정리를 “사전분포가 존재한다”는 것을 증명한 결과로 본다. 그래서 흔히 하는 “사전분포는 없다”는 말은 수학적 오류이고, 수학적으로 앞뒤가 맞으려면 베이지안이어야 한다고 말한다.</p>
 <blockquote class="blockquote">
 <p>These are proven existence results; they imply that the common sentence ‘a prior does not exist’ is a mathematical fallacy: for mathematical consistency one must be a Bayesian.</p>
-<p>— Bernardo, Irony &amp; Singpurwalla (1997), p.161</p>
+<p>— Bernardo, in Irony &amp; Singpurwalla (1997), p.161</p>
 </blockquote>
-<p>(이것들은 증명된 존재 결과다. 흔히 하는 “사전분포는 없다”는 말이 수학적 오류라는 뜻이다. 수학적으로 앞뒤가 맞으려면 베이지안이어야 한다.)</p>
-<p><code>-</code> Murphy 는 “사전분포는 어디서 오나?” 에 대한 답으로 이 정리를 놓고, 베이지안 접근은 교환가능성에서 저절로 나온다고 쓴다.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></p>
+<p><code>-</code> Murphy 는 “사전분포는 어디서 오나?” 에 대한 답으로 이 정리를 놓고, 베이지안 접근은 교환가능성에서 저절로 나온다고 쓴다.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 </section>
-<section id="e.-의미-3-모수의-정체가-바뀐다" class="level2">
-<h2 class="anchored" data-anchor-id="e.-의미-3-모수의-정체가-바뀐다">E. 의미 3: 모수의 정체가 바뀐다</h2>
-<p><code>-</code> B 의 정리의 식을 다시 보자.</p>
-<p><span class="math display">\[P(X_1=x_1,\dots,X_n=x_n)=E\big(Y^k(1-Y)^{n-k}\big),\qquad k=x_1+\cdots+x_n\]</span></p>
-<p><code>-</code> 이 <span class="math inline">\(Y\)</span> 는 무엇일까? <span class="math inline">\(Y\)</span> 가 어떤 값 <span class="math inline">\(\theta\)</span> 로 주어졌다고 하면, 기댓값 안은 <span class="math inline">\(\theta^k(1-\theta)^{n-k}\)</span> 가 된다. <span class="math inline">\(Ber(\theta)\)</span> 를 <span class="math inline">\(n\)</span> 번 독립으로 던진 확률이다. 세타다! 그러니 오른쪽은 아래 모형의 확률과 같다.</p>
+<section id="의미-2-모수의-해석이-바뀐다" class="level3">
+<h3 class="anchored" data-anchor-id="의미-2-모수의-해석이-바뀐다">&lt;의미 2: 모수의 해석이 바뀐다&gt;</h3>
+<p><code>-</code> <span class="math inline">\(X_1,X_2, \cdots \overset{i.i.d.}{\sim} Ber(\theta)\)</span>에서 <span class="math inline">\(\theta\)</span> 를 “정해졌지만 모르는 값” 이라고 한다. 도데체 “정해졌지만 모르는 값”이라는게 무슨 뜻인가? (철학이야? 아니면 뭐 <span class="math inline">\(\theta\)</span>는 유니콘 같은건가?)</p>
+<p><code>-</code> 드 피네티식으로 이해하는게 더 깔끔하다.</p>
 <ol type="1">
-<li><span class="math inline">\(Y\sim\pi\)</span> — 사전분포</li>
-<li><span class="math inline">\(X_1,X_2,\dots\mid Y=\theta\overset{i.i.d.}{\sim}Ber(\theta)\)</span> — 모형</li>
+<li><span class="math inline">\(Y_n=\frac{X_1+\cdots+X_n}{n}\)</span> 은 상대빈도를 의미하는 확률변수.</li>
+<li><span class="math inline">\(\Theta\)</span> 는 상대빈도의 극한을 의미하는 확률변수 (<span class="math inline">\(n\)</span> 을 무한으로 보내면 <span class="math inline">\(Y_n\)</span> 은 <span class="math inline">\(\Theta\)</span> 로 간다. 곧 <span class="math inline">\(Y_n\overset{d}{\to}\Theta\)</span>. 다시 말해 (가상으로) 끝없이 뽑았을 때 1 이 나온 비율이 <span class="math inline">\(\Theta\)</span> 임.)</li>
+<li><span class="math inline">\(P(\Theta=\theta)\)</span>는 상대빈도의 극한을 의미하는 확률변수가 <span class="math inline">\(\theta\)</span>로 실현될 확률 (주관적인 믿음의 정도)을 의미한다.</li>
 </ol>
-<p><code>-</code> 바깥의 <span class="math inline">\(E\)</span> 는 1 이 맡는다. <span class="math inline">\(\theta\)</span> 를 <span class="math inline">\(\pi\)</span> 에서 뽑으므로, 오른쪽은 <span class="math inline">\(\theta\)</span> 마다의 확률 <span class="math inline">\(\theta^k(1-\theta)^{n-k}\)</span> 를 <span class="math inline">\(\pi\)</span> 의 무게로 평균한 것이다. <span class="math inline">\(\pi\)</span> 가 밀도 <span class="math inline">\(\pi(\theta)\)</span> 를 가지면</p>
-<p><span class="math display">\[E\big(Y^k(1-Y)^{n-k}\big)=\int_0^1\theta^k(1-\theta)^{n-k}\,\pi(\theta)\,d\theta\]</span></p>
-<p>이다. 곧 <span class="math inline">\(\theta\)</span> 를 모를 때 이 자료가 나올 확률이고, 사후분포를 구할 때 나누는 정규화상수다.</p>
-<p><code>-</code> 보통 <span class="math inline">\(X\sim Ber(\theta)\)</span> 에서 <span class="math inline">\(\theta\)</span> 를 “정해졌지만 모르는 값” 이라고 한다. 드 피네티는 찌그러진 동전의 “모르는 확률” 은 정의할 수 없다고 보았다. 그래서 “일정하지만 모르는 확률을 갖는 독립 사건” 이라는 말을 “동등한(교환가능한) 사건” 으로 바꾸자고 했다.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a></p>
-<p><code>-</code> 그 자리에 들어가는 것이 B 의 <span class="math inline">\(Y\)</span>, 곧 처음 <span class="math inline">\(N\)</span> 번 빈도의 극한이다. 모수 <span class="math inline">\(\theta\)</span> 는 <span class="math inline">\(Y\)</span> 가 갖는 값이고, 사전분포 <span class="math inline">\(\pi\)</span> 는 그 극한 빈도에 대한 믿음이다.</p>
 <blockquote class="blockquote">
-<p>In the binary case, the prior p(θ) encodes beliefs about the limiting frequency</p>
-<p>— Sosa, Martínez &amp; Cruz-Reyes (2025), p.41</p>
+<p><span class="math inline">\(\Theta\)</span>와 <span class="math inline">\(\theta\)</span>를 모두 상대빈도의 극한이라 표현하는 대신, (조금 길더라도) <span class="math inline">\(\Theta\)</span>는 상대빈도의 극한을 의미하는 확률변수, <span class="math inline">\(\theta\)</span>는 상대빈도의 극한을 의미하는 확률변수의 실현치 라고 이름붙임.</p>
 </blockquote>
-<p>(0·1 자료에서 사전분포 p(θ) 는 극한 빈도에 대한 믿음을 담는다.)</p>
+<p><code>-</code> 정리하면:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 66%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">기호</th>
+<th style="text-align: left;">설명</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(Y_n\)</span></td>
+<td style="text-align: left;">상대빈도를 의미하는 확률변수</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\Theta\)</span></td>
+<td style="text-align: left;">상대빈도의 극한을 의미하는 확률변수</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(P(\Theta=\theta)\)</span></td>
+<td style="text-align: left;">상대빈도의 극한이 <span class="math inline">\(\theta\)</span> 라고 믿는 주관적 믿음의 정도</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\theta\)</span></td>
+<td style="text-align: left;">상대빈도의 극한을 어떤 주관적 믿음에 따라 실현시킨 값</td>
+</tr>
+</tbody>
+</table>
+<p><code>-</code> 결국 드 피네티의 정리는 “상대빈도의 극한을 특별한 주관적 믿음에 따라 실현시킨 값이 <span class="math inline">\(\theta\)</span>이다” 라고 해석할 수 있게 해 준다.</p>
+<p><code>-</code> 의미1,2를 요약하면 드 피네티는 “알수 없지만 일정한 값인 확률 <span class="math inline">\(p\)</span> 를 갖는 독립인 사건들” 이라는 흐리멍텅한 정의대신에 “교환가능한 사건들” 이라는 명확한 정의를 사용해야 한다고 주장한 셈.</p>
 </section>
-<section id="f.-의미-4-빈도로-배우는-것귀납이-정당해진다" class="level2">
-<h2 class="anchored" data-anchor-id="f.-의미-4-빈도로-배우는-것귀납이-정당해진다">F. 의미 4: 빈도로 배우는 것(귀납)이 정당해진다</h2>
-<p><code>-</code> 처음 <span class="math inline">\(n\)</span> 개 가운데 1 이 <span class="math inline">\(k\)</span> 개였을 때 다음이 1 일 확률은</p>
-<p><span class="math display">\[
-\begin{aligned}
-P(X_{n+1}=1\mid X_1=x_1,\dots,X_n=x_n)&amp;=\frac{E\big(Y^{k+1}(1-Y)^{n-k}\big)}{E\big(Y^{k}(1-Y)^{n-k}\big)}\\
-&amp;=E(Y\mid X_1=x_1,\dots,X_n=x_n)
-\end{aligned}
-\]</span></p>
-<p>이다. <span class="math inline">\(\pi\)</span> 가 균등분포면 <span class="math inline">\(\frac{k+1}{n+2}\)</span> 이다.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> 지난 빈도에 따라 다음 확률이 움직이는 것이 조건부확률만으로 나온다.</p>
-<blockquote class="blockquote">
-<p>… it is exchangeability which presides over inductive reasoning …</p>
-<p>— Cifarelli &amp; Regazzini (1996), p.275</p>
-</blockquote>
-<p>(… 귀납 추론을 이끄는 것은 교환가능성이다 …)</p>
 </section>
 </section>
 <section id="참고문헌" class="level1">
 <h1>참고문헌</h1>
 <ul>
-<li>Cifarelli, D. M., &amp; Regazzini, E. (1996). De Finetti’s contribution to probability and statistics. <em>Statistical Science</em>, 11(4), 253–282. — p.&nbsp;275.</li>
-<li>de Finetti, B. (1937). La prévision: ses lois logiques, ses sources subjectives. <em>Annales de l’Institut Henri Poincaré</em>, 7(1), 1–68. — pp.&nbsp;49–50, 53. <a href="https://www.numdam.org/item/AIHP_1937__7_1_1_0.pdf">원문</a></li>
-<li>Durrett, R. (2019). <em>Probability: Theory and Examples</em> (5th ed.). Cambridge University Press. — pp.&nbsp;82, 226–227, 253–255.</li>
-<li>Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A., &amp; Rubin, D. B. (2013). <em>Bayesian Data Analysis</em> (3rd ed.). CRC Press. — p.&nbsp;105.</li>
+<li>de Finetti, B. (1937). La prévision: ses lois logiques, ses sources subjectives. <em>Annales de l’Institut Henri Poincaré</em>, 7(1), 1–68. <a href="https://www.numdam.org/item/AIHP_1937__7_1_1_0.pdf">원문</a></li>
+<li>Eggenberger, F., &amp; Pólya, G. (1923). Über die Statistik verketteter Vorgänge. <em>Zeitschrift für Angewandte Mathematik und Mechanik</em>, 3, 279–289. (Pólya (1930) p.&nbsp;136 에서 재인용)</li>
 <li>Irony, T. Z., &amp; Singpurwalla, N. D. (1997). Non-informative priors do not exist: A dialogue with José M. Bernardo. <em>Journal of Statistical Planning and Inference</em>, 65, 159–189. — p.&nbsp;161.</li>
-<li>Kallenberg, O. (2021). <em>Foundations of Modern Probability</em> (3rd ed.). Springer. — p.&nbsp;611.</li>
-<li>Kirsch, W. (2018). An elementary proof of de Finetti’s theorem. arXiv:1809.00882. — p.&nbsp;1.</li>
-<li>Klenke, A. (2014). <em>Probability Theory: A Comprehensive Course</em> (2nd ed.). Springer. — 정리 12.24, p.&nbsp;239 · 예 12.29, pp.&nbsp;242–243.</li>
 <li>Murphy, K. P. (2023). <em>Probabilistic Machine Learning: Advanced Topics</em>. MIT Press. — p.&nbsp;72.</li>
-<li>Sosa, J., Martínez, C. A., &amp; Cruz-Reyes, D. (2025). The Bayesian way: Uncertainty, learning, and statistical reasoning. arXiv:2512.05883. — p.&nbsp;41.</li>
+<li>Pólya, G. (1930). Sur quelques points de la théorie des probabilités. <em>Annales de l’Institut Henri Poincaré</em>, 1(2), 117–161. — pp.&nbsp;134–136. <a href="https://www.numdam.org/item/AIHP_1930__1_2_117_0">원문</a></li>
 </ul>
 
 
@@ -583,18 +882,7 @@ P(X_{n+1}=1\mid X_1=x_1,\dots,X_n=x_n)&amp;=\frac{E\big(Y^{k+1}(1-Y)^{n-k}\big)}
 <div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
 
 <ol>
-<li id="fn1"><p>Durrett (2019), pp.226–227; Klenke (2014), 예 12.29, pp.242–243.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>Klenke (2014), p.243: “The right-hand side depends on sn only and not on the order of the x1, …, xn. Hence (Xn) is exchangeable.”<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>Durrett (2019), p.227: “X∞ has a uniform distribution on (0,1)”; Klenke (2014), p.243: “(Xn) is i.i.d. BerZ-distributed given Z”.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p>Kirsch (2018), p.1: “Obviously, independent, identically distributed random variables are exchangeable, but there are many more examples.”<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn5"><p>Durrett (2019), p.253 의 식 (4.7.2).<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn6"><p>Klenke (2014), 정리 12.24, p.239: “(Xn) is exchangeable if and only if there exists a σ-algebra A ⊂ F such that (Xn) is i.i.d. given A. In this case, A can be chosen to equal the exchangeable σ-algebra E or the tail-σ-algebra T.” Durrett (2019), 정리 4.7.9, p.253 도 같다.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn7"><p>Gelman et al.&nbsp;(2013), p.105: “The theorem does not hold when J is finite.”<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn8"><p>Durrett (2019), 정리 2.5.4, p.82.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn9"><p>Kallenberg (2021), p.611: “It is then quite remarkable that, under special circumstances, the independence follows from the invariance assumption alone.”<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn10"><p>Murphy (2023), p.72: “Thus the Bayesian approach follows automatically from exchangeability.”<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn11"><p>de Finetti (1937), pp.49–50.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn12"><p>de Finetti (1937), p.53. 라플라스의 규칙이다.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>Murphy (2023), p.72: “Thus the Bayesian approach follows automatically from exchangeability.”<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section></div></main> <!-- /main -->
 <style>
