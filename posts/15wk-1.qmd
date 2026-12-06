@@ -1,0 +1,126 @@
+---
+title: "**15wk-1**: 베이지안의 역사 (4)"
+author: 최규빈
+date: "12/09/2026"
+draft: false
+format:
+  html:
+    header-includes: |
+      <style>
+      table { width: auto !important; margin-left: auto !important; margin-right: auto !important; }
+      /* 좁은 화면(휴대폰)에서는 표만 옆으로 밀리게 — 쪽 전체가 넘치지 않게 */
+      @media (max-width: 600px) { main table { display: block; overflow-x: auto; } }
+      </style>
+---
+
+# 1. 강의영상
+
+# 2. 척도에 안 매이는 규칙: 제프리스 사전분포
+
+`-` 13wk-1 예제1 에서 동전을 3번 던져 $1,\ 1,\ 0$ 을 얻었다. “아무것도 모른다” 를 어느 모수에서 평평한 사전분포로 쓰느냐에 따라 $\theta$ 의 사후분포가 달라졌다.
+
+| 평평한 사전분포를 준 모수 | $\theta$ 의 사후분포 |
+|---|---|
+| (1) $\theta$ | $Beta(3,2)$ |
+| (2) $\eta=1-\theta$ | $Beta(3,2)$ |
+| (3) $\eta=\sqrt{\theta}$ | $Beta(\frac52,2)$ |
+| (4) $\eta$ ($\sin\eta=2\theta-1$) | $Beta(\frac52,\frac32)$ |
+
+<!-- colwidths: 26 16 -->
+
+`-` 척도를 바꿔도 같은 답을 주는 규칙은 없을까? 제프리스는 어떤 척도에서 규칙을 쓰든 같은 사전분포가 나와야 한다는 원칙을 세우고, 피셔 정보량으로 사전분포를 정하는 규칙을 냈다(Gelman et al., 2013, p. 52).
+
+$$\pi(\theta)\propto\sqrt{I(\theta)},\qquad I(\theta)=E\left[\left(\frac{d}{d\theta}\log f(X\mid\theta)\right)^2\,\middle|\,\theta\right]$$
+
+`-` $I(\theta)$ 를 피셔 정보량이라 한다. 자료 하나 $X$ 의 로그가능도를 $\theta$ 로 미분한 것을 제곱해서 $X$ 에 대해 평균한 것이다. 두 번 미분한 것의 평균에 음수를 붙인 $-E\left[\frac{d^2}{d\theta^2}\log f(X\mid\theta)\,\middle|\,\theta\right]$ 와 같은 값이다(Gelman et al., 2013, p. 52, 식 (2.20)).
+
+`# 예제1` -- 베르누이의 제프리스 사전분포
+
+$X\mid\theta\sim Ber(\theta)$ 이다.
+
+`(1)` 피셔 정보량 $I(\theta)$ 와 $\theta$ 척도의 제프리스 사전분포를 구하라.
+
+(풀이)
+
+$\log f(x\mid\theta)=x\log\theta+(1-x)\log(1-\theta)$ 를 $\theta$ 로 미분하면 $x=1$ 일 때 $\frac1\theta$, $x=0$ 일 때 $-\frac{1}{1-\theta}$ 이다. $x=1$ 의 확률이 $\theta$ 이므로
+
+$$I(\theta)=\theta\Big(\frac1\theta\Big)^2+(1-\theta)\Big(\frac{1}{1-\theta}\Big)^2=\frac1\theta+\frac{1}{1-\theta}=\frac{1}{\theta(1-\theta)}$$
+
+이고, 제프리스 사전분포는 $\pi(\theta)\propto\theta^{-\frac12}(1-\theta)^{-\frac12}$, 곧 $Beta(\frac12,\frac12)$ 이다(Gelman et al., 2013, p. 53).
+
+`(2)` $\eta=1-\theta$ 척도에서 피셔 정보량 $I(\eta)$ 와 제프리스 사전분포를 구하고, $\theta$ 의 사전분포로 옮겨라.
+
+(풀이)
+
+$\frac{d}{d\eta}\log f=\frac{d}{d\theta}\log f\cdot\frac{d\theta}{d\eta}$ 이므로 $I(\eta)=I(\theta)\left(\frac{d\theta}{d\eta}\right)^2$ 이다. $\theta=1-\eta$ 에서 $\frac{d\theta}{d\eta}=-1$ 이므로
+
+$$I(\eta)=\frac{1}{\theta(1-\theta)}\cdot(-1)^2=\frac{1}{\eta(1-\eta)}$$
+
+이고 제프리스 사전분포는 $\pi(\eta)\propto\eta^{-\frac12}(1-\eta)^{-\frac12}$ 이다. 이것을 $\theta$ 로 옮기면
+
+$$\pi(\theta)=\pi(\eta)\left|\frac{d\eta}{d\theta}\right|\propto(1-\theta)^{-\frac12}\theta^{-\frac12}\cdot1$$
+
+로, (1) 과 같은 $Beta(\frac12,\frac12)$ 다.
+
+`(3)` $\eta=\sqrt{\theta}$ 척도에서 피셔 정보량 $I(\eta)$ 와 제프리스 사전분포를 구하고, $\theta$ 의 사전분포로 옮겨라.
+
+(풀이)
+
+$\theta=\eta^2$ 에서 $\frac{d\theta}{d\eta}=2\eta$ 이므로
+
+$$I(\eta)=I(\theta)\left(\frac{d\theta}{d\eta}\right)^2=\frac{1}{\eta^2(1-\eta^2)}\cdot(2\eta)^2=\frac{4}{1-\eta^2}$$
+
+이고 제프리스 사전분포는 $\pi(\eta)\propto\frac{1}{\sqrt{1-\eta^2}}$ 이다. 이것을 $\theta$ 로 옮기면 $\left|\frac{d\eta}{d\theta}\right|=\frac{1}{2\sqrt{\theta}}$ 이므로
+
+$$\pi(\theta)=\pi(\eta)\left|\frac{d\eta}{d\theta}\right|\propto\frac{1}{\sqrt{1-\theta}}\cdot\frac{1}{2\sqrt{\theta}}\propto\theta^{-\frac12}(1-\theta)^{-\frac12}$$
+
+로, 다시 $Beta(\frac12,\frac12)$ 다.
+
+`(4)` $\sin\eta=2\theta-1$ (단, $-\pi/2\leq\eta\leq\pi/2$) 을 만족하는 $\eta$ 척도에서 피셔 정보량 $I(\eta)$ 와 제프리스 사전분포를 구하고, $\theta$ 의 사전분포로 옮겨라.
+
+(풀이)
+
+$\theta=\frac{1+\sin\eta}{2}$ 에서 $\frac{d\theta}{d\eta}=\frac{\cos\eta}{2}$ 이고 $\theta(1-\theta)=\frac{(1+\sin\eta)(1-\sin\eta)}{4}=\frac{\cos^2\eta}{4}$ 이므로
+
+$$I(\eta)=I(\theta)\left(\frac{d\theta}{d\eta}\right)^2=\frac{4}{\cos^2\eta}\cdot\frac{\cos^2\eta}{4}=1$$
+
+이다. 제프리스 사전분포는 $\pi(\eta)\propto1$, 곧 $\eta$ 에서 평평한 사전분포다. 이것을 $\theta$ 로 옮기면 $\left|\frac{d\eta}{d\theta}\right|=\frac{1}{\sqrt{\theta(1-\theta)}}$ (13wk-1 예제1 (4)) 이므로
+
+$$\pi(\theta)\propto\frac{1}{\sqrt{\theta(1-\theta)}}=\theta^{-\frac12}(1-\theta)^{-\frac12}$$
+
+로, 역시 $Beta(\frac12,\frac12)$ 다.
+
+`-` 어느 척도에서 시작해도 같은 사전분포에 닿는다. 피셔 정보량은 척도를 바꿀 때 $I(\eta)=I(\theta)\left(\frac{d\theta}{d\eta}\right)^2$, 곧 $\sqrt{I(\eta)}=\sqrt{I(\theta)}\left|\frac{d\theta}{d\eta}\right|$ 로 옮겨지는데, 이것이 밀도를 옮기는 규칙 $\pi(\eta)=\pi(\theta)\left|\frac{d\theta}{d\eta}\right|$ 와 같은 꼴이기 때문이다(Gelman et al., 2013, pp. 52–53). 그래서 $\theta$ 에서 $\sqrt{I(\theta)}$ 로 정한 사전분포를 $\eta$ 로 옮긴 것과, $\eta$ 에서 바로 $\sqrt{I(\eta)}$ 로 정한 사전분포가 같다.
+
+`-` 피셔가 “앞에서 얻은 것과 일관되지 않는 결과” 라며 든 13wk-1 예제1 (4) 의 사전분포, 곧 $\eta$ ($\sin\eta=2\theta-1$) 에서 평평한 사전분포가 바로 베르누이의 제프리스 사전분포다(Fisher, 1922, pp. 324–325). 이 척도에서는 피셔 정보량이 1 로 일정해서 $\sqrt{I(\eta)}$ 가 평평하기 때문이다.
+
+`# 예제2` -- 13wk-1 예제1 다시 보기
+
+1이 나올 확률이 $\theta$ 인 동전을 3번 던져서 $1,\ 1,\ 0$ 을 얻었다. 13wk-1 예제1 의 네 척도 $\theta$, $\eta=1-\theta$, $\eta=\sqrt{\theta}$, $\eta$ ($\sin\eta=2\theta-1$) 에서 이번에는 평평한 사전분포 대신 제프리스 사전분포를 준다. 각각 $\theta$ 의 사후분포를 구하라.
+
+(풀이)
+
+예제1 에서 네 척도의 제프리스 사전분포는 $\theta$ 로 옮기면 모두 $Beta(\frac12,\frac12)$ 였다. 사전분포가 $Beta(a,b)$ 이면 사후분포는 $Beta\big(a+\sum x_i,\ b+n-\sum x_i\big)$ 이므로(11wk-2), $n=3$, $\sum x_i=2$ 에서
+
+$$\theta\mid\text{data}\sim Beta\Big(\frac12+2,\ \frac12+3-2\Big)=Beta\Big(\frac52,\frac32\Big)$$
+
+이다. 네 척도 모두 같다.
+
+`-` 정리하면 같은 동전($1,\ 1,\ 0$)에서 사전분포를 고르는 규칙에 따라 $\theta$ 의 사후분포가 아래처럼 갈린다.
+
+| 사전분포를 고른 규칙 | $\theta$ 의 사전분포 | $\theta$ 의 사후분포 | 사후평균 |
+|---|---|---|---|
+| $\theta$ 에서 평평 | $Beta(1,1)$ | $Beta(3,2)$ | $\frac35=0.6$ |
+| $\eta=1-\theta$ 에서 평평 | $Beta(1,1)$ | $Beta(3,2)$ | $\frac35=0.6$ |
+| $\eta=\sqrt{\theta}$ 에서 평평 | $Beta(\frac12,1)$ | $Beta(\frac52,2)$ | $\frac59\approx0.556$ |
+| $\eta$ ($\sin\eta=2\theta-1$) 에서 평평 | $Beta(\frac12,\frac12)$ | $Beta(\frac52,\frac32)$ | $\frac58=0.625$ |
+| 제프리스 (네 척도 어디서 정해도) | $Beta(\frac12,\frac12)$ | $Beta(\frac52,\frac32)$ | $\frac58=0.625$ |
+
+<!-- colwidths: 30 16 16 14 -->
+
+`-` 평평한 사전분포는 어느 척도에서 평평하게 두느냐에 따라 답이 갈린다. 제프리스 사전분포는 어느 척도에서 정해도 $\theta$ 의 사후분포가 하나로 같다.
+
+# 참고문헌
+
+- Fisher, R. A. (1922). On the mathematical foundations of theoretical statistics. *Philosophical Transactions of the Royal Society of London. Series A*, 222, 309–368. — pp. 324–325.
+- Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A., & Rubin, D. B. (2013). *Bayesian Data Analysis* (3rd ed.). CRC Press. — pp. 52–53.
