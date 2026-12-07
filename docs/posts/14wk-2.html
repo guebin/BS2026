@@ -366,7 +366,11 @@ P(X_1=1,X_2=1,X_3=1)&amp;=\tfrac12\times0.2\times0.2\times0.2+\tfrac12\times0.8\
 </figure>
 </div>
 <p>어느 배열이든 확률은 <span class="math inline">\(\frac12\times0.2^k\,0.8^{3-k}+\frac12\times0.8^k\,0.2^{3-k}\)</span> 로 1 의 개수 <span class="math inline">\(k\)</span> 에만 달려 있다. 1 의 개수가 같은 배열끼리 확률이 같다. 곧 교환가능하다.</p>
-<p>그런데 어느 동전인지 모르면 독립이 아니다. <span class="math inline">\(P(X_1=1)=\frac12\times0.2+\frac12\times0.8=0.5\)</span> 인데</p>
+<p>그런데 어느 동전인지 모르면 독립이 아니다.</p>
+<ul>
+<li><span class="math inline">\(P(X_1=1)=\frac12\times0.2+\frac12\times0.8=0.5\)</span></li>
+<li><span class="math inline">\(P(X_2=1)=\frac12\times0.2+\frac12\times0.8=0.5\)</span></li>
+</ul>
 <p><span class="math display">\[P(X_1=1,X_2=1)=\frac12\times0.2^2+\frac12\times0.8^2=0.34\neq0.5\times0.5\]</span></p>
 <p>이다. 첫 번이 앞면이면 0.8 짜리 동전일 가능성이 커져서 둘째도 앞면일 확률이 커진다. 곧 독립은 아니지만 교환가능하다.</p>
 <p><code>#</code></p>
@@ -434,7 +438,7 @@ P(X_1=1,X_2=1,X_3=1)&amp;=\tfrac12\times\tfrac23\times\tfrac34=\tfrac14
 <p>1 의 개수가 같은 배열끼리 확률이 같다. 곧 교환가능하다.</p>
 <p>그런데 독립이 아니다. <span class="math inline">\(P(X_1=1)=\frac12\)</span>, <span class="math inline">\(P(X_2=1)=\frac12\times\frac23+\frac12\times\frac13=\frac12\)</span> 인데</p>
 <p><span class="math display">\[P(X_1=1,X_2=1)=\frac12\times\frac23=\frac13\neq\frac12\times\frac12\]</span></p>
-<p>이다. 첫 공이 흑이면 주머니에 흑 공이 늘어서 둘째도 흑일 확률이 커진다. 곧 독립은 아니지만 교환가능하다. (왜 독립은 아니야?)</p>
+<p>이다. 첫 공이 흑이면 주머니에 흑 공이 늘어서 둘째도 흑일 확률이 커진다. 곧 독립은 아니지만 교환가능하다.</p>
 <p><code>#</code></p>
 <p><code>-</code> 이 항아리는 에겐베르거와 폴리아가 1923년에 낸 모형으로, 폴리아의 이름을 따서 폴리아 항아리라고 부른다. (흥미롭지만 사실 베이지안과 큰 관련있는건 아님)</p>
 <ul>
