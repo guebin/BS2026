@@ -15,6 +15,8 @@ format:
 
 # 1. 강의영상
 
+{{< video https://youtu.be/playlist?list=PLWrL6q2pwj6I&si=zgRXDOnA16gc8Roy >}}
+
 # 2. 똥 치우기.. 
 
 ## A. 여러가지 켤레 (11wk-2)
