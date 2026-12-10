@@ -72,9 +72,9 @@ format:
 
 `-` 왜 $\theta=0$혹은 $\theta=1$인 경우는 판단하기 쉬운걸까? 피셔는 "정보가 많기 때문"이라 생각했던것 같다. 피셔는 이 아이디어를 발전시켜 모수의 정보량이라는 개념을 만들었다. 
 
-`-` 정보량이라는 것은 매우 흥미로운 주제이다. (통계학의 메인주제 중 하나임, 확률정도의 시간을 투자해서 공부할만하지 않나? 하는 생각이 있음) 그래서 정보량을 좀 더 자세히 살펴보는게 좋겠지만 시간관계상 이 수업에서는 정보량을 "$\theta$와 $\theta+\delta$의 차이가 느껴지는 정도" 로 정의하자. 즉 아래와 같이 정의하자.
+`-` 정보량이라는 것은 매우 흥미로운 주제이다. (통계학의 메인주제 중 하나임) 그래서 정보량을 좀 더 자세히 살펴보는게 좋겠지만 시간관계상 이 수업에서는 정보량을 "$\theta$와 $\theta+\delta$의 차이가 느껴지는 정도" 로 정의하고, 정의를 이해하는 것에 만족하자. 정의는 아래와 같다. 
 
-$$I(\theta)=\lim_{\delta\to0}E\left[\left(\frac{1}{\delta}\left(\frac{L(\theta+\delta)}{L(\theta)}-1\right)\right)^2\right]=E\left[\left(\frac{L'(\theta)}{L(\theta)}\right)^2\right]$$
+$$I(\theta)=\lim_{\delta\to0}E\left[\left(\frac{1}{\delta}\left(\frac{L(\theta+\delta)}{L(\theta)}-1\right)\right)^2\right]$$
 
 (수리통계학을 잘하는 학생을 위한 노트)
 
@@ -82,9 +82,23 @@ $$I(\theta)=\lim_{\delta\to0}E\left[\left(\frac{1}{\delta}\left(\frac{L(\theta+\
 
 $$I(\theta)=E\left[\left(\frac{d}{d\theta}\log L(\theta)\right)^2\right]$$
 
-`-` 아무튼 식을 외울 필요는 없고 "$\theta$와 $\theta+\delta$의 차이가 느껴지는 정도"로만 느껴지면 된다. 
+바꾸는 과정은 아래와 같다. 
 
-# 4. 피셔의 비판에 대한 반박: 제프리스 사전분포
+(1) 미분의 정의에 의해 
+
+$$\frac{1}{\delta}\left(\frac{L(\theta+\delta)}{L(\theta)}-1\right)=\frac{L(\theta+\delta)-L(\theta)}{\delta}\cdot\frac{1}{L(\theta)}\to\frac{L'(\theta)}{L(\theta)}\quad(\delta\to0)$$
+
+이므로 극한과 기댓값의 순서를 바꾸면 $I(\theta)=E\left[\left(\frac{L'(\theta)}{L(\theta)}\right)^2\right]$ 이다. 
+
+(2) 로그함수를 미분하면(합성함수의 미분) 
+
+$$\frac{d}{d\theta}\log L(\theta)=\frac{1}{L(\theta)}\cdot L'(\theta)=\frac{L'(\theta)}{L(\theta)}$$
+
+이다. 이것을 (1)에 넣으면 $I(\theta)=E\left[\left(\frac{d}{d\theta}\log L(\theta)\right)^2\right]$ 이다. 
+
+`-` 아무튼 식을 외울 필요는 없고 "$\theta$와 $\theta+\delta$의 차이가 느껴지는 정도"로만 이해하면 된다. 
+
+# 4. 제프리스 사전분포
 
 `-` 13wk-1 에서 본 피셔의 비판은 이랬다.
 
@@ -129,7 +143,7 @@ $$I(\theta)=E\left[\left(\frac{d}{d\theta}\log L(\theta)\right)^2\right]$$
 
 을 얻었다.  1이 나올 확률 $\theta$에 대한 추정을 하고자 한다. 추정을 위해 빈도주의는 최대가능도추정량을, 베이지안은 사후분포를 내세운다. 이때 베이지안은 $\theta$에 대해서 별다른 어떠한 주관도 개입하지 않고  "$\theta$를 (제프리스 방식으로) 아무거나" 뽑는 사전분포를 가정한다. 즉 아래를 가정한다. 
 
-1. $\pi(\theta)\propto\sqrt{I(\theta)}$
+1. $\theta\sim\pi(\theta)$, $\ \pi(\theta)\propto\sqrt{I(\theta)}$
 2. $X_1,X_2,X_3\mid\theta\overset{i.i.d.}{\sim}Ber(\theta)$
 
 빈도주의와 베이지안추정을 비교하라. 
@@ -137,7 +151,7 @@ $$I(\theta)=E\left[\left(\frac{d}{d\theta}\log L(\theta)\right)^2\right]$$
 (풀이)
 
 **빈도주의**: 최대가능도 추정값은 $\hat{\theta}=\frac{2}{3}$이다.  
-**베이지안**: $I(\theta)=\frac{1}{\theta(1-\theta)}$ 이므로 $\pi(\theta)\propto\theta^{-\frac12}(1-\theta)^{-\frac12}$, 곧 $\theta\sim Beta(\frac12,\frac12)$ 이다. 따라서 $\theta$의 사후분포는 $Beta(\frac52,\frac32)$이다.
+**베이지안**: $\theta$의 사전분포는 $Beta(\frac12,\frac12)$ 이고, 사후분포는 $Beta(\frac52,\frac32)$이다.
 
 `(2)` 동전을 3번 던져서 
 
@@ -147,12 +161,12 @@ $$I(\theta)=E\left[\left(\frac{d}{d\theta}\log L(\theta)\right)^2\right]$$
 
 을 얻었다. **이번에는 0이 나올 확률 $\eta=1-\theta$를 모수로 보고 $\eta$에 대한 추정을 하고자 한다.** 추정을 위해 빈도주의는 최대가능도추정량을, 베이지안은 사후분포를 내세운다. 이때 베이지안은 $\eta$에 대해서 별다른 어떠한 주관도 개입하지 않고  "$\eta$를 (제프리스 방식으로) 아무거나" 뽑는 사전분포를 가정한다. 즉 아래를 가정한다. 
 
-1. $\pi(\eta)\propto\sqrt{I(\eta)}$
+1. $\eta\sim\pi(\eta)$, $\ \pi(\eta)\propto\sqrt{I(\eta)}$
 2. $X_1,X_2,X_3\mid\eta\overset{i.i.d.}{\sim}Ber^\star(\eta)$ 
 
 이는 아래로 바꿔 생각할 수 있다.
 
-1. $\pi(\eta)\propto\sqrt{I(\eta)}$
+1. $\eta\sim\pi(\eta)$, $\ \pi(\eta)\propto\sqrt{I(\eta)}$
 2. $\theta= 1-\eta$
 3. $X_1,X_2,X_3\mid\theta\overset{i.i.d.}{\sim}Ber(\theta)$ 
 
@@ -165,7 +179,7 @@ $$I(\theta)=E\left[\left(\frac{d}{d\theta}\log L(\theta)\right)^2\right]$$
 $$\hat{\eta}=\widehat{1-\theta}=1-\hat{\theta}=\frac{1}{3}$$
 이다.  
 
-**베이지안**: $Ber^\star(\eta)$ 도 베르누이분포이므로 $I(\eta)=\frac{1}{\eta(1-\eta)}$ 이고, $\pi(\eta)\propto\eta^{-\frac12}(1-\eta)^{-\frac12}$, 곧 $\eta\sim Beta(\frac12,\frac12)$ 이다. 따라서 $\eta$의 사후분포는 $Beta(\frac32,\frac52)$이다. 
+**베이지안**: $\eta$의 사전분포는 $Beta(\frac12,\frac12)$ 이고, 사후분포는 $Beta(\frac32,\frac52)$이다. 
 
 **(분석)**
 
@@ -195,12 +209,12 @@ $$f_{\theta}(t)=f_{\eta}(1-t)\left|\frac{d\eta}{d\theta}\right|=\frac{16}{\pi}(1
 
 을 얻었다. 이번에는 $\eta=\sqrt{\theta}$를 모수로 보고 $\eta$에 대한 추정을 하고자 한다. 추정을 위해 빈도주의는 최대가능도추정량을, 베이지안은 사후분포를 내세운다. 이때 베이지안은 $\eta$에 대해서 별다른 어떠한 주관도 개입하지 않고  "$\eta$를 (제프리스 방식으로) 아무거나" 뽑는 사전분포를 가정한다. 즉 아래를 가정한다.
 
-1. $\pi(\eta)\propto\sqrt{I(\eta)}$
+1. $\eta\sim\pi(\eta)$, $\ \pi(\eta)\propto\sqrt{I(\eta)}$
 2. $X_1,X_2,X_3\mid\eta\overset{i.i.d.}{\sim}Ber^\star(\eta)$ 
 
 이는 아래로 바꿔 생각할 수 있다.
 
-1. $\pi(\eta)\propto\sqrt{I(\eta)}$
+1. $\eta\sim\pi(\eta)$, $\ \pi(\eta)\propto\sqrt{I(\eta)}$
 2. $\theta= \eta^2$
 3. $X_1,X_2,X_3\mid\theta\overset{i.i.d.}{\sim}Ber(\theta)$ 
 
@@ -213,11 +227,11 @@ $$f_{\theta}(t)=f_{\eta}(1-t)\left|\frac{d\eta}{d\theta}\right|=\frac{16}{\pi}(1
 $$\hat{\eta}=\widehat{\sqrt\theta}=\sqrt{\hat{\theta}}=\sqrt{\frac{2}{3}}$$
 이다. 
 
-**베이지안**: 피셔 정보량은 척도를 바꾸면 $I(\eta)=I(\theta)\left(\frac{d\theta}{d\eta}\right)^2$ 으로 옮겨진다. $\theta=\eta^2$ 에서 $\frac{d\theta}{d\eta}=2\eta$ 이므로 $I(\eta)=\frac{1}{\eta^2(1-\eta^2)}\cdot(2\eta)^2=\frac{4}{1-\eta^2}$ 이고, $\pi(\eta)=\frac{2}{\pi}\frac{1}{\sqrt{1-\eta^2}}\ (0<\eta<1)$ 이다. 따라서 $\eta$의 사후분포는 $\pi(\eta\mid\text{data})=\frac{32}{\pi}\eta^4(1-\eta^2)^{\frac12}\ (0<\eta<1)$ 이다. 이름도 잘 모르는 분포이다.
+**베이지안**: $\eta$의 사전분포는 $\pi(\eta)=\frac{2}{\pi}\frac{1}{\sqrt{1-\eta^2}}\ (0<\eta<1)$ 이고, 사후분포는 $\pi(\eta\mid\text{data})=\frac{32}{\pi}\eta^4(1-\eta^2)^{\frac12}\ (0<\eta<1)$ 이다. (계산과정은 생략) 
 
 (분석) 
 
-$\eta$의 사후분포가 $\pi(\eta\mid\text{data})=\frac{32}{\pi}\eta^4(1-\eta^2)^{\frac12}\ (0<\eta<1)$ 이다. 솔직히 이름도 모르는 분포다. 그러면 $\theta=\eta^2$의 사후분포는 무엇일까?  수리통계학을 배웠다면 아래와 같이 풀 수 있을 것이다. 
+$\eta$의 사후분포가 $\pi(\eta\mid\text{data})=\frac{32}{\pi}\eta^4(1-\eta^2)^{\frac12}\ (0<\eta<1)$ 이다. 그러면 $\theta=\eta^2$의 사후분포는 무엇일까?  수리통계학을 배웠다면 아래와 같이 풀 수 있을 것이다. 
 
 ---
 
@@ -243,7 +257,7 @@ $$f_{\theta}(t)=f_{\eta}(\sqrt{t})\left|\frac{d\eta}{d\theta}\right|=\frac{32}{\
 
 ![](attachments/261209-몽상가-15wk1-예제2-3-사전사후.png){fig-align="center" width="600px"}
 
-이전(13wk-1)과는 달리 어느 모수에서든 $\sqrt{I}$ 에 비례하게 사전분포를 정한다면, $\theta$ 로 옮겼을 경우 모두 $Beta(\frac12,\frac12)$ 로 된다. 
+이전(13wk-1)과는 달리 어느 모수에서든 $\sqrt{I}$ 에 비례하게 사전분포를 정한다면, $\theta$ 를 기준의 사전분포는 모두 $Beta(\frac12,\frac12)$ 로 된다. 
 
 `(4)` 동전을 3번 던져서 
 
@@ -253,12 +267,12 @@ $$f_{\theta}(t)=f_{\eta}(\sqrt{t})\left|\frac{d\eta}{d\theta}\right|=\frac{32}{\
 
 을 얻었다. 이번에는 $\sin\eta=2\theta-1$ (단, $-\pi/2\leq\eta\leq\pi/2$) 을 만족하는 $\eta$를 모수로 보고 $\eta$에 대한 추정을 하고자 한다. (피셔가 실제로 든 예이다. Fisher, 1922, pp. 324–325) 추정을 위해 빈도주의는 최대가능도추정량을, 베이지안은 사후분포를 내세운다. 이때 베이지안은 $\eta$에 대해서 별다른 어떠한 주관도 개입하지 않고  "$\eta$를 (제프리스 방식으로) 아무거나" 뽑는 사전분포를 가정한다. 즉 아래를 가정한다.
 
-1. $\pi(\eta)\propto\sqrt{I(\eta)}$
+1. $\eta\sim\pi(\eta)$, $\ \pi(\eta)\propto\sqrt{I(\eta)}$
 2. $X_1,X_2,X_3\mid\eta\overset{i.i.d.}{\sim}Ber^\star(\eta)$ 
 
 이는 아래로 바꿔 생각할 수 있다.
 
-1. $\pi(\eta)\propto\sqrt{I(\eta)}$
+1. $\eta\sim\pi(\eta)$, $\ \pi(\eta)\propto\sqrt{I(\eta)}$
 2. $\theta=\frac{1+\sin\eta}{2}$
 3. $X_1,X_2,X_3\mid\theta\overset{i.i.d.}{\sim}Ber(\theta)$ 
 
@@ -271,7 +285,7 @@ $$f_{\theta}(t)=f_{\eta}(\sqrt{t})\left|\frac{d\eta}{d\theta}\right|=\frac{32}{\
 $$\hat{\eta}=\widehat{\sin^{-1}(2\theta-1)}=\sin^{-1}(2\hat{\theta}-1)=\sin^{-1}\frac{1}{3}$$
 이다. 
 
-**베이지안**: $\theta=\frac{1+\sin\eta}{2}$ 에서 $\frac{d\theta}{d\eta}=\frac{\cos\eta}{2}$ 이고 $\theta(1-\theta)=\frac{\cos^2\eta}{4}$ 이므로 $I(\eta)=\frac{4}{\cos^2\eta}\cdot\frac{\cos^2\eta}{4}=1$ 이다. 따라서 $\pi(\eta)\propto1$, 곧 $\eta\sim U(-\pi/2,\pi/2)$ 로 13wk-1 예제1 (4) 의 사전분포와 같다. $\eta$의 사후분포는 $\pi(\eta\mid\text{data})=\frac{2}{\pi}(1+\sin\eta)^2(1-\sin\eta)\ (-\pi/2<\eta<\pi/2)$ 이다. 
+**베이지안**: $\eta$의 사전분포는 $U(-\pi/2,\pi/2)$ 이고, 사후분포는 $\pi(\eta\mid\text{data})=\frac{2}{\pi}(1+\sin\eta)^2(1-\sin\eta)\ (-\pi/2<\eta<\pi/2)$ 이다. (계산과정은 생략함)
 
 (분석) 
 
@@ -299,7 +313,7 @@ $$f_{\theta}(t)=f_{\eta}(\sin^{-1}(2t-1))\left|\frac{d\eta}{d\theta}\right|=\fra
 
 `-` 요약: 
 
-- 제프리스 사전분포 발견 이전: 가능도를 확률화하려는 시도는 무의미하다. (객관적) 베이지안들이 주장하는 사후분포는 모수에 따라 일관된 결론을 주지 못한다. 대신에 MLE는 일관된 불변성이 있다. (이러한 이유로 피셔는  $\widehat{g(\theta)}^{MLE}=g(\hat{\theta}^{MLE})$ 와 같은 성질을 "불변성"이라고 불렀다, 베이지안은 불변성이 없다, 즉 일관된 결론을 주지 못한다는 점을 꼬집은 셈. ) 
+- 제프리스 사전분포 발견 이전: 가능도를 확률화하려는 시도는 무의미하다. 왜냐하면 객관적 베이지안들이 주장하는 사후분포는 모수를 바꿀때 일관된 결론을 주는 것이 불가능하기 때문이다.  (대신에 MLE는 일관된 결론을 준다. 이러한 이유로 피셔는  $\widehat{g(\theta)}^{MLE}=g(\hat{\theta}^{MLE})$ 와 같은 성질을 "불변성"이라고 불렀다, 사실 이 불변성이라는 이름은 베이지안이 불변성이 없다, 즉 일관된 결론을 주지 못한다는 점을 꼬집은 셈. ) 
 - 제프리스 사전분포 발견 이후: 가능하네요? (그것도 피셔가 만든 정보량, 피셔가 만든 예제로 반박)
 
 `-` 개념: 

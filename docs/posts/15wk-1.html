@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -11,9 +11,6 @@
 
 <title>15wk-1: 베이지안의 역사 (4) – BS2026</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -37,14 +34,15 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-8b4baf804e461d9b72633f0de59a0cac.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-3e8e79f88d1bde9ba70f99b7ac2b4743.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-3bbbbd466991e281563892c5dce73c3d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -79,7 +77,7 @@ table { width: auto !important; margin-left: auto !important; margin-right: auto
 </style>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -161,7 +159,7 @@ window.Quarto = {
   <li><a href="#b.-가설검정-12wk-2" id="toc-b.-가설검정-12wk-2" class="nav-link" data-scroll-target="#b.-가설검정-12wk-2">B. 가설검정 (12wk-2)</a></li>
   </ul></li>
   <li><a href="#피셔-정보량" id="toc-피셔-정보량" class="nav-link" data-scroll-target="#피셔-정보량">3. 피셔 정보량</a></li>
-  <li><a href="#피셔의-비판에-대한-반박-제프리스-사전분포" id="toc-피셔의-비판에-대한-반박-제프리스-사전분포" class="nav-link" data-scroll-target="#피셔의-비판에-대한-반박-제프리스-사전분포">4. 피셔의 비판에 대한 반박: 제프리스 사전분포</a></li>
+  <li><a href="#제프리스-사전분포" id="toc-제프리스-사전분포" class="nav-link" data-scroll-target="#제프리스-사전분포">4. 제프리스 사전분포</a></li>
   <li><a href="#참고문헌" id="toc-참고문헌" class="nav-link" data-scroll-target="#참고문헌">참고문헌</a></li>
   </ul>
 </nav>
@@ -256,15 +254,26 @@ window.Quarto = {
 </figure>
 </div>
 <p><code>-</code> 왜 <span class="math inline">\(\theta=0\)</span>혹은 <span class="math inline">\(\theta=1\)</span>인 경우는 판단하기 쉬운걸까? 피셔는 “정보가 많기 때문”이라 생각했던것 같다. 피셔는 이 아이디어를 발전시켜 모수의 정보량이라는 개념을 만들었다.</p>
-<p><code>-</code> 정보량이라는 것은 매우 흥미로운 주제이다. (통계학의 메인주제 중 하나임, 확률정도의 시간을 투자해서 공부할만하지 않나? 하는 생각이 있음) 그래서 정보량을 좀 더 자세히 살펴보는게 좋겠지만 시간관계상 이 수업에서는 정보량을 “<span class="math inline">\(\theta\)</span>와 <span class="math inline">\(\theta+\delta\)</span>의 차이가 느껴지는 정도” 로 정의하자. 즉 아래와 같이 정의하자.</p>
-<p><span class="math display">\[I(\theta)=\lim_{\delta\to0}E\left[\left(\frac{1}{\delta}\left(\frac{L(\theta+\delta)}{L(\theta)}-1\right)\right)^2\right]=E\left[\left(\frac{L'(\theta)}{L(\theta)}\right)^2\right]\]</span></p>
+<p><code>-</code> 정보량이라는 것은 매우 흥미로운 주제이다. (통계학의 메인주제 중 하나임) 그래서 정보량을 좀 더 자세히 살펴보는게 좋겠지만 시간관계상 이 수업에서는 정보량을 “<span class="math inline">\(\theta\)</span>와 <span class="math inline">\(\theta+\delta\)</span>의 차이가 느껴지는 정도” 로 정의하고, 정의를 이해하는 것에 만족하자. 정의는 아래와 같다.</p>
+<p><span class="math display">\[I(\theta)=\lim_{\delta\to0}E\left[\left(\frac{1}{\delta}\left(\frac{L(\theta+\delta)}{L(\theta)}-1\right)\right)^2\right]\]</span></p>
 <p>(수리통계학을 잘하는 학생을 위한 노트)</p>
 <p>위의 식을 좀더 샥샥 바꾸면 아래와 같이 수리통계학에서 익숙하게 보던 수식으로 나온다.</p>
 <p><span class="math display">\[I(\theta)=E\left[\left(\frac{d}{d\theta}\log L(\theta)\right)^2\right]\]</span></p>
-<p><code>-</code> 아무튼 식을 외울 필요는 없고 “<span class="math inline">\(\theta\)</span>와 <span class="math inline">\(\theta+\delta\)</span>의 차이가 느껴지는 정도”로만 느껴지면 된다.</p>
+<p>바꾸는 과정은 아래와 같다.</p>
+<ol type="1">
+<li>미분의 정의에 의해</li>
+</ol>
+<p><span class="math display">\[\frac{1}{\delta}\left(\frac{L(\theta+\delta)}{L(\theta)}-1\right)=\frac{L(\theta+\delta)-L(\theta)}{\delta}\cdot\frac{1}{L(\theta)}\to\frac{L'(\theta)}{L(\theta)}\quad(\delta\to0)\]</span></p>
+<p>이므로 극한과 기댓값의 순서를 바꾸면 <span class="math inline">\(I(\theta)=E\left[\left(\frac{L'(\theta)}{L(\theta)}\right)^2\right]\)</span> 이다.</p>
+<ol start="2" type="1">
+<li>로그함수를 미분하면(합성함수의 미분)</li>
+</ol>
+<p><span class="math display">\[\frac{d}{d\theta}\log L(\theta)=\frac{1}{L(\theta)}\cdot L'(\theta)=\frac{L'(\theta)}{L(\theta)}\]</span></p>
+<p>이다. 이것을 (1)에 넣으면 <span class="math inline">\(I(\theta)=E\left[\left(\frac{d}{d\theta}\log L(\theta)\right)^2\right]\)</span> 이다.</p>
+<p><code>-</code> 아무튼 식을 외울 필요는 없고 “<span class="math inline">\(\theta\)</span>와 <span class="math inline">\(\theta+\delta\)</span>의 차이가 느껴지는 정도”로만 이해하면 된다.</p>
 </section>
-<section id="피셔의-비판에-대한-반박-제프리스-사전분포" class="level1">
-<h1>4. 피셔의 비판에 대한 반박: 제프리스 사전분포</h1>
+<section id="제프리스-사전분포" class="level1">
+<h1>4. 제프리스 사전분포</h1>
 <p><code>-</code> 13wk-1 에서 본 피셔의 비판은 이랬다.</p>
 <blockquote class="blockquote">
 <p>주관적개입이 없는 사전분포, 즉 무정보사전분포라는 건 애초에 없다. 모수를 무엇으로 치느냐에 따라서 무정보의 기준이 달라지기 때문이다.</p>
@@ -346,23 +355,23 @@ window.Quarto = {
 <pre><code>1, 1, 0</code></pre>
 <p>을 얻었다. 1이 나올 확률 <span class="math inline">\(\theta\)</span>에 대한 추정을 하고자 한다. 추정을 위해 빈도주의는 최대가능도추정량을, 베이지안은 사후분포를 내세운다. 이때 베이지안은 <span class="math inline">\(\theta\)</span>에 대해서 별다른 어떠한 주관도 개입하지 않고 “<span class="math inline">\(\theta\)</span>를 (제프리스 방식으로) 아무거나” 뽑는 사전분포를 가정한다. 즉 아래를 가정한다.</p>
 <ol type="1">
-<li><span class="math inline">\(\pi(\theta)\propto\sqrt{I(\theta)}\)</span></li>
+<li><span class="math inline">\(\theta\sim\pi(\theta)\)</span>, <span class="math inline">\(\ \pi(\theta)\propto\sqrt{I(\theta)}\)</span></li>
 <li><span class="math inline">\(X_1,X_2,X_3\mid\theta\overset{i.i.d.}{\sim}Ber(\theta)\)</span></li>
 </ol>
 <p>빈도주의와 베이지안추정을 비교하라.</p>
 <p>(풀이)</p>
 <p><strong>빈도주의</strong>: 최대가능도 추정값은 <span class="math inline">\(\hat{\theta}=\frac{2}{3}\)</span>이다.<br>
-<strong>베이지안</strong>: <span class="math inline">\(I(\theta)=\frac{1}{\theta(1-\theta)}\)</span> 이므로 <span class="math inline">\(\pi(\theta)\propto\theta^{-\frac12}(1-\theta)^{-\frac12}\)</span>, 곧 <span class="math inline">\(\theta\sim Beta(\frac12,\frac12)\)</span> 이다. 따라서 <span class="math inline">\(\theta\)</span>의 사후분포는 <span class="math inline">\(Beta(\frac52,\frac32)\)</span>이다.</p>
+<strong>베이지안</strong>: <span class="math inline">\(\theta\)</span>의 사전분포는 <span class="math inline">\(Beta(\frac12,\frac12)\)</span> 이고, 사후분포는 <span class="math inline">\(Beta(\frac52,\frac32)\)</span>이다.</p>
 <p><code>(2)</code> 동전을 3번 던져서</p>
 <pre><code>1, 1, 0</code></pre>
 <p>을 얻었다. <strong>이번에는 0이 나올 확률 <span class="math inline">\(\eta=1-\theta\)</span>를 모수로 보고 <span class="math inline">\(\eta\)</span>에 대한 추정을 하고자 한다.</strong> 추정을 위해 빈도주의는 최대가능도추정량을, 베이지안은 사후분포를 내세운다. 이때 베이지안은 <span class="math inline">\(\eta\)</span>에 대해서 별다른 어떠한 주관도 개입하지 않고 “<span class="math inline">\(\eta\)</span>를 (제프리스 방식으로) 아무거나” 뽑는 사전분포를 가정한다. 즉 아래를 가정한다.</p>
 <ol type="1">
-<li><span class="math inline">\(\pi(\eta)\propto\sqrt{I(\eta)}\)</span></li>
+<li><span class="math inline">\(\eta\sim\pi(\eta)\)</span>, <span class="math inline">\(\ \pi(\eta)\propto\sqrt{I(\eta)}\)</span></li>
 <li><span class="math inline">\(X_1,X_2,X_3\mid\eta\overset{i.i.d.}{\sim}Ber^\star(\eta)\)</span></li>
 </ol>
 <p>이는 아래로 바꿔 생각할 수 있다.</p>
 <ol type="1">
-<li><span class="math inline">\(\pi(\eta)\propto\sqrt{I(\eta)}\)</span></li>
+<li><span class="math inline">\(\eta\sim\pi(\eta)\)</span>, <span class="math inline">\(\ \pi(\eta)\propto\sqrt{I(\eta)}\)</span></li>
 <li><span class="math inline">\(\theta= 1-\eta\)</span></li>
 <li><span class="math inline">\(X_1,X_2,X_3\mid\theta\overset{i.i.d.}{\sim}Ber(\theta)\)</span></li>
 </ol>
@@ -370,7 +379,7 @@ window.Quarto = {
 <p>(풀이)</p>
 <p><strong>빈도주의</strong>: <span class="math inline">\(\theta\)</span>의 최대가능도 추정값은 <span class="math inline">\(\hat{\theta}=\frac{2}{3}\)</span>이다. 따라서</p>
 <p><span class="math display">\[\hat{\eta}=\widehat{1-\theta}=1-\hat{\theta}=\frac{1}{3}\]</span> 이다.</p>
-<p><strong>베이지안</strong>: <span class="math inline">\(Ber^\star(\eta)\)</span> 도 베르누이분포이므로 <span class="math inline">\(I(\eta)=\frac{1}{\eta(1-\eta)}\)</span> 이고, <span class="math inline">\(\pi(\eta)\propto\eta^{-\frac12}(1-\eta)^{-\frac12}\)</span>, 곧 <span class="math inline">\(\eta\sim Beta(\frac12,\frac12)\)</span> 이다. 따라서 <span class="math inline">\(\eta\)</span>의 사후분포는 <span class="math inline">\(Beta(\frac32,\frac52)\)</span>이다.</p>
+<p><strong>베이지안</strong>: <span class="math inline">\(\eta\)</span>의 사전분포는 <span class="math inline">\(Beta(\frac12,\frac12)\)</span> 이고, 사후분포는 <span class="math inline">\(Beta(\frac32,\frac52)\)</span>이다.</p>
 <p><strong>(분석)</strong></p>
 <p><span class="math inline">\(\eta\)</span>의 사후분포가 <span class="math inline">\(Beta(\frac32,\frac52)\)</span>이다. 그러면 <span class="math inline">\(\theta=1-\eta\)</span>의 사후분포는 무엇일까? 수리통계학을 배웠다면 아래와 같이 풀 수 있을 것이다.</p>
 <hr>
@@ -385,12 +394,12 @@ window.Quarto = {
 <pre><code>1, 1, 0</code></pre>
 <p>을 얻었다. 이번에는 <span class="math inline">\(\eta=\sqrt{\theta}\)</span>를 모수로 보고 <span class="math inline">\(\eta\)</span>에 대한 추정을 하고자 한다. 추정을 위해 빈도주의는 최대가능도추정량을, 베이지안은 사후분포를 내세운다. 이때 베이지안은 <span class="math inline">\(\eta\)</span>에 대해서 별다른 어떠한 주관도 개입하지 않고 “<span class="math inline">\(\eta\)</span>를 (제프리스 방식으로) 아무거나” 뽑는 사전분포를 가정한다. 즉 아래를 가정한다.</p>
 <ol type="1">
-<li><span class="math inline">\(\pi(\eta)\propto\sqrt{I(\eta)}\)</span></li>
+<li><span class="math inline">\(\eta\sim\pi(\eta)\)</span>, <span class="math inline">\(\ \pi(\eta)\propto\sqrt{I(\eta)}\)</span></li>
 <li><span class="math inline">\(X_1,X_2,X_3\mid\eta\overset{i.i.d.}{\sim}Ber^\star(\eta)\)</span></li>
 </ol>
 <p>이는 아래로 바꿔 생각할 수 있다.</p>
 <ol type="1">
-<li><span class="math inline">\(\pi(\eta)\propto\sqrt{I(\eta)}\)</span></li>
+<li><span class="math inline">\(\eta\sim\pi(\eta)\)</span>, <span class="math inline">\(\ \pi(\eta)\propto\sqrt{I(\eta)}\)</span></li>
 <li><span class="math inline">\(\theta= \eta^2\)</span></li>
 <li><span class="math inline">\(X_1,X_2,X_3\mid\theta\overset{i.i.d.}{\sim}Ber(\theta)\)</span></li>
 </ol>
@@ -398,9 +407,9 @@ window.Quarto = {
 <p>(풀이)</p>
 <p><strong>빈도주의</strong>: <span class="math inline">\(\theta\)</span>의 최대가능도 추정값은 <span class="math inline">\(\hat{\theta}=\frac{2}{3}\)</span>이다. 따라서</p>
 <p><span class="math display">\[\hat{\eta}=\widehat{\sqrt\theta}=\sqrt{\hat{\theta}}=\sqrt{\frac{2}{3}}\]</span> 이다.</p>
-<p><strong>베이지안</strong>: 피셔 정보량은 척도를 바꾸면 <span class="math inline">\(I(\eta)=I(\theta)\left(\frac{d\theta}{d\eta}\right)^2\)</span> 으로 옮겨진다. <span class="math inline">\(\theta=\eta^2\)</span> 에서 <span class="math inline">\(\frac{d\theta}{d\eta}=2\eta\)</span> 이므로 <span class="math inline">\(I(\eta)=\frac{1}{\eta^2(1-\eta^2)}\cdot(2\eta)^2=\frac{4}{1-\eta^2}\)</span> 이고, <span class="math inline">\(\pi(\eta)=\frac{2}{\pi}\frac{1}{\sqrt{1-\eta^2}}\ (0&lt;\eta&lt;1)\)</span> 이다. 따라서 <span class="math inline">\(\eta\)</span>의 사후분포는 <span class="math inline">\(\pi(\eta\mid\text{data})=\frac{32}{\pi}\eta^4(1-\eta^2)^{\frac12}\ (0&lt;\eta&lt;1)\)</span> 이다. 이름도 잘 모르는 분포이다.</p>
+<p><strong>베이지안</strong>: <span class="math inline">\(\eta\)</span>의 사전분포는 <span class="math inline">\(\pi(\eta)=\frac{2}{\pi}\frac{1}{\sqrt{1-\eta^2}}\ (0&lt;\eta&lt;1)\)</span> 이고, 사후분포는 <span class="math inline">\(\pi(\eta\mid\text{data})=\frac{32}{\pi}\eta^4(1-\eta^2)^{\frac12}\ (0&lt;\eta&lt;1)\)</span> 이다. (계산과정은 생략)</p>
 <p>(분석)</p>
-<p><span class="math inline">\(\eta\)</span>의 사후분포가 <span class="math inline">\(\pi(\eta\mid\text{data})=\frac{32}{\pi}\eta^4(1-\eta^2)^{\frac12}\ (0&lt;\eta&lt;1)\)</span> 이다. 솔직히 이름도 모르는 분포다. 그러면 <span class="math inline">\(\theta=\eta^2\)</span>의 사후분포는 무엇일까? 수리통계학을 배웠다면 아래와 같이 풀 수 있을 것이다.</p>
+<p><span class="math inline">\(\eta\)</span>의 사후분포가 <span class="math inline">\(\pi(\eta\mid\text{data})=\frac{32}{\pi}\eta^4(1-\eta^2)^{\frac12}\ (0&lt;\eta&lt;1)\)</span> 이다. 그러면 <span class="math inline">\(\theta=\eta^2\)</span>의 사후분포는 무엇일까? 수리통계학을 배웠다면 아래와 같이 풀 수 있을 것이다.</p>
 <hr>
 <p><span class="math inline">\(\eta\)</span>의 사후밀도함수는</p>
 <p><span class="math display">\[f_{\eta}(y)=\frac{32}{\pi}y^4(1-y^2)^{\frac12},\quad 0&lt;y&lt;1\]</span></p>
@@ -425,17 +434,17 @@ window.Quarto = {
 <p><img src="attachments/261209-몽상가-15wk1-예제2-3-사전사후.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="600"></p>
 </figure>
 </div>
-<p>이전(13wk-1)과는 달리 어느 모수에서든 <span class="math inline">\(\sqrt{I}\)</span> 에 비례하게 사전분포를 정한다면, <span class="math inline">\(\theta\)</span> 로 옮겼을 경우 모두 <span class="math inline">\(Beta(\frac12,\frac12)\)</span> 로 된다.</p>
+<p>이전(13wk-1)과는 달리 어느 모수에서든 <span class="math inline">\(\sqrt{I}\)</span> 에 비례하게 사전분포를 정한다면, <span class="math inline">\(\theta\)</span> 를 기준의 사전분포는 모두 <span class="math inline">\(Beta(\frac12,\frac12)\)</span> 로 된다.</p>
 <p><code>(4)</code> 동전을 3번 던져서</p>
 <pre><code>1, 1, 0</code></pre>
 <p>을 얻었다. 이번에는 <span class="math inline">\(\sin\eta=2\theta-1\)</span> (단, <span class="math inline">\(-\pi/2\leq\eta\leq\pi/2\)</span>) 을 만족하는 <span class="math inline">\(\eta\)</span>를 모수로 보고 <span class="math inline">\(\eta\)</span>에 대한 추정을 하고자 한다. (피셔가 실제로 든 예이다. Fisher, 1922, pp.&nbsp;324–325) 추정을 위해 빈도주의는 최대가능도추정량을, 베이지안은 사후분포를 내세운다. 이때 베이지안은 <span class="math inline">\(\eta\)</span>에 대해서 별다른 어떠한 주관도 개입하지 않고 “<span class="math inline">\(\eta\)</span>를 (제프리스 방식으로) 아무거나” 뽑는 사전분포를 가정한다. 즉 아래를 가정한다.</p>
 <ol type="1">
-<li><span class="math inline">\(\pi(\eta)\propto\sqrt{I(\eta)}\)</span></li>
+<li><span class="math inline">\(\eta\sim\pi(\eta)\)</span>, <span class="math inline">\(\ \pi(\eta)\propto\sqrt{I(\eta)}\)</span></li>
 <li><span class="math inline">\(X_1,X_2,X_3\mid\eta\overset{i.i.d.}{\sim}Ber^\star(\eta)\)</span></li>
 </ol>
 <p>이는 아래로 바꿔 생각할 수 있다.</p>
 <ol type="1">
-<li><span class="math inline">\(\pi(\eta)\propto\sqrt{I(\eta)}\)</span></li>
+<li><span class="math inline">\(\eta\sim\pi(\eta)\)</span>, <span class="math inline">\(\ \pi(\eta)\propto\sqrt{I(\eta)}\)</span></li>
 <li><span class="math inline">\(\theta=\frac{1+\sin\eta}{2}\)</span></li>
 <li><span class="math inline">\(X_1,X_2,X_3\mid\theta\overset{i.i.d.}{\sim}Ber(\theta)\)</span></li>
 </ol>
@@ -443,7 +452,7 @@ window.Quarto = {
 <p>(풀이)</p>
 <p><strong>빈도주의</strong>: <span class="math inline">\(\theta\)</span>의 최대가능도 추정값은 <span class="math inline">\(\hat{\theta}=\frac{2}{3}\)</span>이다. 따라서</p>
 <p><span class="math display">\[\hat{\eta}=\widehat{\sin^{-1}(2\theta-1)}=\sin^{-1}(2\hat{\theta}-1)=\sin^{-1}\frac{1}{3}\]</span> 이다.</p>
-<p><strong>베이지안</strong>: <span class="math inline">\(\theta=\frac{1+\sin\eta}{2}\)</span> 에서 <span class="math inline">\(\frac{d\theta}{d\eta}=\frac{\cos\eta}{2}\)</span> 이고 <span class="math inline">\(\theta(1-\theta)=\frac{\cos^2\eta}{4}\)</span> 이므로 <span class="math inline">\(I(\eta)=\frac{4}{\cos^2\eta}\cdot\frac{\cos^2\eta}{4}=1\)</span> 이다. 따라서 <span class="math inline">\(\pi(\eta)\propto1\)</span>, 곧 <span class="math inline">\(\eta\sim U(-\pi/2,\pi/2)\)</span> 로 13wk-1 예제1 (4) 의 사전분포와 같다. <span class="math inline">\(\eta\)</span>의 사후분포는 <span class="math inline">\(\pi(\eta\mid\text{data})=\frac{2}{\pi}(1+\sin\eta)^2(1-\sin\eta)\ (-\pi/2&lt;\eta&lt;\pi/2)\)</span> 이다.</p>
+<p><strong>베이지안</strong>: <span class="math inline">\(\eta\)</span>의 사전분포는 <span class="math inline">\(U(-\pi/2,\pi/2)\)</span> 이고, 사후분포는 <span class="math inline">\(\pi(\eta\mid\text{data})=\frac{2}{\pi}(1+\sin\eta)^2(1-\sin\eta)\ (-\pi/2&lt;\eta&lt;\pi/2)\)</span> 이다. (계산과정은 생략함)</p>
 <p>(분석)</p>
 <p><span class="math inline">\(\eta\)</span>의 사후분포가 <span class="math inline">\(\pi(\eta\mid\text{data})=\frac{2}{\pi}(1+\sin\eta)^2(1-\sin\eta)\ (-\pi/2&lt;\eta&lt;\pi/2)\)</span> 이다. 그러면 <span class="math inline">\(\theta=\frac{1+\sin\eta}{2}\)</span>의 사후분포는 무엇일까? 수리통계학을 배웠다면 아래와 같이 풀 수 있을 것이다.</p>
 <hr>
@@ -462,7 +471,7 @@ window.Quarto = {
 <p><code>-</code> 결론: 어느 척도에서 시작해도 같은 사전분포에 닿는다. (그리고 같은 사전분포, 같은 데이터니까 당연히 같은 사후분포가 나옴)</p>
 <p><code>-</code> 요약:</p>
 <ul>
-<li>제프리스 사전분포 발견 이전: 가능도를 확률화하려는 시도는 무의미하다. (객관적) 베이지안들이 주장하는 사후분포는 모수에 따라 일관된 결론을 주지 못한다. 대신에 MLE는 일관된 불변성이 있다. (이러한 이유로 피셔는 <span class="math inline">\(\widehat{g(\theta)}^{MLE}=g(\hat{\theta}^{MLE})\)</span> 와 같은 성질을 “불변성”이라고 불렀다, 베이지안은 불변성이 없다, 즉 일관된 결론을 주지 못한다는 점을 꼬집은 셈. )</li>
+<li>제프리스 사전분포 발견 이전: 가능도를 확률화하려는 시도는 무의미하다. 왜냐하면 객관적 베이지안들이 주장하는 사후분포는 모수를 바꿀때 일관된 결론을 주는 것이 불가능하기 때문이다. (대신에 MLE는 일관된 결론을 준다. 이러한 이유로 피셔는 <span class="math inline">\(\widehat{g(\theta)}^{MLE}=g(\hat{\theta}^{MLE})\)</span> 와 같은 성질을 “불변성”이라고 불렀다, 사실 이 불변성이라는 이름은 베이지안이 불변성이 없다, 즉 일관된 결론을 주지 못한다는 점을 꼬집은 셈. )</li>
 <li>제프리스 사전분포 발견 이후: 가능하네요? (그것도 피셔가 만든 정보량, 피셔가 만든 예제로 반박)</li>
 </ul>
 <p><code>-</code> 개념:</p>
