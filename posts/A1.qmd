@@ -1,5 +1,5 @@
 ---
-title: "**A1**: MCMC"
+title: "**Appendix1**: MCMC (시험범위아님)"
 author: 최규빈
 date: "12/14/2026"
 draft: false
