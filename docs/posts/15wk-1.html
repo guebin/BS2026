@@ -206,7 +206,7 @@ window.Quarto = {
 <h1>2. 똥 치우기..</h1>
 <section id="a.-여러가지-켤레-11wk-2" class="level2">
 <h2 class="anchored" data-anchor-id="a.-여러가지-켤레-11wk-2">A. 여러가지 켤레 (11wk-2)</h2>
-<p><code>-</code> 여러가지 켤례를 소개할 생각이었는데, 시간이 없어서 베르누이의 켤레인 베타분포만 소개하고 말았음.</p>
+<p><code>-</code> 여러가지 켤레를 소개할 생각이었는데, 시간이 없어서 베르누이의 켤레인 베타분포만 소개하고 말았음.</p>
 <p><code>-</code> 이후에 강의노트 만들다 보니까 (베타,베르누이) 켤레로만 개념을 다 설명할 수 있을것 같아 따로 추가하지 않음.</p>
 <p><code>-</code> 그래서 사실 여러가지 켤레를 소개한적 없지만 여러가지 켤례라고 이름붙어있는 셈.</p>
 </section>
@@ -278,7 +278,7 @@ window.Quarto = {
 <blockquote class="blockquote">
 <p>주관적개입이 없는 사전분포, 즉 무정보사전분포라는 건 애초에 없다. 모수를 무엇으로 치느냐에 따라서 무정보의 기준이 달라지기 때문이다.</p>
 </blockquote>
-<p><code>-</code> 정리하면, 모수에 대한 특별한 선호 없이 “아무거나 뽑지 뭐” 라고 라고 말하는 것이 불가능하다는 것이다. (어떤 모수에서는 “아무거나”가.. 다른 모수에서는 “아무거나”가 아닐 수 있다)</p>
+<p><code>-</code> 정리하면, 모수에 대한 특별한 선호 없이 “아무거나 뽑지 뭐” 라고 말하는 것이 불가능하다는 것이다. (어떤 모수에서는 “아무거나”가.. 다른 모수에서는 “아무거나”가 아닐 수 있다)</p>
 <p><code>-</code> 피셔(1922) 이후 베이지안 추론을 두고 논쟁이 이어졌고, 비판하는 쪽은 사전분포를 고르는 일이 자의적이라는 점을 가장 큰 어려움으로 꼽았다(Kass &amp; Wasserman, 1996, p.&nbsp;1343). 동전을 3번 던져 <span class="math inline">\(1,\ 1,\ 0\)</span> 을 얻었을 때, “아무것도 모른다” 를 어느 모수에서 평평한 사전분포로 쓰느냐에 따라 <span class="math inline">\(\theta\)</span> 의 사후분포가 달라졌다(13wk-1 예제).</p>
 <table class="caption-top table">
 <colgroup>
@@ -323,7 +323,7 @@ window.Quarto = {
 </tbody>
 </table>
 <!-- colwidths: 20 18 20 14 -->
-<p><code>-</code> 제프리스는 “아무거나”를 모수에 대해 진짜로 평평한 것이 아닌 <span class="math inline">\(\sqrt{I}\)</span> 에 비례하게 뽑아야 한단다고 생각했다. 위의 4개의 예제에 대한 <span class="math inline">\(\eta\)</span>의 정보량은 아래와 같고</p>
+<p><code>-</code> 제프리스는 “아무거나”를 모수에 대해 진짜로 평평한 것이 아닌 <span class="math inline">\(\sqrt{I}\)</span> 에 비례하게 뽑아야 한다고 생각했다. 위의 4개의 예제에 대한 <span class="math inline">\(\eta\)</span>의 정보량은 아래와 같고</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="attachments/261209-몽상가-15wk1-네모수-정보량.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
@@ -434,7 +434,7 @@ window.Quarto = {
 <p><img src="attachments/261209-몽상가-15wk1-예제2-3-사전사후.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="600"></p>
 </figure>
 </div>
-<p>이전(13wk-1)과는 달리 어느 모수에서든 <span class="math inline">\(\sqrt{I}\)</span> 에 비례하게 사전분포를 정한다면, <span class="math inline">\(\theta\)</span> 를 기준의 사전분포는 모두 <span class="math inline">\(Beta(\frac12,\frac12)\)</span> 로 된다.</p>
+<p>이전(13wk-1)과는 달리 어느 모수에서든 <span class="math inline">\(\sqrt{I}\)</span> 에 비례하게 사전분포를 정한다면, <span class="math inline">\(\theta\)</span> 기준의 사전분포는 모두 <span class="math inline">\(Beta(\frac12,\frac12)\)</span> 로 된다.</p>
 <p><code>(4)</code> 동전을 3번 던져서</p>
 <pre><code>1, 1, 0</code></pre>
 <p>을 얻었다. 이번에는 <span class="math inline">\(\sin\eta=2\theta-1\)</span> (단, <span class="math inline">\(-\pi/2\leq\eta\leq\pi/2\)</span>) 을 만족하는 <span class="math inline">\(\eta\)</span>를 모수로 보고 <span class="math inline">\(\eta\)</span>에 대한 추정을 하고자 한다. (피셔가 실제로 든 예이다. Fisher, 1922, pp.&nbsp;324–325) 추정을 위해 빈도주의는 최대가능도추정량을, 베이지안은 사후분포를 내세운다. 이때 베이지안은 <span class="math inline">\(\eta\)</span>에 대해서 별다른 어떠한 주관도 개입하지 않고 “<span class="math inline">\(\eta\)</span>를 (제프리스 방식으로) 아무거나” 뽑는 사전분포를 가정한다. 즉 아래를 가정한다.</p>
