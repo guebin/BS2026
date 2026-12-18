@@ -206,7 +206,7 @@ $$P(X_1=1,X_2=1)=0.5\times0.8=0.4\neq0.5\times0.5$$
 
 `#`
 
-`-` 정리: iid(독립이고 같은 분포)는 교환가능을 임플라이 하지만 교환가능은 독립을 임플라이하지 않음
+`-` 정리: iid는 교환가능을 임플라이 하지만 교환가능은 iid를 임플라이하지 않음
 
 $$\text{iid}\ \ \begin{array}{c}\Longrightarrow\\[-3pt] \not\Longleftarrow\end{array}\ \ \text{교환가능}$$
 
