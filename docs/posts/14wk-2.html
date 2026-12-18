@@ -318,7 +318,7 @@ window.Quarto = {
 <li>1, 1, 0, 0</li>
 </ul>
 <p>만약에 그렇다면 우리는 이것을 “교환가능하다” 라고 표현한다. (정확한 정의는 추후 다시 논의)</p>
-<p><code># 예제3</code> – iid O, 교환가능O</p>
+<p><code># 예제3</code> – 독립O, 교환가능O</p>
 <p><span class="math inline">\(X_1,X_2,X_3\overset{i.i.d.}{\sim}Ber(0.6)\)</span> 라고 하자.</p>
 <p>여덟 배열을 모두 적으면</p>
 <p><span class="math display">\[
@@ -341,7 +341,7 @@ P(X_1=1,X_2=1,X_3=1)&amp;=0.6\times0.6\times0.6=0.216
 </div>
 <p>1 의 개수가 같은 배열끼리 확률이 같다. 곧 교환가능하다. 따라서 이 예제는 독립이고 교환가능한 예제이다.</p>
 <p><code>#</code></p>
-<p><code># 예제4</code> – iid X, 교환가능O</p>
+<p><code># 예제4</code> – 독립X, 교환가능O</p>
 <p>주머니에 앞면이 나올 확률이 0.2 인 동전과 0.8 인 동전이 하나씩 있다.</p>
 <ol type="1">
 <li>둘 가운데 하나를 반반의 확률로 몰래 꺼낸다.</li>
@@ -375,7 +375,7 @@ P(X_1=1,X_2=1,X_3=1)&amp;=\tfrac12\times0.2\times0.2\times0.2+\tfrac12\times0.8\
 <p><span class="math display">\[P(X_1=1,X_2=1)=\frac12\times0.2^2+\frac12\times0.8^2=0.34\neq0.5\times0.5\]</span></p>
 <p>이다. 첫 번이 앞면이면 0.8 짜리 동전일 가능성이 커져서 둘째도 앞면일 확률이 커진다. 곧 독립은 아니지만 교환가능하다.</p>
 <p><code>#</code></p>
-<p><code># 예제5</code> – iid X, 교환가능X</p>
+<p><code># 예제5</code> – 독립X, 교환가능X</p>
 <p>사흘 동안의 날씨를 비가 오면 1, 맑으면 0 으로 적어 <span class="math inline">\(X_1,X_2,X_3\)</span> 라 하자. 첫날 비가 올 확률은 0.5 이고, 둘째 날과 셋째 날은 전날 날씨에 따라 정해진다.</p>
 <ul>
 <li>비가 온 다음 날 비가 올 확률은 0.8 이다.</li>
